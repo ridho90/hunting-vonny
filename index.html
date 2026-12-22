@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunting Vonny: harga dan komisi produk afiliasi Shopee dan TikTok</title>
+<style>
+  :root {
+    --paper: #f2f5f3;
+    --card: #ffffff;
+    --ink: #16232b;
+    --muted: #54646c;
+    --line: #d7dedb;
+    --shopee: #d2451e;
+    --shopee-soft: #fbe9e3;
+    --tiktok: #101820;
+    --tiktok-soft: #e6eaed;
+    --ads: #1b6f45;
+    --ads-soft: #dff1e7;
+    --organic: #34439a;
+    --organic-soft: #e4e7f8;
+    --avoid: #a8221b;
+    --avoid-soft: #fae3e1;
+    --nolink: #5d6a70;
+    --nolink-soft: #e8ecee;
+    --focus: #1a5fd0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header.top { padding: 40px 0 20px; }
+  h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    line-height: 1.15;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+  }
+  .lede { margin: 0; max-width: 62ch; color: var(--muted); font-size: 1.05rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .stats li { display: flex; align-items: baseline; gap: 8px; }
+  .stats b { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+  .stats span { color: var(--muted); font-size: 0.95rem; }
+
+  /* Toolbar */
+  .toolbar {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(242,245,243,0.96);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  .toolbar .wrap { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button {
+    font: inherit; font-size: 0.95rem;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .field { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; color: var(--muted); }
+  .field input, .field select {
+    font: inherit; color: var(--ink);
+    border: 1px solid var(--line); background: var(--card);
+    border-radius: 8px; padding: 7px 10px;
+  }
+  .field input[type="number"] { width: 4.5rem; }
+  .field input[type="search"] { width: 13rem; }
+  button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--focus); outline-offset: 2px;
+  }
+
+  /* List */
+  main { padding: 22px 0 10px; }
+  .count { color: var(--muted); margin: 0 0 14px; font-size: 0.95rem; }
+  .list { display: grid; gap: 14px; }
+  .group { margin: 0 0 36px; }
+  .group-head { margin: 0 0 14px; padding: 0 0 10px; border-bottom: 3px solid var(--ink); }
+  .group.hunt .group-head { border-bottom-color: #17497f; }
+  .group-head h2 {
+    margin: 0 0 4px;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.6rem; line-height: 1.2;
+  }
+  .group-head p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 80ch; }
+  .group-body { display: grid; gap: 14px; }
+
+  .item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+  }
+  .info h3 { font-size: 1.12rem; line-height: 1.3; margin: 8px 0 4px; }
+  .info .link-title { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
+  .info .note { margin: 0; font-size: 0.95rem; }
+  .pill {
+    display: inline-block; font-size: 0.88rem; font-weight: 600;
+    padding: 3px 11px; border-radius: 999px;
+  }
+  .pill.ads { background: var(--ads-soft); color: var(--ads); }
+  .pill.organic { background: var(--organic-soft); color: var(--organic); }
+  .pill.avoid { background: var(--avoid-soft); color: var(--avoid); }
+  .pill.nolink { background: var(--nolink-soft); color: var(--nolink); }
+  .pill.hunt { background: #e0eefb; color: #17497f; }
+  .pill.pick { background: var(--ink); color: #fff; }
+
+  .plat {
+    border-radius: 10px; padding: 14px 14px 12px;
+    border: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .plat.shopee { border-top: 4px solid var(--shopee); }
+  .plat.tiktok { border-top: 4px solid var(--tiktok); }
+  .plat.empty { border-style: dashed; border-top-style: dashed; background: #fafbfa; justify-content: center; }
+  .plat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .plat-name { font-weight: 700; font-size: 0.98rem; }
+  .shopee .plat-name { color: var(--shopee); }
+  .tiktok .plat-name { color: var(--tiktok); }
+  .bigger { font-size: 0.82rem; font-weight: 600; background: var(--ads-soft); color: var(--ads); padding: 2px 9px; border-radius: 999px; }
+  .earn { font-size: 1.75rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .earn-label { font-size: 0.88rem; color: var(--muted); margin-top: -2px; }
+  .bar { height: 8px; background: #e7ecea; border-radius: 4px; overflow: hidden; margin: 4px 0 4px; }
+  .bar i { display: block; height: 100%; border-radius: 4px; width: 0; transition: width 0.7s ease-out; }
+  .shopee .bar i { background: var(--shopee); }
+  .tiktok .bar i { background: var(--tiktok); }
+  dl.facts { margin: 4px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 0.95rem; }
+  dl.facts dt { color: var(--muted); }
+  dl.facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .match { display: inline-block; margin-left: 8px; font-size: 0.8rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; vertical-align: 1px; }
+  .match.sure { background: var(--ads-soft); color: var(--ads); }
+  .match.guess { background: #fdf0d2; color: #7a4f00; }
+  .plat-info { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+  .plat-link { margin: 6px 0 0; font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+  .plat-link a { color: var(--focus); font-weight: 600; }
+  .plat-link .copy { font: inherit; font-size: 0.85rem; border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 2px 9px; cursor: pointer; }
+  .plat-link .alt-link { flex-basis: 100%; }
+  .plat-link .untested { color: #7a4f00; background: #fdf0d2; border-radius: 999px; padding: 1px 8px; font-size: 0.8rem; }
+  .sim { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--ink); border-radius: 12px; padding: 20px 22px; margin: 0 0 30px; }
+  .sim h2 { margin: 0 0 4px; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.5rem; }
+  .sim-lede { margin: 0 0 14px; color: var(--muted); max-width: 75ch; }
+  .sim-inputs { display: flex; flex-wrap: wrap; gap: 12px 22px; margin: 0 0 16px; }
+  #budget { width: 7.5rem; }
+  .est { color: #7a4f00; font-size: 0.85rem; }
+  .sim-split { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0 0 14px; font-size: 1.05rem; }
+  .sim-split b { font-variant-numeric: tabular-nums; }
+  .sim ul { margin: 0 0 14px; padding-left: 1.2em; max-width: 90ch; }
+  .sim li { margin: 4px 0; }
+  .sim-table { overflow-x: auto; margin: 0 0 12px; }
+  .sim table { border-collapse: collapse; width: 100%; font-size: 0.93rem; font-variant-numeric: tabular-nums; }
+  .sim th, .sim td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .sim th:nth-child(2), .sim td:nth-child(2), .sim th:nth-child(3), .sim td:nth-child(3) { text-align: left; }
+  .sim th { font-weight: 600; color: var(--muted); font-size: 0.86rem; white-space: normal; vertical-align: bottom; }
+  .sim-note { margin: 0; color: var(--muted); font-size: 0.9rem; max-width: 90ch; }
+  .be-word { margin: 0; font-size: 0.9rem; font-weight: 600; text-align: right; }
+  .be-easy { color: var(--ads); }
+  .be-mid { color: #8a5a00; }
+  .be-hard { color: var(--avoid); }
+  .empty-text { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  .none { padding: 30px; background: var(--card); border: 1px dashed var(--line); border-radius: 12px; text-align: center; color: var(--muted); }
+
+  /* Notes */
+  .reading { margin: 30px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .panel h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .panel ul { margin: 0; padding-left: 1.2em; }
+  .panel li { margin: 5px 0; }
+  .panel p { margin: 6px 0; }
+  footer { padding: 26px 0 50px; color: var(--muted); font-size: 0.92rem; }
+  code { background: #e7ecea; padding: 1px 6px; border-radius: 4px; font-size: 0.92em; }
+
+  @media (max-width: 920px) {
+    .item { grid-template-columns: 1fr; }
+    .toolbar { position: static; }
+    .field input[type="search"] { width: 100%; }
+    .field.grow { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+  @media print {
+    .toolbar { display: none; }
+    body { background: #fff; }
+    .item { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Hunting Vonny</h1>
+    <p class="lede">Dua kelompok terpisah: daftar awal Anda dan 24 produk hasil hunting, dengan harga dan komisi per order di Shopee dan TikTok. Gunakan halaman ini untuk memilih 18 produk untuk 90 posting dan produk yang layak diiklankan.</p>
+    <ul class="stats" id="stats" aria-label="Ringkasan"></ul>
+  </div>
+</header>
+
+<div class="toolbar" role="region" aria-label="Filter dan urutan">
+  <div class="wrap">
+    <div class="seg" id="filters" role="group" aria-label="Tampilkan produk"></div>
+    <label class="field grow">Cari
+      <input type="search" id="q" placeholder="Nama produk" autocomplete="off">
+    </label>
+    <label class="field">Urutkan
+      <select id="sort">
+        <option value="rec">Rekomendasi</option>
+        <option value="earn">Komisi per order terbesar</option>
+        <option value="be">BE-ROAS terendah</option>
+        <option value="price">Harga termurah</option>
+      </select>
+    </label>
+    <label class="field">Asumsi batal atau retur
+      <input type="number" id="cancel" value="15" min="0" max="90" step="1" inputmode="numeric"> %
+    </label>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="sim" aria-labelledby="sim-title">
+    <h2 id="sim-title">Simulasi budget iklan</h2>
+    <p class="sim-lede">Hitungan balik modal untuk budget harian yang bisa dibagi antara Shopee dan TikTok. Balik modal berarti komisi bersih dari pesanan sama dengan biaya iklan.</p>
+    <div class="sim-inputs">
+      <label class="field">Budget iklan per hari (Rp)
+        <input type="number" id="budget" value="50000" min="0" step="5000" inputmode="numeric">
+      </label>
+      <label class="field">Porsi Shopee (%)
+        <input type="number" id="share" value="90" min="0" max="100" step="5" inputmode="numeric">
+      </label>
+      <label class="field">Klik yang jadi pesanan (%)
+        <input type="number" id="cvr" value="2" min="0.1" max="20" step="0.1" inputmode="decimal"> <span class="est">[estimasi]</span>
+      </label>
+      <label class="field">Dasar komisi TikTok
+        <select id="ttbasis">
+          <option value="page">Halaman produk (lebih hati-hati)</option>
+          <option value="market">Earn di Marketplace</option>
+        </select>
+      </label>
+    </div>
+    <div id="simOut"></div>
+  </section>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="list" id="list"></div>
+
+  <section class="reading" aria-label="Cara membaca dan hal yang perlu dicek">
+    <div class="panel">
+      <h3>Aturan padanan TikTok</h3>
+      <p>Data TikTok hanya ditampilkan bila merek dan itemnya cocok dengan produk Shopee (audit 22 Des 2026). Penjual, warna, atau ukuran masih bisa berbeda, jadi cek catatan di tiap kartu. Produk yang belum terbukti sama dibiarkan tanpa data TikTok beserta alasannya. Label Pilihan Anda berarti linknya Anda berikan sendiri; perbedaannya ditulis di kartu.</p>
+    </div>
+    <div class="panel">
+      <h3>Cara membaca angka</h3>
+      <p><b>Komisi per order</b> di Shopee adalah harga × persentase komisi tertinggi yang tampil. Di TikTok ada dua angka: "Earn" di Product Marketplace dan "Share to earn" di halaman produk. Keduanya sering beda, dan Earn biasanya sedikit lebih tinggi (penyebabnya belum saya pastikan). Pilihan dasar hitungan ada di panel simulasi, awalnya memakai angka halaman produk yang lebih hati-hati. Persentase bertanda ± dihitung dari komisi dibagi harga.</p>
+      <p><b>BE-ROAS</b> adalah batas balik modal iklan: penjualan yang harus dihasilkan tiap Rp1 iklan supaya komisi bersih menutup biaya iklan. Rumusnya: harga ÷ komisi bersih per order, dengan komisi bersih = komisi × (1 − batal). Makin kecil angkanya, makin gampang balik modal.</p>
+      <p><b>Gampang, agak susah, dan susah balik modal</b> hanya pembagian cepat dari BE-ROAS: sampai 10, 10 sampai 20, dan di atas 20. Angka aslinya tetap ditulis di kartu.</p>
+      <p><b>Link produk</b> di tiap kartu adalah link biasa, bukan link afiliasi. Shopee sudah diuji terbuka. Link TikTok belum bisa diuji karena browser otomatis kena pemeriksaan keamanan, jadi buka sendiri sekali untuk memastikan.</p>
+      <p><b>Cocok</b> dan <b>Perkiraan</b> di kolom TikTok menunjukkan seberapa yakin produknya sama dengan produk di link Anda. Cocok berarti judul, harga coret, atau jumlah terjual sejalan. Perkiraan berarti mirip tapi ada selisih, jadi cek dulu sebelum dipakai memutuskan.</p>
+      <p>Angka batal/retur bisa Anda ubah di bilah atas. Awalnya 15% <code>[estimasi]</code>, ganti dengan data pesanan nyata setelah ada.</p>
+    </div>
+    <div class="panel">
+      <h3>Yang perlu dicek sebelum beriklan</h3>
+      <ul>
+        <li>"Komisi hingga" di Shopee adalah batas atas. Komisi nyata bisa lebih rendah. Cek di laporan pesanan.</li>
+        <li>Komisi tinggi (Al Quran 16,5%, cincin dzikir 15%) mungkin termasuk komisi ekstra yang ada batas waktunya.</li>
+        <li>Showcase TikTok baru aktif di 600 pengikut. Akun Anda 108. Cek apakah keranjang kuning di video ikut terkunci.</li>
+        <li>Apakah video afiliasi bisa di-boost di Shopee dan TikTok belum diverifikasi. Uji dengan budget kecil.</li>
+        <li>Harga di halaman produk bisa berbeda dari harga listing karena voucher dan varian.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Yang saya buang saat hunting</h3>
+      <p>Saya hanya memakai angka yang tampil di Penawaran Produk. Kategori ini tidak dipilih:</p>
+      <ul>
+        <li><b>Koko anak Al'amam:</b> komisi "hingga 55%" hanya muncul di satu listing duplikat. Listing utamanya (10RB+ terjual) hanya 2%, jadi angka 55% tidak saya percaya.</li>
+        <li><b>Kemasan dan hampers murah</b> (pouch, pita, tas, mangkok): harga Rp3–30 ribu, komisi per order hanya beberapa ratus sampai ribuan rupiah.</li>
+        <li><b>Hijab bergo instan:</b> harga Rp20–55 ribu, komisi per order sekitar Rp2–5 ribu.</li>
+        <li><b>Sarung tenun dan mainan edukasi sholat anak:</b> yang paling laris berkomisi 1–5%, atau terjualnya masih di bawah 300.</li>
+        <li><b>Kurma berkomisi 20–25%:</b> terjualnya hanya puluhan sampai ratusan, jadi belum terbukti laku.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Sumber: Penawaran Produk di dasbor Shopee Affiliate (22 Des 2026) dan Product Marketplace di aplikasi TikTok. Produk dicocokkan lewat judul dan jumlah terjual. Data TikTok diambil dari pencarian di Product Marketplace pada 22 Des 2026. Link TikTok untuk daftar awal sebagian diberikan sendiri oleh Anda. Kakha dan abaya Mouzza tidak ditemukan di sana, dan Travel N2 tidak bisa dicocokkan dengan pasti. Produk hasil hunting diambil dari pencarian Shopee berdasarkan komisi, jumlah terjual, dan harga.
+  </div>
+</footer>
+
+<script>
+  // Data. price = harga listing (Rp). pct = komisi hingga (%). earn = kolom "Earn" TikTok (Rp).
+  var P = [
+    { label: "Mukena 3 dewasa Premium Alluna", title: "ALLUNA Mukena Dewasa Mewah Silk Lace Premium 2in1 Kalluna Series", v: "ads",
+      s: { price: 275000, pct: 7 }, t: { price: 269000, earn: 22000, m: "Cocok", info: "760 terjual, rating 4,9. Judul terpotong di layar." },
+      note: "Visual kuat dan komisi per order besar. Di TikTok judul terpotong di layar, tapi cocok lewat 760 terjual dan rating 4,9." },
+    { label: "Mukena 2 dewasa hampers Tazbiya×Kemiso", title: "Gift Mukena Tazbiya×Kemiso (listing 89 terjual di Shopee)", v: "ads",
+      s: { price: 359000, pct: 7 }, t: { price: 247479, earn: 12950, m: "Cocok", info: "Listing resmi Tazbiya x Kemiso Gift Set, 2,2K terjual, rating 4,9. Pilihan seri/warna bisa berbeda dari listing Shopee." },
+      note: "Listing Tazbiya lain di Shopee sudah 10RB+ terjual (Rp275–295 ribu, komisi 6%, sekitar Rp16.500–17.700 per order). Konfirmasi produknya sama, lalu pakai listing yang lebih ramai. Di TikTok yang dipakai adalah listing Tazbiya x Kemiso (2,2K terjual)." },
+    { label: "Al Quran MadinaQuran", title: "Alquran Tajwid Warna Terjemah QRCode Heekaya Hardcover Yaumee", v: "ads",
+      s: { price: 122550, pct: 16.5 }, t: { price: 125899, earn: 17017, m: "Pilihan Anda", info: "Link dari Anda, toko Madina Quran, seri Heekaya, 12,5K terjual, rating 4,9. Beda yang perlu dicek: TikTok menyebut mushaf dengan QR dan audio per blok warna, sedangkan judul Shopee menyebut tajwid warna dan terjemah. Harga web 22 Des Rp125.899; komisi halaman produk terbaca saat harga Rp113.309." },
+      note: "Komisi persentase tertinggi di daftar. Cek apakah 16,5% termasuk komisi ekstra yang ada batas waktunya. Hindari klaim keagamaan berlebihan di video." },
+    { label: "Tasbih smart Windear", title: "WINDEAR Cincin Pintar Dzikir (fungsi hitung dzikir dan tampilan waktu)", v: "ads",
+      s: { price: 129000, pct: 15 }, t: { price: 95990, earn: 7999, m: "Cocok", info: "Link dari Anda, toko windear.id, WINDEAR Zikr Ring Noor ZR01, komisi 8%, rating 5,0. Fitur di foto (tampilan waktu, doa renungan, ziarah Tanah Suci) sama dengan judul Shopee. Baru belasan terjual, jauh di bawah Shopee." },
+      note: "Ini cincin pintar, bukan tasbih biasa. Mudah didemokan di video. Berlabel Sampel Gratis di Shopee." },
+    { label: "Mukena 2 anak Alluna", title: "ALLUNA Mukena Anak Silk Lace Vanya Kids Series", v: "organic",
+      s: { price: 205000, pct: 7 }, t: { price: 199000, earn: 16400, m: "Cocok", info: "Judul persis sama (Vanya Kids Series), harga coret Rp330.000 sama dengan Shopee, 161 terjual." },
+      note: "Baru 243 terjual. Pasangkan di video Kalluna sebagai set ibu dan anak." },
+    { label: "Bubuk bukhur Ar Raudhah", title: "Bukhur Premium Gaharu Asli Raudhah Madinah", v: "organic",
+      s: { price: 74500, pct: 10 }, t: { price: 70500, earn: 8940, m: "Cocok", info: "22,7K terjual, harga coret Rp87.500 sama dengan Shopee." },
+      note: "Harga di halaman Rp74.500–239.000 tergantung paket. Cocok untuk cross-sell dengan tempat bukhur." },
+    { label: "Sajadah 2 dewasa Nadaya", title: "Sajadah Premium Polos Cutting Bunga Mekar 70×110 (Nadaya Collection)", v: "organic",
+      s: { price: 109000, pct: 5 }, t: { price: 129860, earn: 13386, m: "Cocok", info: "Judul dan toko (Nadaya Collection) sama dengan Shopee, komisi 10%, 18 terjual, rating 5,0. Jauh lebih kecil penjualannya dibanding Shopee (928 terjual)." },
+      note: "Komisi TikTok (10%) lebih besar daripada Shopee (5%). Arahkan konten organiknya ke TikTok." },
+    { label: "Sajadah 1 dewasa Cacastore (Zaafirah)", title: "Link ini ternyata Sajadah Travel N2 70×110 dengan pouch dan tasbih", v: "organic",
+      s: { price: 79900, pct: 5 }, t: null,
+      tmiss: "Ada dua listing mirip di TikTok dan tidak bisa dipastikan mana yang sama: Rp70.900 dengan Earn Rp4.494, atau listing 6,5K terjual dengan Earn Rp2.600.",
+      note: "Nama di list Anda tidak sama dengan produk di link (penjual Cacastore_26). Pastikan itu produk yang Anda maksud." },
+    { label: "Sajadah Raaya bordir (dewasa dan anak)", title: "Raaya Sajadah Kubah Bordir, ukuran L dan XL", v: "organic",
+      s: { price: 49900, pct: 7 }, t: { price: 51000, earn: 3300, m: "Pilihan Anda", info: "Link dari Anda, toko RAAYA BUSANA, 12,9K terjual, rating 4,8. Beda yang perlu dicek: listing TikTok adalah seri Premium Bunga Couple, sedangkan Shopee Kubah Bordir besar dan sedang. Harga web 22 Des Rp55.000; komisi terbaca saat harga Rp51.000." },
+      note: "Dua item di list Anda memakai satu link yang sama karena ukuran L dan XL. Catat harga tiap ukuran." },
+    { label: "Gelang dzikir", title: "Gelang Tasbih Batu Alam 33 Butir Free Box Custom Huruf", v: "organic",
+      s: { price: 40000, pct: 7 }, t: { price: 41000, earn: 4500, m: "Cocok", info: "Desain foto sama dengan listing Shopee (maryam's gallery), 718 terjual, rating 5,0." },
+      note: "Harga di halaman Rp40.000–55.000 tergantung varian." },
+    { label: "Tempat bukhur Pretty Go", title: "Tempat Dupa atau Tungku Dupa gaya Timur Tengah", v: "organic",
+      s: { price: 36000, pct: 5 }, t: { price: 45000, earn: 2700, m: "Cocok", info: "Gambarnya memuat logo Pretty Go, 6,7K terjual, diskon -65% sama dengan Shopee." },
+      note: "Harga di halaman Rp36.000–102.600 tergantung varian." },
+    { label: "Amplop Idul Fitri Paperkita", title: "Paperkita Amplop Lebaran 2027 Panjang Box Premium 50 Angpau", v: "organic",
+      s: { price: 16999, pct: 10 }, t: { price: 22899, earn: 2690, m: "Cocok", info: "Link dari Anda, toko PAPERKITA.ID, ukuran besar tanpa lipat box isi 50, komisi 10%, 47,2K terjual, rating 4,9. Harga flash sale 22 Des, bisa berubah; tema gambar bisa beda dari listing Shopee." },
+      note: "Komisi hanya sekitar Rp1.700 per order. Berlabel Sampel Gratis. Waktu terbaik 2–3 minggu sebelum Lebaran." },
+    { label: "Mukena 4 dewasa Almecca", title: "ALMECCA Mukena Dewasa 2in1 Premium Santorini Shimer Arumi Series", v: "organic",
+      s: { price: 230000, pct: 3 }, t: { price: 144900, earn: 10563, m: "Cocok", info: "Toko Mall, 50,4K terjual. Seri Santorini Shimer Arumi sudah terkonfirmasi di halaman produk. Harga flash sale Rp145.900, lebih rendah dari harga Shopee." },
+      note: "Di Shopee komisinya hanya 3% (dulu saya tandai Hindari). Di TikTok perkiraannya sekitar 7%, jadi layak dicek ulang. Seri Arumi sudah terkonfirmasi di halaman TikTok, tapi harga flash sale TikTok jauh lebih murah dari Shopee, jadi bandingkan harga akhirnya." },
+    { label: "Mukena 1 dewasa Kakha", title: "Kakha Mukena Polos (Pink Salem) Dewasa Rayon", v: "avoid",
+      s: { price: 197400, pct: 1 }, t: null,
+      tmiss: "Tidak ditemukan listing Kakha di Product Marketplace TikTok.",
+      note: "Komisi 1%. Iklan baru balik modal kalau tiap Rp1 jadi penjualan sekitar Rp118." },
+    { label: "Mukena 1 anak Kakha", title: "Kakha Mukena Anak Aqsa Series (1–9 tahun)", v: "avoid",
+      s: { price: 122800, pct: 1 }, t: null,
+      tmiss: "Tidak ditemukan listing Kakha di Product Marketplace TikTok.",
+      note: "Komisi 1%. Iklan baru balik modal kalau tiap Rp1 jadi penjualan sekitar Rp118." },
+    // ---- Hasil hunting (tambahan baru) ----
+    { label: "Abaya Rania (Ufaira Olshop)", title: "Ufaira Olshop Abaya Gamis Rania, Simple Mewah Elegan, bahan Golden Crush", v: "ads", hunt: true,
+      s: { price: 193550, pct: 12 }, t: { price: 159119, earn: 11232, m: "Cocok", info: "Toko sama (Ufaira Olshop), 35,6K terjual, rating 4,9, berlabel Top selling #7." },
+      note: "Abaya paling laku di hasil hunting (10RB+ terjual di Shopee). Komisi Shopee 12% jauh di atas mukena. Bisa mengisi slot Abaya." },
+    { label: "Abaya Mouzza Slimfit Arabian Payet", title: "Mouzza Slimfit Abaya Arabian Payet Busui (Premium)", v: "ads", hunt: true,
+      s: { price: 225150, pct: 15 }, t: null,
+      tmiss: "Tidak ditemukan listing Mouzza di Product Marketplace TikTok.",
+      note: "Komisi tertinggi di kandidat abaya (15%). Baru 3RB+ terjual, jadi bukti penjualannya lebih tipis dari Rania. Hanya ada di Shopee." },
+    { label: "Abaya Qanita Anti UV (haji dan umroh)", title: "Abaya Qanita Anti UV Premium, Abaya Haji dan Umroh", v: "organic", hunt: true,
+      s: { price: 164460, pct: 10 }, t: null, tmiss: "TikTok sengaja dikosongkan setelah audit 22 Des 2026: listing yang sama tidak bisa dipastikan.",
+      note: "Komisi 10% dan 10RB+ terjual di Shopee. Cocok dibuat konten perlengkapan umroh dan haji." },
+    { label: "Koko pria DGM lengan panjang", title: "DGM Kemeja Koko Pria Lengan Panjang Premium 011 A", v: "ads", hunt: true,
+      s: { price: 199000, pct: 12 }, t: null, tmiss: "TikTok sengaja dikosongkan setelah audit 22 Des 2026: merek DGM ada, tapi model 011 A tidak ditemukan (yang ada model lain).",
+      note: "Pasangan alami untuk konten Lebaran bersama mukena dan sarung. Komisi 12% di Shopee, 10RB+ terjual." },
+    { label: "Koko Qurta Makhibayya", title: "Koko Qurta Muslimin Kurta Pakistan Original Makhibayya/Marajo, katun sigaret", v: "organic", hunt: true,
+      s: { price: 143464, pct: 10 }, t: null, tmiss: "TikTok sengaja dikosongkan setelah audit 22 Des 2026: yang ditemukan motif Batik, bukan varian katun sigaret seperti di Shopee.",
+      note: "Komisi per order sedang. Pilih salah satu dari koko DGM atau Qurta supaya tidak saling mengambil jatah video." },
+    { label: "Kurma Sukari 3 kg (sampel gratis)", title: "Kurma Sukari 3Kg Grade A (Kurma Raja)", v: "ads", hunt: true,
+      s: { price: 135000, pct: 15 }, t: null, tmiss: "TikTok sengaja dikosongkan setelah audit 22 Des 2026: penjual dan mereknya berbeda.",
+      note: "Berlabel Sampel Gratis di Shopee. Kurma paling relevan untuk Ramadan, yang perkiraannya mulai sekitar 8 Februari 2027. Hati-hati dengan klaim kesehatan. Rating produk ini 4,3, yang terendah di daftar, jadi baca ulasannya dulu sebelum diiklankan." },
+    { label: "Kurma Ajwa Madinah (Arabina)", title: "Arabina Kurma Ajwa Original Madinah Premium 1 Kg", v: "organic", hunt: true,
+      s: { price: 79000, pct: 10 }, t: { price: 71000, earn: 7800, m: "Cocok", info: "Merek Arabina sama, 1,1K terjual, rating 4,9." },
+      note: "Komisi per order kecil, tapi mudah dijadikan konten Ramadan dan pelengkap hampers." },
+    { label: "Sarung bordir Wadimor Pintu Aceh", title: "Wadimor Sarung Bordir Pintu Aceh Motif Timbul, sarung sholat pria", v: "ads", hunt: true,
+      s: { price: 135474, pct: 15 }, t: { price: 113500, earn: 1195, m: "Cocok", info: "Merek Wadimor, sarung bordir motif Pintu Aceh, 6,7K terjual. Penjualnya belum dipastikan sama. Komisi sangat kecil, jadi pakai Shopee." },
+      note: "Berlabel Sampel Gratis. Pakai Shopee: komisinya 15%, sedangkan di TikTok listing yang paling cocok hampir tidak berkomisi." },
+    { label: "Khiban Audina Salma", title: "Audina Salma Khimar Tali Bandana Khiban Instan Syar'i Double Layer", v: "organic", hunt: true,
+      s: { price: 101999, pct: 10 }, t: { price: 87880, earn: 7895, m: "Cocok", info: "Toko Mall Audina, 23,8K terjual, rating 4,9. Di Shopee ada dua listing: Rp105.999 (9%) dan Rp101.999 (10%)." },
+      note: "Ini kandidat untuk slot Khiban. Khiban adalah hijab instan model bandana. Berlabel Sampel Gratis di Shopee." },
+    { label: "Speaker murottal Al Akram", title: "Al Akram Speaker Murottal Premium Al-Quran Digital Hafalan", v: "ads", hunt: true,
+      s: { price: 404000, pct: 15 }, t: { price: 400100, earn: 40410, m: "Cocok", info: "Judul 'VERSI TERBARU' sama dengan Shopee, 2,8K terjual, rating 4,9." },
+      note: "Komisi per order terbesar di riset kedua. Tiket Rp404.000, jadi konversi iklan kemungkinan lebih rendah. Demokan suara dan cara pakainya. Terjual 2RB+, rating 4,9. Komisi media sosial: 15% + 0,5%. Harga dan komisi dicek 22 Des 2026." },
+    { label: "Sarimbit keluarga baju Lebaran", title: "Sarimbit Baju Lebaran Couple Keluarga, Baju Muslim Anak", v: "ads", hunt: true,
+      s: { price: 361250, pct: 15 }, t: null, tmiss: "Tidak ditemukan listing yang sama di TikTok. Yang muncul sarimbit merek lain.",
+      note: "Komisi tinggi untuk musim Lebaran. Cek pilihan ukuran dan lama pengiriman, karena risiko retur ukuran. Terjual 3RB+, rating 4,8. Komisi media sosial: 15% + 1,5%. Harga dan komisi dicek 22 Des 2026." },
+    { label: "Speaker murottal lampu tidur", title: "Speaker Murottal AI Quran Lampu Tidur 24 Jam dengan LED", v: "ads", hunt: true,
+      s: { price: 114000, pct: 15 }, t: null, tmiss: "TikTok sengaja dikosongkan setelah audit 22 Des 2026: judul mirip, tapi produk tanpa merek sehingga tidak bisa dipastikan sama.",
+      note: "Murah dan mudah didemokan. Judul listing menyebut ruqyah dan rezeki: jangan ulangi klaim itu di video. Terjual 4RB+, rating 4,9. Komisi media sosial: 10% di media sosial, 15% di Shopee Video. Harga dan komisi dicek 22 Des 2026." },
+    { label: "Set toples kristal Lebaran (3 pcs)", title: "Set Toples Kue Kristal 3 Pcs Tutup Gold", v: "ads", hunt: true,
+      s: { price: 83765, pct: 15 }, t: null, tmiss: "TikTok sengaja dikosongkan setelah audit 22 Des 2026: yang ditemukan bermerek VinnatsuSet, bukan penjual yang sama.",
+      note: "Laris dan visual bagus. Musiman, dan barang pecah belah: cek ulasan soal pengemasan. Terjual 6RB+, rating 4,7. Komisi media sosial: 15% + 1,5%. Harga dan komisi dicek 22 Des 2026." },
+    { label: "Sarimbit HIRA Olea Navy", title: "HIRA Olea Navy Family Set, Sarimbit Lebaran Keluarga", v: "organic", hunt: true,
+      s: { price: 667180, pct: 10 }, t: null, tmiss: "Hanya varian HIRA Olea lain yang muncul (bukan family set yang sama), jadi tidak dipakai.",
+      note: "Komisi per order Rp66.718, tapi harga Rp667.180 membuat pembelian lebih dipikir. Listing bertanda Sampel Gratis. Terjual 4RB+, rating 4,8. Komisi media sosial: 10% + 1,5% (bonus maks. Rp10.000). Harga dan komisi dicek 22 Des 2026." },
+    { label: "Kaligrafi kayu timbul ERGOO", title: "ERGOO Kaligrafi Allah Muhammad Bulat Kayu Timbul (32-60cm)", v: "organic", hunt: true,
+      s: { price: 279180, pct: 10 }, t: { price: 60890, earn: 4542, m: "Cocok", info: "Merek Ergoo, Kaligrafi Allah - Muhammad kayu timbul (CA13). Harga dan komisi beda tiap ukuran; yang dipakai ukuran termurah." },
+      note: "Hiasan rumah menjelang Lebaran. Harga beda tiap diameter, cek varian. Bertanda Sampel Gratis. Terjual 2RB+, rating 4,9. Komisi media sosial: 10% + 1,5%. Harga dan komisi dicek 22 Des 2026." },
+    { label: "Mukena travel LAYUNG", title: "LAYUNG Mukena Travel Dagu Tertutup, Bahan Korea Premium", v: "organic", hunt: true,
+      s: { price: 189000, pct: 8.82 }, t: null, tmiss: "Tidak ditemukan listing LAYUNG di TikTok.",
+      note: "Pelengkap mukena Alluna untuk angle bepergian dan mudik. Bertanda Sampel Gratis. Terjual 5RB+, rating 4,9. Komisi media sosial: 8,82% + 1,5%. Harga dan komisi dicek 22 Des 2026." },
+    { label: "Gamis anak Gaia Alaris", title: "Gamis Kids Gaia Alaris, gamis anak perempuan bahan katun", v: "organic", hunt: true,
+      s: { price: 143220, pct: 10 }, t: { price: 131000, earn: 12150, m: "Cocok", info: "Gamis Kids Gaia dengan logo Alaris, sama dengan toko Shopee (ALarise Project). 5,5K terjual." },
+      note: "Terjual 10RB+. Cocok dipasangkan dengan konten ibu dan anak. Terjual 10RB+, rating 4,8. Komisi media sosial: 10% + 1,5%. Harga dan komisi dicek 22 Des 2026." },
+    { label: "Sarimbit Sasmita (Ventedaily)", title: "Sasmita Sarimbit Keluarga Couple Ayah Ibu Anak", v: "organic", hunt: true,
+      s: { price: 128578, pct: 10.5 }, t: { price: 131622, earn: 11528, m: "Cocok", info: "Judul dan toko Ventedaily sama, 8,3K terjual, rating 4,9." },
+      note: "Komisi 10,5% hanya berlaku di Shopee Video dan Shopee Live. Dari media sosial turun ke 7%. Terjual 8RB+, rating 4,9. Komisi media sosial: hanya 7% + 1,5% di media sosial. Harga dan komisi dicek 22 Des 2026." },
+    { label: "Sajadah Kubah Turki Berjaya", title: "Sajadah Kubah Polos Turki Tebal Premium Anti Slip, gratis kartu ucapan (Berjaya Toko Muslim)", v: "organic",
+      s: { price: 99000, pct: 8 }, t: { price: 95000, earn: 7920, m: "Cocok", info: "Merek Berjaya sama dengan toko Shopee, 5,7K terjual, rating 4,9. Listing TikTok adalah varian Kubah Busa (List Gold)." },
+      note: "Di daftar Anda: Sajadah 3 dewasa kubah Berjaya. Terjual 10RB+ di Shopee, rating 4,9. Komisi media sosial 8% + 1,5%. Komisi per order kecil, jadi untuk konten organik. Harga flash sale TikTok bisa berubah. Dicek 22 Des 2026." },
+    { label: "Reed diffuser Louie 50 ml", title: "Louie Aromatherapy Reed Diffuser Pengharum Ruangan 50 ml", v: "ads", hunt: true,
+      s: { price: 27000, pct: 20 }, t: null, tmiss: "Dicari di TikTok 22 Des 2026: merek Louie tidak muncul di hasil teratas, jadi dikosongkan.",
+      note: "Komisi tertinggi di kelompok lilin dan aromaterapi (20%, media sosial 20% + 1,5%). 10RB+ terjual, rating 4,8. Murah, mudah dibeli tanpa pikir panjang. Dicek di Shopee Affiliate 22 Des 2026. Jangan klaim manfaat kesehatan di video." },
+    { label: "Humidifier mini Organic Treasure + 4 essential oil", title: "Paket Mini Humidifier 220 ml Aromatherapy, gratis 4 essential oil (Organic Treasure)", v: "ads", hunt: true,
+      s: { price: 81802, pct: 15 }, t: null, tmiss: "Dicari di TikTok 22 Des 2026: merek Organic Treasure tidak muncul di hasil teratas, jadi dikosongkan.",
+      note: "10RB+ terjual, rating 4,8. Uapnya terlihat jelas, cocok untuk video. Komisi 15% untuk Shopee Video dan Live, media sosial 10% + 1,5% (Rp9.407). Dicek di Shopee Affiliate 22 Des 2026. Jangan klaim manfaat kesehatan di video." },
+    { label: "Reed diffuser Summerspring 40 ml", title: "Pengharum Ruangan / Toilet, Reed Diffuser Summerspring 40 ml", v: "ads", hunt: true,
+      s: { price: 65000, pct: 17 }, t: { price: 62560, earn: 6882, m: "Cocok", info: "Merek Summerspring, judul sama dengan Shopee, reed diffuser 40 ml, komisi 11%. 20,6K terjual, rating 4,8. Harga flash sale 22 Des, bisa berubah." },
+      note: "10RB+ terjual, rating 4,9. Komisi 17% (media sosial 17% + 1,5%). Berlabel Sampel Gratis, bisa diajukan di aplikasi Shopee. Dicek di Shopee Affiliate 22 Des 2026. Jangan klaim manfaat kesehatan di video." },
+    { label: "Reed diffuser alami RumahwangiARA", title: "Reed Diffuser Aromaterapi Alami, tanpa listrik (RumahwangiARA)", v: "organic", hunt: true,
+      s: { price: 95000, pct: 12.1 }, t: { price: 148325, earn: 14610, m: "Cocok", info: "Merek ARA, reed diffuser aromaterapi alami 50 ml, komisi 15%, 2K terjual. Harga TikTok jauh lebih tinggi daripada Shopee (sekitar Rp95.000), jadi cek ukuran dan variannya sebelum posting." },
+      note: "10RB+ terjual, rating 4,9. Komisi 12,1% untuk Shopee Video, media sosial 10% + 1,5% (Rp10.925). Berlabel Sampel Gratis. Dicek di Shopee Affiliate 22 Des 2026. Jangan klaim manfaat kesehatan di video." },
+    { label: "Lilin aromaterapi bunga (souvenir)", title: "Flower Scented Candle Lilin Aromaterapi 2.2oz, untuk souvenir dan kado", v: "organic", hunt: true,
+      s: { price: 75000, pct: 10 }, t: null, tmiss: "Dicek di TikTok 22 Des 2026: ada listing berjudul mirip (Rp13.766, komisi 10,5% atau Rp1.865), tetapi tanpa merek dan harganya jauh berbeda dari Shopee, jadi tidak dipasangkan.",
+      note: "10RB+ terjual, rating 4,9. Tampilannya menarik di video, cocok untuk konten kado dan souvenir. Dicek di Shopee Affiliate 22 Des 2026. Jangan klaim manfaat kesehatan di video." },
+    { label: "Lilin Eclat Candles 150 g", title: "Eclat Candles Boutique Lounge Collection, soy candle 150 g", v: "organic", hunt: true,
+      s: { price: 195871, pct: 10 }, t: { price: 191871, earn: 19587, m: "Cocok", info: "Merek Eclat Candles, Boutique Lounge Collection, sama dengan Shopee. Komisi 10%, 2,4K terjual, rating 4,9." },
+      note: "1RB+ terjual, rating 4,9. Komisi per order paling besar di kelompok ini (Rp19.587), tetapi harganya premium. Berlabel Sampel Gratis. Dicek di Shopee Affiliate 22 Des 2026. Jangan klaim manfaat kesehatan di video." },
+    // ---- Item dari daftar awal yang menunggu link ----
+    { label: "Khiban", title: "", v: "nolink", s: null, t: null, note: "Link menyusul. Kandidat dari hunting: Khiban Audina Salma (lihat di atas)." },
+    { label: "Abaya", title: "", v: "nolink", s: null, t: null, note: "Link menyusul. Kandidat dari hunting: Abaya Rania, Mouzza, dan Qanita (lihat di atas)." },
+    { label: "Mukena 5 dewasa", title: "", v: "nolink", s: null, t: null, note: "Link menyusul. Belum bisa dicek." }
+  ];
+
+  // Usulan 18 produk untuk 90 posting (18 × 5 video). Dipilih dari komisi per order, BE-ROAS, bukti penjualan, dan variasi kategori.
+  var PICKS = [
+    "Mukena 3 dewasa Premium Alluna", "Mukena 2 dewasa hampers Tazbiya×Kemiso", "Al Quran MadinaQuran", "Tasbih smart Windear",
+    "Abaya Rania (Ufaira Olshop)", "Abaya Mouzza Slimfit Arabian Payet", "Koko pria DGM lengan panjang", "Kurma Sukari 3 kg (sampel gratis)",
+    "Sarung bordir Wadimor Pintu Aceh", "Mukena 2 anak Alluna", "Bubuk bukhur Ar Raudhah", "Khiban Audina Salma",
+    "Kurma Ajwa Madinah (Arabina)", "Abaya Qanita Anti UV (haji dan umroh)", "Sajadah Raaya bordir (dewasa dan anak)", "Gelang dzikir",
+    "Tempat bukhur Pretty Go", "Amplop Idul Fitri Paperkita"
+  ];
+  P.forEach(function (p) { p.pick = PICKS.indexOf(p.label) > -1; });
+
+  // Link produk biasa (bukan link afiliasi). Shopee: halaman "Lihat Produk" di Penawaran Produk, tanpa parameter pelacakan.
+  // TikTok: hanya dua produk yang ID-nya sudah terbaca. Bentuk link TikTok belum bisa diuji karena browser otomatis kena Security Check.
+  var SH = "https://shopee.co.id/product/";
+  var TT = "https://shop-id.tokopedia.com/view/product/";
+  var LINKS = {
+    "Reed diffuser Louie 50 ml": { s: SH + "565913004/14067447624" },
+    "Humidifier mini Organic Treasure + 4 essential oil": { s: SH + "827099240/22975429563" },
+    "Reed diffuser Summerspring 40 ml": { s: SH + "201203378/11743804839" },
+    "Reed diffuser alami RumahwangiARA": { s: SH + "283046204/9151485166" },
+    "Lilin aromaterapi bunga (souvenir)": { s: SH + "1430634293/29935442745" },
+    "Lilin Eclat Candles 150 g": { s: SH + "1448111555/29273196841" },
+    "Speaker murottal Al Akram": { s: SH + "4214398/2083701708" },
+    "Sarimbit keluarga baju Lebaran": { s: SH + "244430256/28326141765" },
+    "Speaker murottal lampu tidur": { s: SH + "581994470/29837561667" },
+    "Set toples kristal Lebaran (3 pcs)": { s: SH + "202921351/49303929200" },
+    "Sarimbit HIRA Olea Navy": { s: SH + "45229875/55700285649" },
+    "Kaligrafi kayu timbul ERGOO": { s: SH + "58544059/25585866610" },
+    "Mukena travel LAYUNG": { s: SH + "293722993/28171110657" },
+    "Gamis anak Gaia Alaris": { s: SH + "112611126/18695687125" },
+    "Sarimbit Sasmita (Ventedaily)": { s: SH + "280804302/51502665271" },
+    "Sajadah Kubah Turki Berjaya": { s: SH + "854628914/22349613621" },
+    "Mukena 3 dewasa Premium Alluna": { s: SH + "109588470/48018885083", t: TT + "1737864217799132554" },
+    "Mukena 2 dewasa hampers Tazbiya×Kemiso": { s: SH + "171311412/28479558702", t: TT + "1729558821679565201" },
+    "Al Quran MadinaQuran": { s: SH + "303357208/24935171747" },
+    "Tasbih smart Windear": { s: SH + "1671655041/57556394346" },
+    "Mukena 2 anak Alluna": { s: SH + "109588470/49922219766" },
+    "Bubuk bukhur Ar Raudhah": { s: SH + "289462343/22276195624" },
+    "Sajadah 2 dewasa Nadaya": { s: SH + "1606893051/40627696980" },
+    "Sajadah 1 dewasa Cacastore (Zaafirah)": { s: SH + "152299054/45205205549" },
+    "Sajadah Raaya bordir (dewasa dan anak)": { s: SH + "748744646/27625842559" },
+    "Gelang dzikir": { s: SH + "33127736/29233001019" },
+    "Tempat bukhur Pretty Go": { s: SH + "1113049853/24174353227" },
+    "Amplop Idul Fitri Paperkita": { s: SH + "634529139/28921323371" },
+    "Mukena 4 dewasa Almecca": { s: SH + "166774939/29113252256" },
+    "Mukena 1 dewasa Kakha": { s: SH + "12719398/18420098955" },
+    "Mukena 1 anak Kakha": { s: SH + "12719398/28020985489" },
+    "Abaya Rania (Ufaira Olshop)": { s: SH + "297348149/45711977131" },
+    "Abaya Mouzza Slimfit Arabian Payet": { s: SH + "289270692/20293817593" },
+    "Abaya Qanita Anti UV (haji dan umroh)": { s: SH + "1063095319/40211085106" },
+    "Koko pria DGM lengan panjang": { s: SH + "3898130/5131768035" },
+    "Koko Qurta Makhibayya": { s: SH + "50702468/963711564" },
+    "Kurma Sukari 3 kg (sampel gratis)": { s: SH + "67479950/9125726005" },
+    "Kurma Ajwa Madinah (Arabina)": { s: SH + "229155146/9330558153" },
+    "Sarung bordir Wadimor Pintu Aceh": { s: SH + "1684568384/58102023934" },
+    "Khiban Audina Salma": { s: SH + "486955323/29942988534" }
+  };
+  P.forEach(function (p) {
+    var l = LINKS[p.label];
+    if (!l) return;
+    if (l.s && p.s) p.s.url = l.s;
+    if (l.t && p.t) p.t.url = l.t;
+  });
+
+  // Link produk TikTok tambahan. ID dibaca dari link pendek hasil "Copy link" di halaman produk (aplikasi TikTok),
+  // lalu parameter pelacakannya dibuang. Qanita dan Mekar tidak ada: listingnya tidak muncul lagi saat dicek ulang.
+  var TL = {
+    "Lilin Eclat Candles 150 g": "1731345928524105332",
+    "Reed diffuser alami RumahwangiARA": "1729664792276011367",
+    "Reed diffuser Summerspring 40 ml": "1729667770879347434",
+    "Sajadah 2 dewasa Nadaya": "1733948244857227068",
+    "Amplop Idul Fitri Paperkita": "1738004715450369277",
+    "Tasbih smart Windear": "1734899769019631059",
+    "Sajadah Raaya bordir (dewasa dan anak)": "1730856034908276093",
+    "Al Quran MadinaQuran": "1730105109357233401",
+    "Mukena 2 anak Alluna": "1738758423003039114",
+    "Bubuk bukhur Ar Raudhah": "1729678177795476444",
+    "Abaya Rania (Ufaira Olshop)": "1736033061427775350",
+    "Kurma Ajwa Madinah (Arabina)": "1731420085785625720",
+    "Sarung bordir Wadimor Pintu Aceh": "1729588360164182828",
+    "Khiban Audina Salma": "1732866990387332123",
+    "Gelang dzikir": "1729858078939318842",
+    "Tempat bukhur Pretty Go": "1730752223867209678",
+    "Mukena 4 dewasa Almecca": "1730236519597835336",
+    "Gamis anak Gaia Alaris": "1729857404358134163",
+    "Speaker murottal Al Akram": "1729588035875408307",
+    "Sarimbit Sasmita (Ventedaily)": "1733484282425018140",
+    "Kaligrafi kayu timbul ERGOO": "1730447053242992564",
+    "Sajadah Kubah Turki Berjaya": "1732628465409164404"
+  };
+  // Angka "Share to earn" di halaman produk TikTok: [harga, komisi per order]. Sering beda dari "Earn" di Marketplace.
+  var ALT = {
+    "Mukena 2 dewasa hampers Tazbiya×Kemiso": { text: "link Anda, Hampers Gift Set Tazbiya (5,2K terjual), merek sama tapi judulnya tanpa Kemiso", url: TT + "1729521883999930769" },
+    "Gelang dzikir": { text: "link Anda, Tasbih Kristal 33 Butir Maryam's Gallery (25,4K terjual), toko sama tapi bukan gelang batu alam", url: TT + "1729570501965351482" }
+  };
+  var PAGE = {
+    "Lilin Eclat Candles 150 g": [191871, 19587],
+    "Reed diffuser alami RumahwangiARA": [148325, 14610],
+    "Reed diffuser Summerspring 40 ml": [62560, 6882],
+    "Sajadah 2 dewasa Nadaya": [129860, 13386],
+    "Amplop Idul Fitri Paperkita": [22899, 2690],
+    "Tasbih smart Windear": [95990, 7999],
+    "Sajadah Raaya bordir (dewasa dan anak)": [51000, 3300],
+    "Al Quran MadinaQuran": [113309, 14730],
+    "Mukena 3 dewasa Premium Alluna": [264000, 21600],
+    "Mukena 2 dewasa hampers Tazbiya×Kemiso": [247479, 11914],
+    "Mukena 2 anak Alluna": [199000, 15920],
+    "Bubuk bukhur Ar Raudhah": [70500, 8940],
+    "Abaya Rania (Ufaira Olshop)": [163199, 9547],
+    "Kurma Ajwa Madinah (Arabina)": [71000, 7500],
+    "Sarung bordir Wadimor Pintu Aceh": [113500, 1135],
+    "Khiban Audina Salma": [87880, 7895],
+    "Gelang dzikir": [41000, 4500],
+    "Tempat bukhur Pretty Go": [45000, 2700],
+    "Mukena 4 dewasa Almecca": [145900, 10213],
+    "Gamis anak Gaia Alaris": [131000, 12150],
+    "Speaker murottal Al Akram": [400100, 40410],
+    "Sarimbit Sasmita (Ventedaily)": [131622, 11528],
+    "Kaligrafi kayu timbul ERGOO": [60890, 4542],
+    "Sajadah Kubah Turki Berjaya": [95000, 7920]
+  };
+  P.forEach(function (p) {
+    if (!p.t) return;
+    if (TL[p.label]) p.t.url = TT + TL[p.label];
+    if (PAGE[p.label]) p.t.page = { price: PAGE[p.label][0], earn: PAGE[p.label][1] };
+    
+  });
+
+  var VERDICT = {
+    ads:     { text: "Kandidat iklan" },
+    organic: { text: "Organik saja" },
+    avoid:   { text: "Hindari" },
+    nolink:  { text: "Menunggu link" }
+  };
+  var ORDER = { ads: 0, organic: 1, avoid: 2, nolink: 3 };
+  var FILTERS = [
+    { id: "all", text: "Semua" },
+    { id: "pick", text: "Usulan 18 produk" },
+    { id: "orig", text: "Daftar awal" },
+    { id: "hunt", text: "Hasil hunting" },
+    { id: "ads", text: "Kandidat iklan" },
+    { id: "organic", text: "Organik saja" },
+    { id: "avoid", text: "Hindari" },
+    { id: "nolink", text: "Menunggu link" },
+    { id: "tiktok", text: "Ada data TikTok" }
+  ];
+
+  var state = { filter: "all", sort: "rec", q: "", cancel: 15, budget: 50000, share: 90, cvr: 2, ttBasis: "page" };
+
+  function rp(n) { return "Rp" + Math.round(n).toLocaleString("id-ID"); }
+  function num(n, d) { return n.toLocaleString("id-ID", { maximumFractionDigits: d == null ? 1 : d }); }
+
+  // Hitung angka satu platform
+  function calc(price, earn) {
+    var c = state.cancel / 100;
+    var net = earn * (1 - c);
+    return { price: price, earn: earn, pct: earn / price * 100, net: net, be: price / net };
+  }
+  function shopeeCalc(p) { return calc(p.s.price, p.s.price * p.s.pct / 100); }
+  function tiktokCalc(p) {
+    // Dasar hitungan: halaman produk (lebih hati-hati) atau Earn di Marketplace. Bila angka halaman tidak ada, pakai Earn.
+    if (state.ttBasis === "page" && p.t.page) return calc(p.t.page.price, p.t.page.earn);
+    return calc(p.t.price, p.t.earn);
+  }
+
+  function beClass(be) { return be <= 10 ? "be-easy" : (be <= 20 ? "be-mid" : "be-hard"); }
+  function beWord(be) { return be <= 10 ? "Gampang balik modal" : (be <= 20 ? "Agak susah balik modal" : "Susah balik modal"); }
+
+  function maxEarn() {
+    var m = 0;
+    P.forEach(function (p) {
+      if (p.s) m = Math.max(m, p.s.price * p.s.pct / 100);
+      if (p.t) m = Math.max(m, p.t.earn);
+    });
+    return m;
+  }
+
+  function platHTML(name, cls, c, pctText, bigger, max, match, info) {
+    var w = Math.max(2, c.earn / max * 100).toFixed(1);
+    var matchTag = match ? '<span class="match ' + (match === "Cocok" ? "sure" : "guess") + '">' + match + '</span>' : '';
+    var budget = state.budget * (cls === "shopee" ? state.share : 100 - state.share) / 100;
+    var linkHTML = c.url
+      ? '<p class="plat-link"><a href="' + c.url + '" target="_blank" rel="noopener noreferrer">Buka produk di ' + name + '</a>' +
+        '<button type="button" class="copy" data-url="' + c.url + '">Salin link</button>' +
+        (cls === "tiktok" ? '<span class="untested">belum diuji</span>' : '') +
+        (c.alt ? '<span class="alt-link">Listing lain: <a href="' + c.alt.url + '" target="_blank" rel="noopener noreferrer">' + c.alt.text + '</a> <button type="button" class="copy" data-url="' + c.alt.url + '">Salin link</button></span>' : '') +
+        '</p>'
+      : '';
+    return '<div class="plat ' + cls + '">' +
+      '<div class="plat-head"><span class="plat-name">' + name + matchTag + '</span>' + (bigger ? '<span class="bigger">Komisi lebih besar</span>' : '') + '</div>' +
+      '<div class="earn">' + rp(c.earn) + '</div>' +
+      '<div class="earn-label">komisi per order' + (cls === "shopee" ? " (maksimal)" : "") + '</div>' +
+      '<div class="bar" aria-hidden="true"><i data-w="' + w + '"></i></div>' +
+      '<dl class="facts">' +
+        '<dt>Harga</dt><dd>' + rp(c.price) + '</dd>' +
+        '<dt>Komisi</dt><dd>' + pctText + '</dd>' +
+        '<dt>Bersih (batal ' + num(state.cancel, 1) + '%)</dt><dd>' + rp(c.net) + '</dd>' +
+        '<dt>BE-ROAS</dt><dd class="' + beClass(c.be) + '">' + num(c.be, 1) + '</dd>' +
+        '<dt>Rp1.000 iklan harus jadi</dt><dd>' + rp(1000 * c.be) + ' penjualan</dd>' +
+        '<dt>Pesanan/hari agar balik modal</dt><dd>' + num(c.net > 0 ? budget / c.net : 0, 1) + '</dd>' +
+        '<dt>Biaya per klik maksimal</dt><dd>' + rp(state.cvr / 100 * c.net) + '</dd>' +
+      '</dl>' +
+      '<p class="be-word ' + beClass(c.be) + '">' + beWord(c.be) + '</p>' +
+      (info ? '<p class="plat-info">' + info + '</p>' : '') + linkHTML + '</div>';
+  }
+  function emptyHTML(cls, name, text, url) {
+    if (url) text += '</p><p class="plat-link"><a href="' + url + '" target="_blank" rel="noopener noreferrer">Buka produk di ' + name + '</a><button type="button" class="copy" data-url="' + url + '">Salin link</button>';
+    return '<div class="plat ' + cls + ' empty"><div class="plat-head"><span class="plat-name">' + name + '</span></div><p class="empty-text">' + text + '</p></div>';
+  }
+
+  // Keterangan TikTok: teks produk plus dua angka komisi bila ada.
+  function tikInfo(p) {
+    var t = p.t;
+    var s = t.info || "";
+    if (t.page) {
+      s += ' Halaman produk: komisi ' + rp(t.page.earn) + ' (harga ' + rp(t.page.price) + '). Earn di Marketplace: ' + rp(t.earn) + '.';
+    }
+    return s;
+  }
+
+  function itemHTML(p, max) {
+    var sc = p.s ? shopeeCalc(p) : null;
+    var tc = p.t ? tiktokCalc(p) : null;
+    if (sc) sc.url = p.s.url;
+    if (tc) tc.url = p.t.url;
+    if (tc) tc.alt = ALT[p.label];
+    var sBig = sc && tc && sc.earn > tc.earn;
+    var tBig = sc && tc && tc.earn > sc.earn;
+    var shopee = sc ? platHTML("Shopee", "shopee", sc, "hingga " + num(p.s.pct, 1) + "%", sBig, max)
+                    : emptyHTML("shopee", "Shopee", "Belum ada link Shopee.");
+    var tiktok = tc ? platHTML("TikTok", "tiktok", tc, "±" + num(tc.pct, 1) + "%", tBig, max, p.t.m, tikInfo(p))
+                    : emptyHTML("tiktok", "TikTok", p.v === "nolink" ? "Belum ada link." : (p.tmiss || "Belum ada data TikTok."), p.turl);
+    return '<article class="item">' +
+      '<div class="info"><span class="pill ' + p.v + '">' + VERDICT[p.v].text + '</span>' + (p.hunt ? ' <span class="pill hunt">Hasil hunting</span>' : '') + (p.pick ? ' <span class="pill pick">Masuk 18</span>' : '') +
+      '<h3>' + p.label + '</h3>' +
+      (p.title ? '<p class="link-title">Produk di link: ' + p.title + '</p>' : '') +
+      '<p class="note">' + p.note + '</p></div>' +
+      shopee + tiktok + '</article>';
+  }
+
+  function bestEarn(p) {
+    var a = p.s ? p.s.price * p.s.pct / 100 : 0;
+    var b = p.t ? p.t.earn : 0;
+    return Math.max(a, b);
+  }
+  function bestBE(p) {
+    var arr = [];
+    if (p.s) arr.push(shopeeCalc(p).be);
+    if (p.t) arr.push(tiktokCalc(p).be);
+    return arr.length ? Math.min.apply(null, arr) : Infinity;
+  }
+  function minPrice(p) {
+    var arr = [];
+    if (p.s) arr.push(p.s.price);
+    if (p.t) arr.push(p.t.price);
+    return arr.length ? Math.min.apply(null, arr) : Infinity;
+  }
+
+  // Satu kelompok: judul, ringkasan status, lalu kartu produknya.
+  function groupHTML(id, title, desc, items, max) {
+    var isHunt = id === "hunt";
+    var members = P.filter(function (p) { return !!p.hunt === isHunt; });
+    var counts = {};
+    members.forEach(function (p) { counts[p.v] = (counts[p.v] || 0) + 1; });
+    var sum = ["ads", "organic", "avoid", "nolink"].filter(function (v) { return counts[v]; })
+      .map(function (v) { return VERDICT[v].text + " " + counts[v]; }).join(", ");
+    return '<section class="group ' + id + '" aria-labelledby="g-' + id + '">' +
+      '<div class="group-head"><h2 id="g-' + id + '">' + title + '</h2>' +
+      '<p>' + desc + ' Ditampilkan ' + items.length + ' dari ' + members.length + ' item. Status: ' + sum + '.</p></div>' +
+      '<div class="group-body">' + items.map(function (p) { return itemHTML(p, max); }).join("") + '</div></section>';
+  }
+
+  function visible() {
+    var q = state.q.trim().toLowerCase();
+    var list = P.filter(function (p) {
+      if (state.filter === "tiktok" && !p.t) return false;
+      if (state.filter === "hunt" && !p.hunt) return false;
+      if (state.filter === "orig" && p.hunt) return false;
+      if (state.filter === "pick" && !p.pick) return false;
+      if (["ads", "organic", "avoid", "nolink"].indexOf(state.filter) > -1 && p.v !== state.filter) return false;
+      if (q && (p.label + " " + p.title).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    var idx = function (p) { return P.indexOf(p); };
+    list.sort(function (a, b) {
+      if (state.sort === "earn") return bestEarn(b) - bestEarn(a);
+      if (state.sort === "be") return bestBE(a) - bestBE(b);
+      if (state.sort === "price") return minPrice(a) - minPrice(b);
+      return (ORDER[a.v] - ORDER[b.v]) || (idx(a) - idx(b));
+    });
+    return list;
+  }
+
+  // Platform terbaik untuk satu produk: yang BE-ROAS-nya lebih kecil. TikTok hanya dihitung bila kecocokan produknya "Cocok".
+  function bestPlatform(p) {
+    var s = p.s ? shopeeCalc(p) : null;
+    var t = p.t ? tiktokCalc(p) : null;
+    if (s && t && p.t.m === "Cocok" && t.be < s.be) return { name: "TikTok", c: t };
+    if (s) return { name: "Shopee", c: s };
+    return { name: "TikTok", c: t };
+  }
+
+  function renderSim() {
+    var B = state.budget;
+    var sh = B * state.share / 100;
+    var tk = B - sh;
+    var cands = P.filter(function (p) { return p.v === "ads"; }).map(function (p) {
+      var b = bestPlatform(p);
+      return { p: p, plat: b.name, c: b.c };
+    }).sort(function (a, b) { return a.c.be - b.c.be; });
+    var nT = cands.filter(function (x) { return x.plat === "TikTok"; }).length;
+    var nS = cands.length - nT;
+    var total = 0;
+    var rows = cands.map(function (x, i) {
+      var cap = Math.round(1.5 * x.c.net / 100) * 100;
+      total += cap;
+      return '<tr><td>' + (i + 1) + '</td><td>' + x.p.label + '</td><td>' + x.plat + '</td>' +
+        '<td>' + num(x.c.be, 1) + '</td><td>' + rp(x.c.net) + '</td><td>' + rp(cap) + '</td>' +
+        '<td>' + rp(0.01 * x.c.net) + '</td><td>' + rp(0.02 * x.c.net) + '</td><td>' + rp(0.03 * x.c.net) + '</td></tr>';
+    }).join("");
+    var days = B > 0 ? total / B : 0;
+    var left = 14 * B - total;
+    document.getElementById("simOut").innerHTML =
+      '<p class="sim-split"><span>Shopee <b>' + rp(sh) + '</b> per hari</span><span>TikTok <b>' + rp(tk) + '</b> per hari</span><span>Total <b>' + rp(B) + '</b> per hari, <b>' + rp(14 * B) + '</b> untuk 14 hari</span></p>' +
+      '<ul>' +
+        '<li><b>Dasar pembagian:</b> dari ' + cands.length + ' kandidat iklan, ' + nS + ' lebih murah balik modal di Shopee dan ' + nT + ' di TikTok. Porsi awal Shopee 90% mengikuti perbandingan itu, lalu bisa Anda geser.</li>' +
+        '<li><b>Kalau TikTok belum bisa dipakai</b> (Showcase TikTok baru aktif di 600 pengikut, dan boost video afiliasi belum diverifikasi), pindahkan seluruhnya ke Shopee: isi porsi Shopee 100.</li>' +
+        '<li><b>Batas rugi per tes</b> adalah 1,5 × komisi bersih satu order. Kalau iklan sudah menghabiskan sebesar itu tanpa pesanan, hentikan. Batas ini cukup untuk membaca arah, bukan bukti statistik.</li>' +
+        '<li><b>Menguji semua ' + cands.length + ' kandidat</b> sampai batas rugi menghabiskan paling banyak ' + rp(total) + ', setara ' + num(days, 1) + ' hari budget. Dari ' + rp(14 * B) + ' untuk 14 hari, tersisa ' + rp(Math.max(0, left)) + ' untuk memperbesar produk yang laku.</li>' +
+      '</ul>' +
+      '<div class="sim-table"><table><thead><tr><th>Urutan tes</th><th>Produk</th><th>Platform</th><th>BE-ROAS</th><th>Komisi bersih per order</th><th>Batas rugi per tes</th>' +
+        '<th>Biaya per klik maksimal bila 1% klik jadi pesanan</th><th>Bila 2%</th><th>Bila 3%</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="sim-note">Yang pasti: rumus dan aritmetikanya. Yang masih perkiraan: batal atau retur ' + num(state.cancel, 1) + '%, persentase klik yang jadi pesanan, dan apakah video afiliasi bisa di-boost. Ganti ketiganya dengan data iklan Anda setelah ada. Komisi memakai batas atas "komisi hingga", jadi komisi nyata bisa lebih kecil.</p>';
+  }
+
+  function render() {
+    renderSim();
+    var list = visible();
+    var max = maxEarn();
+    var el = document.getElementById("list");
+    var orig = list.filter(function (p) { return !p.hunt; });
+    var hunt = list.filter(function (p) { return p.hunt; });
+    var html = "";
+    if (orig.length) html += groupHTML("orig", "Daftar awal Anda", "Produk dari catatan Afiliasi Anda.", orig, max);
+    if (hunt.length) html += groupHTML("hunt", "Hasil hunting", "Produk baru yang saya cari di Shopee dan TikTok.", hunt, max);
+    el.innerHTML = html || '<div class="none">Tidak ada produk yang cocok. Ubah filter atau kata pencarian.</div>';
+    document.getElementById("count").textContent = "Menampilkan " + list.length + " dari " + P.length + " item";
+    // Isi lebar batang setelah elemen ada, supaya transisi berjalan sekali.
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        Array.prototype.forEach.call(el.querySelectorAll(".bar i"), function (i) { i.style.width = i.getAttribute("data-w") + "%"; });
+      });
+    });
+  }
+
+  function renderFilters() {
+    var box = document.getElementById("filters");
+    box.innerHTML = FILTERS.map(function (f) {
+      return '<button type="button" data-id="' + f.id + '" aria-pressed="' + (state.filter === f.id) + '">' + f.text + '</button>';
+    }).join("");
+  }
+
+  function renderStats() {
+    var count = function (v) { return P.filter(function (p) { return p.v === v; }).length; };
+    var linked = P.filter(function (p) { return p.s; }).length;
+    var items = [
+      [P.filter(function (p) { return !p.hunt; }).length, "item daftar awal"],
+      [linked, "produk Shopee sudah dicek"],
+      [P.filter(function (p) { return p.t; }).length, "produk dengan data TikTok"],
+      [count("ads"), "kandidat iklan"],
+      [count("nolink"), "item menunggu link"],
+      [P.filter(function (p) { return p.hunt; }).length, "produk hasil hunting"],
+      [P.filter(function (p) { return p.pick; }).length, "produk usulan untuk 90 posting"]
+    ];
+    document.getElementById("stats").innerHTML = items.map(function (i) {
+      return '<li><b>' + i[0] + '</b><span>' + i[1] + '</span></li>';
+    }).join("");
+  }
+
+  document.getElementById("filters").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    state.filter = b.getAttribute("data-id");
+    renderFilters();
+    render();
+  });
+  document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value; render(); });
+  document.getElementById("sort").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
+  document.getElementById("cancel").addEventListener("input", function (e) {
+    var v = parseFloat(e.target.value);
+    if (isNaN(v) || v < 0) v = 0;
+    if (v > 90) v = 90;
+    state.cancel = v;
+    render();
+  });
+
+  function readNum(id, min, max, fallback) {
+    var v = parseFloat(document.getElementById(id).value);
+    if (isNaN(v)) v = fallback;
+    return Math.min(max, Math.max(min, v));
+  }
+  document.getElementById("budget").addEventListener("input", function () { state.budget = readNum("budget", 0, 100000000, 0); render(); });
+  document.getElementById("share").addEventListener("input", function () { state.share = readNum("share", 0, 100, 0); render(); });
+  document.getElementById("cvr").addEventListener("input", function () { state.cvr = readNum("cvr", 0.1, 20, 2); render(); });
+  document.getElementById("ttbasis").addEventListener("change", function (e) { state.ttBasis = e.target.value; render(); });
+
+  // Tombol "Salin link"
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button.copy") : null;
+    if (!b) return;
+    var url = b.getAttribute("data-url");
+    function done() { b.textContent = "Tersalin"; setTimeout(function () { b.textContent = "Salin link"; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (err) { b.textContent = "Gagal menyalin"; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  renderStats();
+  renderFilters();
+  render();
+</script>
+</body>
+</html>
