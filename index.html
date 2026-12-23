@@ -264,6 +264,13 @@
     .item:not(.open) .x { display: none; }
     .item.open .plat { grid-column: 1 / -1; }
     dl.facts dd { white-space: nowrap; }
+    .plat-link > a { text-align: center; padding: 4px 6px; line-height: 1.25; }
+  }
+  @media (max-width: 360px) {
+    .plat { padding: 8px 6px; }
+    dl.facts { font-size: 0.75rem; column-gap: 4px; }
+    dl.facts dt { white-space: nowrap; }
+    .item:not(.open) .plat-link > a { font-size: 0.78rem; }
     .item.open .info .note { display: block; margin-top: 8px; font-size: 0.85rem; }
     .more-btn { display: block; grid-column: 1 / -1; min-height: 44px; font: inherit; font-weight: 600; font-size: 0.88rem; color: var(--focus); background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
     .panel { padding: 14px; }
