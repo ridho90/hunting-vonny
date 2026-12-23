@@ -191,6 +191,72 @@
     .field input[type="search"] { width: 100%; }
     .field.grow { flex: 1 1 100%; }
   }
+  .more-btn { display: none; }
+  .sim-box > summary { cursor: pointer; }
+  .sim-box > summary h2 { display: inline; }
+  .reading { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+
+  /* Ponsel: kartu ringkas, Shopee dan TikTok berdampingan, rincian dibuka per produk. */
+  @media (max-width: 640px) {
+    body { font-size: 15px; line-height: 1.45; }
+    .wrap { padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
+    header.top { padding: 16px 0 10px; }
+    h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    .lede { display: none; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+    .stats li { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+    .stats b { display: block; font-size: 1.15rem; line-height: 1.2; }
+    .stats span { display: block; font-size: 0.72rem; line-height: 1.25; }
+
+    .toolbar { padding: 8px 0; }
+    .toolbar .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+    .seg { grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; min-width: 0; }
+    .seg button { flex: 0 0 auto; min-height: 44px; font-size: 0.9rem; padding: 0 14px; }
+    .field { flex-direction: column; align-items: stretch; gap: 2px; font-size: 0.8rem; min-width: 0; }
+    .field input, .field select, .field input[type="number"], .field input[type="search"], #budget { width: 100%; min-width: 0; min-height: 44px; font-size: 16px; }
+    .toolbar .field:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 8px; }
+    .toolbar .field:last-child input { width: 5rem; }
+
+    main { padding-top: 12px; }
+    .sim { padding: 4px 12px; margin-bottom: 16px; }
+    .sim h2 { font-size: 1.1rem; }
+    .sim-box > summary { padding: 9px 0; min-height: 44px; }
+    .sim-box[open] { padding-bottom: 10px; }
+    .sim-lede { font-size: 0.9rem; }
+    .sim-inputs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: end; }
+    .sim-split { display: grid; gap: 2px; font-size: 0.95rem; }
+
+    .group { margin-bottom: 20px; }
+    .group-head h2 { font-size: 1.25rem; }
+    .group-head p { font-size: 0.82rem; }
+    .group-body { gap: 10px; }
+    .item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 12px; }
+    .info { grid-column: 1 / -1; }
+    .info h3 { font-size: 1rem; margin: 6px 0 2px; }
+    .info .link-title { font-size: 0.82rem; margin: 0; }
+    .info .note { display: none; }
+    .pill { font-size: 0.75rem; padding: 2px 8px; }
+    .plat { padding: 8px; gap: 3px; min-width: 0; }
+    .plat-head { flex-wrap: wrap; gap: 4px; }
+    .plat-name { font-size: 0.85rem; }
+    .match { margin-left: 5px; font-size: 0.68rem; padding: 1px 6px; }
+    .bigger { font-size: 0.68rem; padding: 1px 6px; }
+    .earn { font-size: 1.25rem; }
+    .earn-label { font-size: 0.72rem; }
+    .bar { height: 5px; margin: 2px 0; }
+    dl.facts { font-size: 0.8rem; gap: 1px 6px; margin-top: 0; }
+    .be-word { font-size: 0.75rem; text-align: left; }
+    .empty-text { font-size: 0.8rem; }
+    .plat-info { font-size: 0.78rem; }
+    .plat-link { font-size: 0.82rem; margin-top: auto; gap: 6px; }
+    .plat-link > a { display: flex; flex: 1 1 100%; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
+    .plat-link .copy { min-height: 44px; width: 100%; font-size: 0.82rem; }
+    .plat-link .alt-link { overflow-wrap: anywhere; }
+    .item:not(.open) .x { display: none; }
+    .item.open .info .note { display: block; margin-top: 8px; font-size: 0.85rem; }
+    .more-btn { display: block; grid-column: 1 / -1; min-height: 44px; font: inherit; font-weight: 600; font-size: 0.88rem; color: var(--focus); background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+    .panel { padding: 14px; }
+  }
   @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
   @media print {
     .toolbar { display: none; }
@@ -231,7 +297,8 @@
 
 <main class="wrap">
   <section class="sim" aria-labelledby="sim-title">
-    <h2 id="sim-title">Simulasi budget iklan</h2>
+    <details class="sim-box" id="simBox" open>
+    <summary><h2 id="sim-title">Simulasi budget iklan</h2></summary>
     <p class="sim-lede">Hitungan balik modal untuk budget harian yang bisa dibagi antara Shopee dan TikTok. Balik modal berarti komisi bersih dari pesanan sama dengan biaya iklan.</p>
     <div class="sim-inputs">
       <label class="field">Budget iklan per hari (Rp)
@@ -251,6 +318,7 @@
       </label>
     </div>
     <div id="simOut"></div>
+    </details>
   </section>
 
   <p class="count" id="count" aria-live="polite"></p>
@@ -517,15 +585,24 @@
     return m;
   }
 
+  if (window.matchMedia("(max-width: 640px)").matches) document.getElementById("simBox").open = false;
+  document.getElementById("list").addEventListener("click", function (e) {
+    var btn = e.target.closest(".more-btn");
+    if (!btn) return;
+    var open = btn.parentNode.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Tutup rincian" : "Lihat rincian";
+  });
+
   function platHTML(name, cls, c, pctText, bigger, max, match, info) {
     var w = Math.max(2, c.earn / max * 100).toFixed(1);
     var matchTag = match ? '<span class="match ' + (match === "Cocok" ? "sure" : "guess") + '">' + match + '</span>' : '';
     var budget = state.budget * (cls === "shopee" ? state.share : 100 - state.share) / 100;
     var linkHTML = c.url
       ? '<p class="plat-link"><a href="' + c.url + '" target="_blank" rel="noopener noreferrer">Buka produk di ' + name + '</a>' +
-        '<button type="button" class="copy" data-url="' + c.url + '">Salin link</button>' +
-        (cls === "tiktok" ? '<span class="untested">belum diuji</span>' : '') +
-        (c.alt ? '<span class="alt-link">Listing lain: <a href="' + c.alt.url + '" target="_blank" rel="noopener noreferrer">' + c.alt.text + '</a> <button type="button" class="copy" data-url="' + c.alt.url + '">Salin link</button></span>' : '') +
+        '<button type="button" class="copy x" data-url="' + c.url + '">Salin link</button>' +
+        (cls === "tiktok" ? '<span class="untested x">belum diuji</span>' : '') +
+        (c.alt ? '<span class="alt-link x">Listing lain: <a href="' + c.alt.url + '" target="_blank" rel="noopener noreferrer">' + c.alt.text + '</a> <button type="button" class="copy" data-url="' + c.alt.url + '">Salin link</button></span>' : '') +
         '</p>'
       : '';
     return '<div class="plat ' + cls + '">' +
@@ -535,15 +612,15 @@
       '<div class="bar" aria-hidden="true"><i data-w="' + w + '"></i></div>' +
       '<dl class="facts">' +
         '<dt>Harga</dt><dd>' + rp(c.price) + '</dd>' +
-        '<dt>Komisi</dt><dd>' + pctText + '</dd>' +
-        '<dt>Bersih (batal ' + num(state.cancel, 1) + '%)</dt><dd>' + rp(c.net) + '</dd>' +
+        '<dt class="x">Komisi</dt><dd class="x">' + pctText + '</dd>' +
+        '<dt class="x">Bersih (batal ' + num(state.cancel, 1) + '%)</dt><dd class="x">' + rp(c.net) + '</dd>' +
         '<dt>BE-ROAS</dt><dd class="' + beClass(c.be) + '">' + num(c.be, 1) + '</dd>' +
-        '<dt>Rp1.000 iklan harus jadi</dt><dd>' + rp(1000 * c.be) + ' penjualan</dd>' +
-        '<dt>Pesanan/hari agar balik modal</dt><dd>' + num(c.net > 0 ? budget / c.net : 0, 1) + '</dd>' +
-        '<dt>Biaya per klik maksimal</dt><dd>' + rp(state.cvr / 100 * c.net) + '</dd>' +
+        '<dt class="x">Rp1.000 iklan harus jadi</dt><dd class="x">' + rp(1000 * c.be) + ' penjualan</dd>' +
+        '<dt class="x">Pesanan/hari agar balik modal</dt><dd class="x">' + num(c.net > 0 ? budget / c.net : 0, 1) + '</dd>' +
+        '<dt class="x">Biaya per klik maksimal</dt><dd class="x">' + rp(state.cvr / 100 * c.net) + '</dd>' +
       '</dl>' +
       '<p class="be-word ' + beClass(c.be) + '">' + beWord(c.be) + '</p>' +
-      (info ? '<p class="plat-info">' + info + '</p>' : '') + linkHTML + '</div>';
+      (info ? '<p class="plat-info x">' + info + '</p>' : '') + linkHTML + '</div>';
   }
   function emptyHTML(cls, name, text, url) {
     if (url) text += '</p><p class="plat-link"><a href="' + url + '" target="_blank" rel="noopener noreferrer">Buka produk di ' + name + '</a><button type="button" class="copy" data-url="' + url + '">Salin link</button>';
@@ -577,7 +654,8 @@
       '<h3>' + p.label + '</h3>' +
       (p.title ? '<p class="link-title">Produk di link: ' + p.title + '</p>' : '') +
       '<p class="note">' + p.note + '</p></div>' +
-      shopee + tiktok + '</article>';
+      shopee + tiktok +
+      '<button type="button" class="more-btn" aria-expanded="false">Lihat rincian</button></article>';
   }
 
   function bestEarn(p) {
