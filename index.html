@@ -285,6 +285,23 @@
     .more-btn { display: block; grid-column: 1 / -1; min-height: 44px; font: inherit; font-weight: 600; font-size: 0.88rem; color: var(--brand); background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
     .panel { padding: 14px; }
   }
+  /* Pilih daftar: produk afiliasi dan belanja produksi tampil terpisah. */
+  .views { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; max-width: 460px; margin: 14px 0; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .views a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 8px; border-radius: 9px; text-align: center; text-decoration: none; font-weight: 600; font-size: 0.95rem; color: var(--brand); }
+  .views a[aria-current="page"] { background: var(--brand); color: #fff; }
+  .views a:focus-visible, .buy-go:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .buy-total { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.15; color: var(--brand); font-variant-numeric: tabular-nums; }
+  .buy-meta { margin: 2px 0 16px; color: var(--muted); font-size: 0.92rem; max-width: 70ch; }
+  .buy-list { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 12px; }
+  .buy { display: grid; grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 10px 12px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .buy .thumb { display: block; width: 88px; height: 88px; }
+  .buy h3 { margin: 0; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.02rem; line-height: 1.3; color: var(--brand); }
+  .buy-price { margin: 4px 0 2px; font-size: 1.3rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .buy-where { margin: 0; font-size: 0.88rem; font-weight: 600; }
+  .buy-note { margin: 3px 0 0; font-size: 0.83rem; color: var(--muted); }
+  .buy-go { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--brand); font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+  .buy-other { margin: 0 0 40px; }
+  .buy-other a { color: var(--brand); font-weight: 600; }
   @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
   @media print {
     .toolbar { display: none; }
@@ -298,11 +315,18 @@
 <header class="top">
   <div class="wrap">
     <h1>Hunting Vonny</h1>
+    <nav class="views" aria-label="Pilih daftar">
+      <a href="#afiliasi" aria-current="page">Produk afiliasi</a>
+      <a href="#belanja">Belanja produksi</a>
+    </nav>
+    <div class="only-afiliasi">
     <p class="lede">Daftar 21 produk Anda, dengan harga dan komisi per order di Shopee dan TikTok. Gunakan halaman ini untuk memilih 18 produk untuk 90 posting dan produk yang layak diiklankan.</p>
     <ul class="stats" id="stats" aria-label="Ringkasan"></ul>
+    </div>
   </div>
 </header>
 
+<div class="only-afiliasi">
 <div class="toolbar" role="region" aria-label="Filter dan urutan">
   <div class="wrap">
     <div class="seg" id="filters" role="group" aria-label="Tampilkan produk"></div>
@@ -378,8 +402,23 @@
     </div>
   </section>
 </main>
+</div>
 
-<footer>
+<main class="wrap" id="viewBelanja" hidden>
+  <p class="buy-total" id="buyTotal"></p>
+  <p class="buy-meta">21 barang untuk produksi video, masing-masing 1 buah, belum termasuk ongkir. Harga dicek 23 Des 2026 di Shopee, Tokopedia, dan aplikasi TikTok. Harga promo dan voucher bisa berubah. Link TikTok belum diuji.</p>
+  <ol class="buy-list" id="buyList"></ol>
+  <section class="panel buy-other">
+    <h3>Lebih murah, tapi belum dipastikan atau tidak persis sama</h3>
+    <ul>
+      <li>Hampers Tazbiya×Kemiso motif lain (Afiyah, Zevita, Meirania): <a href="https://www.tokopedia.com/tazbiya/tazbiya-x-kemiso-gift-set-hampers-kado-mukena-sajadah-allsize-souvenir-pengajian-hadiah-pernikahan-1729775160635393425" target="_blank" rel="noopener noreferrer">Rp188.300 di toko Tazbiya, Tokopedia</a>. Hemat Rp170.700.</li>
+      <li>Bukhur Ar Raudhah: toko resminya di Tokopedia punya listing lain Rp49.500–64.000 (<a href="https://www.tokopedia.com/arraudhahgaharu/bukhur-raudhah-madinah-gaharu-asli-dari-aquilaria-sp-wewangian-khas-arab-madinah-dupa-buhur-1731925516825102300" target="_blank" rel="noopener noreferrer">contoh Rp64.000</a>). Isi dan ukurannya belum bisa dipastikan sama.</li>
+      <li>Amplop Paperkita: toko resmi PAPERKITA.ID menampilkan <a href="https://www.tokopedia.com/paperkitaid/amplop-lebaran-idul-fitri-2027-ukuran-besar-uang-thr-tanpa-lipat-box-isi-50pcs-kwalitas-premium-box-1738004715450369277-1738004978248025341" target="_blank" rel="noopener noreferrer">Rp1.999 untuk box isi 50</a> (pre-order 3 hari). Harganya tidak wajar dan motifnya berbeda-beda, jadi cek di halaman pembayaran dulu.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="only-afiliasi">
   <div class="wrap">
     Sumber: Penawaran Produk di dasbor Shopee Affiliate (22 dan 23 Des 2026) dan Product Marketplace di aplikasi TikTok. Produk dicocokkan lewat judul dan jumlah terjual. Data TikTok diambil dari pencarian di Product Marketplace pada 22 dan 23 Des 2026. Link TikTok untuk daftar ini sebagian diberikan sendiri oleh Anda. Kakha tidak ditemukan di sana.
   </div>
@@ -898,9 +937,57 @@
     }
   });
 
+  // Belanja produksi: termurah yang ditemukan untuk tiap barang (23 Des 2026). key = nama di daftar afiliasi, dipakai untuk gambar.
+  var BELI = [
+    {"key": "Mukena 3 dewasa Premium Alluna", "name": "Mukena Alluna Kalluna", "where": "Tokopedia, toko Alluna", "price": 250000, "url": "https://www.tokopedia.com/alluna-163/alluna-mukena-dewasa-mewah-silk-lace-premium-2in1-kalluna-series-1737864217799132554-1737864352183977354", "note": ""},
+    {"key": "Mukena dewasa Alluna Vanya", "name": "Mukena Alluna Vanya", "where": "Tokopedia, toko Alluna", "price": 190000, "url": "https://www.tokopedia.com/alluna-163/alluna-mukena-dewasa-armaniaa-silk-lace-vanya-series-1737316146013439370-1737316570159351178", "note": ""},
+    {"key": "Mukena 2 dewasa hampers Tazbiya×Kemiso", "name": "Hampers Tazbiya×Kemiso, motif Tsabina White", "where": "Shopee, reseller", "price": 359000, "url": "https://shopee.co.id/product/171311412/28479558702", "note": "Cek stok warna White"},
+    {"key": "Al Quran MadinaQuran", "name": "Al Quran Heekaya Yaumee", "where": "Shopee", "price": 117550, "url": "https://shopee.co.id/product/303357208/24935171747", "note": ""},
+    {"key": "Tasbih smart Windear", "name": "Tasbih pintar Windear", "where": "TikTok", "price": 95990, "url": "https://shop-id.tokopedia.com/view/product/1734899769019631059", "note": ""},
+    {"key": "Mukena 2 anak Alluna", "name": "Mukena anak Alluna Vanya Kids", "where": "Tokopedia, toko Alluna", "price": 180000, "url": "https://www.tokopedia.com/alluna-163/alluna-mukena-anak-silk-lace-vanya-kids-series-1738758423003039114-1738758618456688010", "note": ""},
+    {"key": "Bubuk bukhur Ar Raudhah", "name": "Bukhur Ar Raudhah", "where": "TikTok", "price": 70500, "url": "https://shop-id.tokopedia.com/view/product/1729678177795476444", "note": ""},
+    {"key": "Sajadah 1 dewasa Cacastore (Zaafirah)", "name": "Sajadah travel Zaafirah, warna pink", "where": "Tokopedia, Zaafirah Sajadah", "price": 70800, "url": "https://www.tokopedia.com/butikhandcraft/sajadah-travel-n2-ukuran-70-110cm-motif-muslim-bunga-pouch-tasbih-012-1732238117033445001", "note": "Pilih warna 'pink', bukan 'pink premium'"},
+    {"key": "Gelang dzikir", "name": "Gelang dzikir batu alam", "where": "Shopee", "price": 40000, "url": "https://shopee.co.id/product/33127736/29233001019", "note": "Rp40.000-55.000 menurut varian"},
+    {"key": "Tempat bukhur Pretty Go", "name": "Tempat bukhur Pretty Go", "where": "Shopee", "price": 42000, "url": "https://shopee.co.id/product/1113049853/24174353227", "note": "Model kecil Rp42.000-45.000; model besar s.d. Rp102.600"},
+    {"key": "Amplop Idul Fitri Paperkita", "name": "Amplop Lebaran Paperkita isi 50", "where": "Shopee", "price": 16999, "url": "https://shopee.co.id/product/634529139/28921323371", "note": ""},
+    {"key": "Mukena 1 dewasa Kakha", "name": "Mukena Kakha Salem Pink", "where": "Tokopedia, toko Kakha", "price": 172400, "url": "https://www.tokopedia.com/kakhaofficial/kakha-mukena-polos-salem-pink-mukena-rayon-dewasa-mukena-jumbo-1729789948422554946", "note": ""},
+    {"key": "Mukena 1 anak Kakha", "name": "Mukena anak Kakha Aqsa", "where": "Tokopedia, toko Kakha", "price": 116750, "url": "https://www.tokopedia.com/kakhaofficial/kakha-mukena-anak-aqsa-series-1-9-tahun-mukena-couple-ibu-anak-mukena-rayon-mukena-balita-mukena-anak-polos-mukena-anak-motif-aqsa-fanta-s-af249", "note": "Harga ukuran S; ukuran L Rp152.450"},
+    {"key": "Khiban Kiaka Ceruty", "name": "Khiban Kiaka, ukuran Syar'i", "where": "Tokopedia, Kiaka hijab store", "price": 50600, "url": "https://www.tokopedia.com/kiakahijab/kiaka-french-square-syar-i-khimar-bandana-segi-empat-ceruty-ultimate-1731885764079617729-1735431972714612417", "note": "Ukuran Medium Rp42.320"},
+    {"key": "Khiban Amily Nata", "name": "Khiban Amily Nata", "where": "Tokopedia, toko Amily", "price": 89900, "url": "https://www.tokopedia.com/amily-hijab/amily-nata-french-square-1732371502920795462-1735881491096438086", "note": ""},
+    {"key": "Khiban Jawahra Lunera", "name": "Khiban Jawahra Lunera LITE", "where": "Tokopedia, toko Jawahra", "price": 55999, "url": "https://www.tokopedia.com/jawahra/jawahra-khiban-shoulder-khimar-bandana-lun-ra-hijab-umroh-hijab-syari-khimar-gomar-instant-muslim-1732970785287734463", "note": "Ukuran LITE 110/125 cm (NEW LONG 120/145 cm Rp64.999); pre-order 10 hari, harga flash sale"},
+    {"key": "Abaya gamis anti UV", "name": "Abaya anti UV Mahogany", "where": "Tokopedia, HDFASHI0N", "price": 105999, "url": "https://www.tokopedia.com/hdfashi0n/gamis-abaya-marbella-anti-uv-2026-dress-muslimah-elegan-payet-mutiara-eksklusif-seragam-umroh-haji-untuk-penampilan-menawan-1736686608124643324-1736686927631910908", "note": "Harga ukuran M, foto sama"},
+    {"key": "Abaya Rania (Ufaira Olshop)", "name": "Abaya Rania Ufaira", "where": "TikTok", "price": 157439, "url": "https://shop-id.tokopedia.com/view/product/1736033061427775350", "note": "Sudah termasuk voucher TikTok Shop; pre-order"},
+    {"key": "Sajadah Kubah Turki Berjaya", "name": "Sajadah Kubah Turki Berjaya", "where": "Shopee, toko Berjaya", "price": 81000, "url": "https://shopee.co.id/product/854628914/22349613621", "note": ""},
+    {"key": "Reed diffuser Summerspring 40 ml", "name": "Reed diffuser Summerspring 40 ml", "where": "Shopee, CV Summerspring Store", "price": 40750, "url": "https://shopee.co.id/product/539496686/14671268635", "note": "Harga dengan voucher"},
+    {"key": "Lilin Eclat Candles 150 g", "name": "Lilin Eclat 150 g", "where": "Tokopedia, toko Eclat", "price": 170871, "url": "https://www.tokopedia.com/eclat-candles/eclat-lilin-aromaterapi-premium-golden-bell-tutup-kaca-mewah-premium-scented-candle-es006-1731345989344986740", "note": "Harga diskon terbatas; 6 aroma"}
+  ];
+  function renderBelanja() {
+    var total = 0;
+    document.getElementById("buyList").innerHTML = BELI.map(function (b) {
+      total += b.price;
+      return '<li class="buy"><div>' + thumbHTML({ label: b.key }) + '</div><div><h3>' + b.name + '</h3>' +
+        '<p class="buy-price">' + rp(b.price) + '</p><p class="buy-where">' + b.where + '</p>' +
+        (b.note ? '<p class="buy-note">' + b.note + '</p>' : '') + '</div>' +
+        '<a class="buy-go" href="' + b.url + '" target="_blank" rel="noopener noreferrer">Buka di ' + b.where.split(",")[0] + '</a></li>';
+    }).join("");
+    document.getElementById("buyTotal").textContent = "Total " + rp(total);
+  }
+  function showView() {
+    var belanja = location.hash === "#belanja";
+    document.getElementById("viewBelanja").hidden = !belanja;
+    Array.prototype.forEach.call(document.querySelectorAll(".only-afiliasi"), function (el) { el.hidden = belanja; });
+    Array.prototype.forEach.call(document.querySelectorAll(".views a"), function (a) {
+      if ((a.getAttribute("href") === "#belanja") === belanja) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("hashchange", function () { showView(); window.scrollTo(0, 0); });
+
   renderStats();
   renderFilters();
   render();
+  renderBelanja();
+  showView();
 </script>
 </body>
 </html>
