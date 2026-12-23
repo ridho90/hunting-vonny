@@ -316,6 +316,11 @@
   .buy[data-s="1"], .buy[data-s="2"], .buy[data-s="3"], .buy[data-s="4"] { background: var(--st-bg); border: 2px solid var(--st-line); border-left-width: 8px; }
   .mc-key { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
   .mc-key[hidden] { display: none; }
+  .mc-by { grid-column: 1 / -1; margin: 6px 0 0; font-size: 0.78rem; color: var(--muted); }
+  .mc-who { display: inline-block; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-right: 4px; font-size: 0.78rem; }
+  .mc-who.Ridho { background: #17497f; color: #fff; }
+  .mc-who.Vonny { background: #a3286a; color: #fff; }
+  .mc-vids .mc-who { margin: 2px 0 0; padding: 0 5px; font-size: 0.62rem; }
   .mc-key span { font-size: 0.82rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 2px solid var(--st-line, var(--line)); background: var(--st-bg, var(--card)); }
   .mc-out { color: var(--avoid); }
   .mc-auth { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
@@ -1046,7 +1051,7 @@
   var GEL1 = ["Reed diffuser Summerspring 40 ml", "Tasbih smart Windear", "Khiban Jawahra Lunera", "Al Quran MadinaQuran", "Khiban Kiaka Ceruty", "Abaya Rania (Ufaira Olshop)"];
   var RAMADAN = new Date(2027, 1, 8);
 
-  var data = { budget: {}, beli: {}, barang: {}, konten: {}, iklan: {}, kas: {} };
+  var data = { budget: {}, beli: {}, barang: {}, konten: {}, iklan: {}, kas: {}, riwayat: {} };
   var user = null, store = null, error = "", pending = false;
 
   function $(id) { return document.getElementById(id); }
@@ -1079,18 +1084,18 @@
     var list = [];
     BELI.forEach(function (b) {
       var id = slug(b.key), d = data.beli[id];
-      if (d && d.status >= 2) list.push({ tanggal: d.tanggal || "", kategori: POS.produk, uraian: b.name, jumlah: d.harga != null ? d.harga : b.price, tgl: "beli:" + id });
+      if (d && d.status >= 2) list.push({ oleh: d.oleh, pada: d.pada, tanggal: d.tanggal || "", kategori: POS.produk, uraian: b.name, jumlah: d.harga != null ? d.harga : b.price, tgl: "beli:" + id });
     });
     vals(data.barang).forEach(function (x) {
-      if (x.status === 1) list.push({ tanggal: x.tanggal || (x.at ? hariIni(x.at) : ""), kategori: POS[x.pos], uraian: x.nama, jumlah: x.harga || 0, tgl: "barang:" + x.id });
+      if (x.status === 1) list.push({ oleh: x.oleh, pada: x.pada, tanggal: x.tanggal || (x.at ? hariIni(x.at) : ""), kategori: POS[x.pos], uraian: x.nama, jumlah: x.harga || 0, tgl: "barang:" + x.id });
     });
     vals(data.iklan).forEach(function (x) {
-      if (x.biaya) list.push({ tanggal: x.tanggal, kategori: POS.iklan, uraian: x.produk + " (" + x.platform + ")", jumlah: x.biaya });
-      if (x.komisi) list.push({ tanggal: x.tanggal, kategori: "Komisi " + x.platform, uraian: x.produk, jumlah: x.komisi, masuk: true });
+      if (x.biaya) list.push({ oleh: x.oleh, pada: x.pada, tanggal: x.tanggal, kategori: POS.iklan, uraian: x.produk + " (" + x.platform + ")", jumlah: x.biaya });
+      if (x.komisi) list.push({ oleh: x.oleh, pada: x.pada, tanggal: x.tanggal, kategori: "Komisi " + x.platform, uraian: x.produk, jumlah: x.komisi, masuk: true });
     });
     vals(data.kas).forEach(function (x) {
       var masuk = x.jenis === "masuk";
-      list.push({ tanggal: x.tanggal, kategori: masuk ? x.sumber : POS[x.pos], uraian: x.catatan || (masuk ? "Uang masuk" : "Pengeluaran lain"), jumlah: x.jumlah || 0, masuk: masuk, del: x.id });
+      list.push({ oleh: x.oleh, pada: x.pada, tanggal: x.tanggal, kategori: masuk ? x.sumber : POS[x.pos], uraian: x.catatan || (masuk ? "Uang masuk" : "Pengeluaran lain"), jumlah: x.jumlah || 0, masuk: masuk, del: x.id });
     });
     return list.sort(function (a, b) { return (b.tanggal || "").localeCompare(a.tanggal || ""); });
   }
@@ -1100,6 +1105,41 @@
       for (var i = 1; i <= 5; i++) if ((d["v" + i] || 0) >= min) a++;
       return a;
     }, 0);
+  }
+  // Hanya dua akun yang diizinkan, jadi cukup dibedakan dari namanya.
+  function siapa() { return /ridho/i.test(user.email || "") ? "Ridho" : "Vonny"; }
+  function waktu(ms) { return new Date(ms).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
+  function chip(nama) { return nama ? '<span class="mc-who ' + (nama === "Ridho" ? "Ridho" : "Vonny") + '">' + esc(nama) + '</span>' : ""; }
+  function jejak(d, kata) { return d && d.oleh ? '<p class="mc-by">' + chip(d.oleh) + (kata || "mengubah") + (d.pada ? ", " + waktu(d.pada) : "") + '</p>' : ""; }
+  function idBaru() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function namaDari(col, id, patch) {
+    var d = (data[col] || {})[id] || patch || {};
+    if (col === "beli") return (BELI.filter(function (b) { return slug(b.key) === id; })[0] || {}).name || id;
+    if (col === "konten") return PICKS.filter(function (l) { return slug(l) === id; })[0] || id;
+    if (col === "barang") return d.nama || "barang";
+    if (col === "iklan") return (d.produk || "iklan") + " (biaya " + rp(d.biaya || 0) + ", komisi " + rp(d.komisi || 0) + ")";
+    return (d.jenis === "masuk" ? "uang masuk " : "uang keluar ") + rp(d.jumlah || 0) + (d.catatan ? ", " + d.catatan : "");
+  }
+  function cerita(col, id, patch) {
+    function uang(v) { return v == null ? "dikosongkan" : rp(v); }
+    if (col === "budget") {
+      if ("total" in patch) return "Total modal: " + uang(patch.total);
+      var k = Object.keys(patch.rencana || {})[0];
+      return "Rencana " + POS[k] + ": " + uang(patch.rencana[k]);
+    }
+    var nama = namaDari(col, id, patch);
+    if ((col === "barang" || col === "iklan" || col === "kas") && !(data[col] || {})[id]) return "Menambah " + nama;
+    if (col === "konten") { var v = Object.keys(patch)[0]; return nama + ", video " + v.slice(1) + ": " + VIDEO[patch[v]]; }
+    if ("status" in patch) return nama + ": " + (col === "beli" ? BELI_STATUS : BARANG_STATUS)[patch.status];
+    if ("harga" in patch) return nama + ": harga " + uang(patch.harga);
+    return nama + ": tanggal bayar " + (patch.tanggal || "dikosongkan");
+  }
+  function catat(teks) { store.set("riwayat", idBaru(), { oleh: siapa(), pada: Date.now(), teks: teks }).catch(fail); }
+  function aktivitas() {
+    var rows = vals(data.riwayat).sort(function (a, b) { return b.pada - a.pada; }).slice(0, 30);
+    return '<div class="mc-card"><h3>Aktivitas terakhir</h3>' + (rows.length ? rows.map(function (x) {
+      return '<div class="mc-item">' + chip(x.oleh) + esc(x.teks) + '<p class="mc-by">' + waktu(x.pada) + '</p></div>';
+    }).join("") : '<p class="mc-note">Belum ada aktivitas tercatat.</p>') + '</div>';
   }
   function bar(value, max) {
     var w = max > 0 ? Math.min(100, value / max * 100) : 0;
@@ -1126,17 +1166,17 @@
       stat(bought + " / " + BELI.length, "barang sudah sampai") +
       stat(videoCount(4) + " / " + PICKS.length * 5, "video tayang") +
       stat(days + " hari", "ke Ramadan (perkiraan 8 Feb 2027)") + '</div>' +
-      '<div class="mc-card"><h3>Langkah berikutnya</h3><a class="mc-btn main" style="display:inline-flex;align-items:center;text-decoration:none" href="' + next[0] + '">' + next[1] + '</a></div>';
+      '<div class="mc-card"><h3>Langkah berikutnya</h3><a class="mc-btn main" style="display:inline-flex;align-items:center;text-decoration:none" href="' + next[0] + '">' + next[1] + '</a></div>' + aktivitas();
   }
 
   function budget() {
     var s = spent(), plan = data.budget.rencana || {}, total = data.budget.total;
     var planned = sum(plan);
-    var html = '<div class="mc-card"><h3>Total modal</h3>' + money("Rupiah", 'data-k="total"', total) +
+    var html = '<div class="mc-card"><h3>Total modal</h3>' + money("Rupiah", 'data-k="total"', total) + jejak((data.budget.jejak || {}).total) +
       '<p class="mc-note">Sudah dibagi ke pos: ' + rp(planned) + (total ? (planned > total ? ' <span class="mc-over">(melebihi modal ' + rp(planned - total) + ')</span>' : ", belum dibagi " + rp(total - planned)) : "") + '</p></div>';
     Object.keys(POS).forEach(function (k) {
       var p = plan[k] || 0;
-      html += '<div class="mc-card"><h3>' + POS[k] + '</h3>' + money("Rencana", 'data-k="rencana" data-pos="' + k + '"', plan[k]) +
+      html += '<div class="mc-card"><h3>' + POS[k] + '</h3>' + money("Rencana", 'data-k="rencana" data-pos="' + k + '"', plan[k]) + jejak((data.budget.jejak || {})[k]) +
         '<p class="mc-note">Terpakai ' + rp(s[k]) + (p ? (s[k] > p ? ', <span class="mc-over">lewat ' + rp(s[k] - p) + '</span>' : ", sisa " + rp(p - s[k])) : "") + '</p>' + bar(s[k], p) + '</div>';
     });
     var items = vals(data.barang).sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
@@ -1145,7 +1185,7 @@
       html += '<div class="mc-item"><b>' + esc(x.nama) + '</b> <span class="mc-note">' + POS[x.pos] + '</span><div class="mc-row">' +
         money("Harga", 'data-barang="' + x.id + '"', x.harga) +
         '<label class="mc-f">Status<select data-barang="' + x.id + '">' + opts(BARANG_STATUS, x.status || 0) + '</select></label>' +
-        '<button type="button" class="mc-btn" data-del="barang" data-id="' + x.id + '">Hapus</button></div></div>';
+        '<button type="button" class="mc-btn" data-del="barang" data-id="' + x.id + '">Hapus</button></div>' + jejak(x) + '</div>';
     });
     html += '<form class="mc-row" data-add="barang"><label class="mc-f">Nama barang<input name="nama" required maxlength="80" placeholder="Tripod"></label>' +
       '<label class="mc-f">Pos<select name="pos"><option value="alat">Alat syuting</option><option value="properti">Properti</option></select></label>' +
@@ -1161,9 +1201,9 @@
       html += '<div class="mc-item"><b>' + label + '</b><div class="mc-vids">';
       for (var i = 1; i <= 5; i++) {
         var s = d["v" + i] || 0;
-        html += '<button type="button" data-video="' + id + '" data-n="' + i + '" data-s="' + s + '">V' + i + '<br>' + VIDEO[s] + '</button>';
+        html += '<button type="button" data-video="' + id + '" data-n="' + i + '" data-s="' + s + '">V' + i + '<br>' + VIDEO[s] + (d["v" + i + "oleh"] ? '<br>' + chip(d["v" + i + "oleh"]) : "") + '</button>';
       }
-      html += '</div></div>';
+      html += '</div>' + jejak(d) + '</div>';
     });
     return html + '</div>';
   }
@@ -1196,7 +1236,7 @@
     if (rows.length) {
       html += '<div class="mc-card"><h3>Catatan</h3>';
       rows.forEach(function (x) {
-        html += '<div class="mc-item"><b>' + esc(x.tanggal) + ", " + esc(x.produk) + '</b><p class="mc-note">' + esc(x.platform) + ": iklan " + rp(x.biaya || 0) + ", order " + (x.order || 0) + ", komisi " + rp(x.komisi || 0) + '</p><button type="button" class="mc-btn" data-del="iklan" data-id="' + x.id + '">Hapus</button></div>';
+        html += '<div class="mc-item"><b>' + esc(x.tanggal) + ", " + esc(x.produk) + '</b><p class="mc-note">' + esc(x.platform) + ": iklan " + rp(x.biaya || 0) + ", order " + (x.order || 0) + ", komisi " + rp(x.komisi || 0) + '</p><button type="button" class="mc-btn" data-del="iklan" data-id="' + x.id + '">Hapus</button>' + jejak(x, "mencatat") + '</div>';
       });
       html += '</div>';
     }
@@ -1238,7 +1278,7 @@
         html += '<div class="mc-item">' + line(esc(t.uraian), (t.masuk ? "+" : "-") + rp(t.jumlah), t.masuk ? "mc-in" : "mc-out") +
           '<p class="mc-note">' + esc(t.kategori) + ", " + (t.tanggal ? esc(t.tanggal) : "belum bertanggal") + '</p>' +
           (t.tgl ? '<label class="mc-f">Tanggal bayar<input type="date" data-tgl="' + t.tgl + '" value="' + esc(t.tanggal) + '"></label>' : "") +
-          (t.del ? '<button type="button" class="mc-btn" data-del="kas" data-id="' + t.del + '">Hapus</button>' : "") + '</div>';
+          (t.del ? '<button type="button" class="mc-btn" data-del="kas" data-id="' + t.del + '">Hapus</button>' : "") + jejak(t) + '</div>';
       });
       html += '</div>';
     }
@@ -1260,6 +1300,9 @@
       }
       var d = data.beli[id] || {};
       li.setAttribute("data-s", d.status || 0);
+      var by = ctl.querySelector(".mc-jejak");
+      if (!by) { by = document.createElement("div"); by.className = "mc-jejak"; by.style.gridColumn = "1 / -1"; ctl.appendChild(by); }
+      by.innerHTML = jejak(d);
       var sel = ctl.querySelector("select"), inp = ctl.querySelector("input");
       if (document.activeElement !== sel) sel.value = d.status || 0;
       if (document.activeElement !== inp) inp.value = d.harga != null ? d.harga.toLocaleString("id-ID") : "";
@@ -1311,7 +1354,7 @@
     });
     $("mcError").hidden = !error;
     $("mcError").textContent = error;
-    $("mcAuth").innerHTML = user ? '<span>Masuk sebagai ' + esc(user.email) + '</span><button type="button" class="mc-btn" data-logout>Keluar</button>' :
+    $("mcAuth").innerHTML = user ? '<span>Masuk sebagai ' + chip(siapa()) + esc(user.email) + '</span><button type="button" class="mc-btn" data-logout>Keluar</button>' :
       (t === "belanja" && (FIREBASE_CONFIG || window.MC_STORE) ? '<button type="button" class="mc-btn" data-login>Masuk untuk checklist</button>' : "");
     belanjaControls();
     warnaKey();
@@ -1322,7 +1365,18 @@
     error = e && e.code === "permission-denied" ? "Akun ini tidak punya akses. Keluar, lalu masuk dengan akun tim." : "Gagal tersambung atau menyimpan: " + (e && (e.code || e.message) || e);
     paint();
   }
-  function save(col, id, patch) { error = ""; store.set(col, id, patch).catch(fail); }
+  function save(col, id, patch) {
+    error = "";
+    var teks = cerita(col, id, patch), stamp = { oleh: siapa(), pada: Date.now() };
+    // Budget satu dokumen, jadi jejaknya disimpan per kolom. Video disimpan per kotak.
+    if (col === "budget") { patch.jejak = {}; patch.jejak["total" in patch ? "total" : Object.keys(patch.rencana)[0]] = stamp; }
+    else {
+      if (col === "konten") patch[Object.keys(patch)[0] + "oleh"] = stamp.oleh;
+      patch.oleh = stamp.oleh; patch.pada = stamp.pada;
+    }
+    store.set(col, id, patch).catch(fail);
+    catat(teks);
+  }
 
   document.addEventListener("click", function (e) {
     var el = e.target.closest ? e.target.closest("[data-login],[data-logout],[data-video],[data-del]") : null;
@@ -1332,7 +1386,11 @@
     else if (el.hasAttribute("data-video")) {
       var patch = {}; patch["v" + el.getAttribute("data-n")] = (Number(el.getAttribute("data-s")) + 1) % VIDEO.length;
       save("konten", el.getAttribute("data-video"), patch);
-    } else if (window.confirm("Hapus catatan ini?")) store.remove(el.getAttribute("data-del"), el.getAttribute("data-id")).catch(fail);
+    } else if (window.confirm("Hapus catatan ini?")) {
+      var col = el.getAttribute("data-del"), id = el.getAttribute("data-id"), teks = "Menghapus " + namaDari(col, id);
+      store.remove(col, id).catch(fail);
+      catat(teks);
+    }
   });
 
   document.addEventListener("change", function (e) {
@@ -1370,7 +1428,7 @@
     document.activeElement.blur();
     f.reset();
     all("#viewMc form [name]").forEach(function (el) { if (el.form === f) el.value = el.defaultValue || (el.options ? el.options[0].value : ""); });
-    save(col, Date.now().toString(36) + Math.random().toString(36).slice(2, 7), doc);
+    save(col, idBaru(), doc);
   });
 
   window.addEventListener("hashchange", function () { error = ""; paint(); window.scrollTo(0, 0); });
@@ -1399,7 +1457,7 @@
     store = s;
     store.onUser(function (u) {
       user = u; error = ""; store.unwatch();
-      data = { budget: {}, beli: {}, barang: {}, konten: {}, iklan: {}, kas: {} };
+      data = { budget: {}, beli: {}, barang: {}, konten: {}, iklan: {}, kas: {}, riwayat: {} };
       if (u) Object.keys(data).forEach(function (col) {
         store.watch(col, function (o) { data[col] = col === "budget" ? (o.utama || {}) : o; paint(); }, fail);
       });
