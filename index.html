@@ -4,14 +4,15 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f1e4">
 <title>Hunting Vonny: harga dan komisi produk afiliasi Shopee dan TikTok</title>
 <style>
   :root {
-    --paper: #f2f5f3;
-    --card: #ffffff;
-    --ink: #16232b;
-    --muted: #54646c;
-    --line: #d7dedb;
+    --paper: #f6f1e4;
+    --card: #fffdf7;
+    --ink: #1c2a23;
+    --muted: #55625a;
+    --line: #e3dbc6;
     --shopee: #d2451e;
     --shopee-soft: #fbe9e3;
     --tiktok: #101820;
@@ -25,6 +26,8 @@
     --nolink: #5d6a70;
     --nolink-soft: #e8ecee;
     --focus: #1a5fd0;
+    --brand: #1f4d3a;
+    --gold: #b8934a;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -57,7 +60,7 @@
   /* Toolbar */
   .toolbar {
     position: sticky; top: 0; z-index: 5;
-    background: rgba(242,245,243,0.96);
+    background: rgba(246,241,228,0.96);
     backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--line);
     padding: 12px 0;
@@ -69,7 +72,7 @@
     border: 1px solid var(--line); background: var(--card); color: var(--ink);
     padding: 7px 14px; border-radius: 999px; cursor: pointer;
   }
-  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
   .field { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; color: var(--muted); }
   .field input, .field select {
     font: inherit; color: var(--ink);
@@ -87,7 +90,7 @@
   .count { color: var(--muted); margin: 0 0 14px; font-size: 0.95rem; }
   .list { display: grid; gap: 14px; }
   .group { margin: 0 0 36px; }
-  .group-head { margin: 0 0 14px; padding: 0 0 10px; border-bottom: 3px solid var(--ink); }
+  .group-head { margin: 0 0 14px; padding: 0 0 10px; border-bottom: 2px solid var(--gold); }
   .group.hunt .group-head { border-bottom-color: #17497f; }
   .group-head h2 {
     margin: 0 0 4px;
@@ -118,7 +121,7 @@
   .pill.avoid { background: var(--avoid-soft); color: var(--avoid); }
   .pill.nolink { background: var(--nolink-soft); color: var(--nolink); }
   .pill.hunt { background: #e0eefb; color: #17497f; }
-  .pill.pick { background: var(--ink); color: #fff; }
+  .pill.pick { background: var(--brand); color: #fff; }
 
   .plat {
     border-radius: 10px; padding: 14px 14px 12px;
@@ -127,7 +130,7 @@
   }
   .plat.shopee { border-top: 4px solid var(--shopee); }
   .plat.tiktok { border-top: 4px solid var(--tiktok); }
-  .plat.empty { border-style: dashed; border-top-style: dashed; background: #fafbfa; justify-content: center; }
+  .plat.empty { border-style: dashed; border-top-style: dashed; background: #fbf8ee; justify-content: center; }
   .plat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .plat-name { font-weight: 700; font-size: 0.98rem; }
   .shopee .plat-name { color: var(--shopee); }
@@ -135,7 +138,7 @@
   .bigger { font-size: 0.82rem; font-weight: 600; background: var(--ads-soft); color: var(--ads); padding: 2px 9px; border-radius: 999px; }
   .earn { font-size: 1.75rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; margin-top: 2px; }
   .earn-label { font-size: 0.88rem; color: var(--muted); margin-top: -2px; }
-  .bar { height: 8px; background: #e7ecea; border-radius: 4px; overflow: hidden; margin: 4px 0 4px; }
+  .bar { height: 8px; background: #ece6d5; border-radius: 4px; overflow: hidden; margin: 4px 0 4px; }
   .bar i { display: block; height: 100%; border-radius: 4px; width: 0; transition: width 0.7s ease-out; }
   .shopee .bar i { background: var(--shopee); }
   .tiktok .bar i { background: var(--tiktok); }
@@ -147,11 +150,11 @@
   .match.guess { background: #fdf0d2; color: #7a4f00; }
   .plat-info { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
   .plat-link { margin: 6px 0 0; font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
-  .plat-link a { color: var(--focus); font-weight: 600; }
+  .plat-link a { color: var(--brand); font-weight: 600; }
   .plat-link .copy { font: inherit; font-size: 0.85rem; border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 2px 9px; cursor: pointer; }
   .plat-link .alt-link { flex-basis: 100%; }
   .plat-link .untested { color: #7a4f00; background: #fdf0d2; border-radius: 999px; padding: 1px 8px; font-size: 0.8rem; }
-  .sim { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--ink); border-radius: 12px; padding: 20px 22px; margin: 0 0 30px; }
+  .sim { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--brand); border-radius: 12px; padding: 20px 22px; margin: 0 0 30px; }
   .sim h2 { margin: 0 0 4px; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.5rem; }
   .sim-lede { margin: 0 0 14px; color: var(--muted); max-width: 75ch; }
   .sim-inputs { display: flex; flex-wrap: wrap; gap: 12px 22px; margin: 0 0 16px; }
@@ -183,7 +186,7 @@
   .panel li { margin: 5px 0; }
   .panel p { margin: 6px 0; }
   footer { padding: 26px 0 50px; color: var(--muted); font-size: 0.92rem; }
-  code { background: #e7ecea; padding: 1px 6px; border-radius: 4px; font-size: 0.92em; }
+  code { background: #ece6d5; padding: 1px 6px; border-radius: 4px; font-size: 0.92em; }
 
   @media (max-width: 920px) {
     .item { grid-template-columns: 1fr; }
@@ -195,12 +198,18 @@
   .info .head { display: flex; gap: 12px; align-items: flex-start; margin: 8px 0 10px; }
   .info .head h3 { margin-top: 0; }
   .info .head .link-title { margin-bottom: 0; }
-  .thumb { flex: 0 0 96px; width: 96px; height: 96px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+  .thumb { flex: 0 0 96px; width: 96px; height: 108px; border-radius: 50% 50% 10px 10px / 36% 36% 10px 10px; overflow: hidden; border: 1.5px solid var(--gold); background: #fff; }
   .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .thumb[hidden] { display: none; }
   .sim-box > summary { cursor: pointer; }
   .sim-box > summary h2 { display: inline; }
   .reading { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+
+  /* Gaya: krem, hijau tua, emas tipis; judul serif; bingkai gambar lengkung. */
+  h1, .group-head h2, .sim h2, .stats b { color: var(--brand); }
+  .info h3 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; color: var(--brand); }
+  .plat { background: #fff; }
+  .plat.empty { background: #fbf8ee; }
 
   /* Ponsel: kartu ringkas, Shopee dan TikTok berdampingan, rincian dibuka per produk. */
   @media (max-width: 640px) {
@@ -240,8 +249,8 @@
     .item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 12px; }
     .info { grid-column: 1 / -1; }
     .info .head { gap: 10px; margin: 8px 0 0; }
-    .thumb { flex-basis: 88px; width: 88px; height: 88px; }
-    .info h3 { font-size: 1rem; margin: 6px 0 2px; }
+    .thumb { flex-basis: 88px; width: 88px; height: 100px; }
+    .info h3 { font-size: 1.08rem; margin: 6px 0 2px; }
     .info .link-title { font-size: 0.82rem; margin: 0; }
     .info .note { display: none; }
     .pill { font-size: 0.75rem; padding: 2px 8px; }
@@ -272,7 +281,7 @@
     dl.facts dt { white-space: nowrap; }
     .item:not(.open) .plat-link > a { font-size: 0.78rem; }
     .item.open .info .note { display: block; margin-top: 8px; font-size: 0.85rem; }
-    .more-btn { display: block; grid-column: 1 / -1; min-height: 44px; font: inherit; font-weight: 600; font-size: 0.88rem; color: var(--focus); background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+    .more-btn { display: block; grid-column: 1 / -1; min-height: 44px; font: inherit; font-weight: 600; font-size: 0.88rem; color: var(--brand); background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
     .panel { padding: 14px; }
   }
   @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
