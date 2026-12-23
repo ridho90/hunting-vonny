@@ -308,6 +308,15 @@
   .mc-line { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-variant-numeric: tabular-nums; margin: 4px 0; }
   .mc-line b { white-space: nowrap; }
   .mc-in { color: var(--ads); }
+  /* Warna kartu belanja menurut status. */
+  [data-s="1"] { --st-bg: #eee6f8; --st-line: #7a4fb0; }
+  .buy[data-s="2"], .mc-key span[data-s="2"] { --st-bg: #ffe9b8; --st-line: #b97f00; }
+  .buy[data-s="3"], .mc-key span[data-s="3"] { --st-bg: #d5e8fc; --st-line: #1f66c1; }
+  .buy[data-s="4"], .mc-key span[data-s="4"] { --st-bg: #cfeeda; --st-line: #1b6f45; }
+  .buy[data-s="1"], .buy[data-s="2"], .buy[data-s="3"], .buy[data-s="4"] { background: var(--st-bg); border: 2px solid var(--st-line); border-left-width: 8px; }
+  .mc-key { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .mc-key[hidden] { display: none; }
+  .mc-key span { font-size: 0.82rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 2px solid var(--st-line, var(--line)); background: var(--st-bg, var(--card)); }
   .mc-out { color: var(--avoid); }
   .mc-auth { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
   .mc-btn { font: inherit; font-weight: 600; font-size: 0.92rem; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--brand); cursor: pointer; }
@@ -1242,7 +1251,7 @@
     cards.forEach(function (li, i) {
       var b = BELI[i], id = slug(b.key);
       var ctl = li.querySelector(".mc-ctl");
-      if (!user) { if (ctl) ctl.remove(); return; }
+      if (!user) { if (ctl) ctl.remove(); li.removeAttribute("data-s"); return; }
       if (!ctl) {
         ctl = document.createElement("div");
         ctl.className = "mc-ctl";
@@ -1250,10 +1259,22 @@
         li.appendChild(ctl);
       }
       var d = data.beli[id] || {};
+      li.setAttribute("data-s", d.status || 0);
       var sel = ctl.querySelector("select"), inp = ctl.querySelector("input");
       if (document.activeElement !== sel) sel.value = d.status || 0;
       if (document.activeElement !== inp) inp.value = d.harga != null ? d.harga.toLocaleString("id-ID") : "";
     });
+  }
+
+  // Keterangan warna beserta jumlah barang per status.
+  function warnaKey() {
+    var key = $("mcKey");
+    if (!key) { $("buyList").insertAdjacentHTML("beforebegin", '<div class="mc-key" id="mcKey"></div>'); key = $("mcKey"); }
+    key.hidden = !user;
+    key.innerHTML = BELI_STATUS.map(function (t, i) {
+      var n = BELI.filter(function (b) { return ((data.beli[slug(b.key)] || {}).status || 0) === i; }).length;
+      return '<span data-s="' + i + '">' + t + " " + n + '</span>';
+    }).join("");
   }
 
   function gate() {
@@ -1293,6 +1314,7 @@
     $("mcAuth").innerHTML = user ? '<span>Masuk sebagai ' + esc(user.email) + '</span><button type="button" class="mc-btn" data-logout>Keluar</button>' :
       (t === "belanja" && (FIREBASE_CONFIG || window.MC_STORE) ? '<button type="button" class="mc-btn" data-login>Masuk untuk checklist</button>' : "");
     belanjaControls();
+    warnaKey();
   }
 
   // ---- Simpan ----
