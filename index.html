@@ -285,7 +285,7 @@
 
 <footer>
   <div class="wrap">
-    Sumber: Penawaran Produk di dasbor Shopee Affiliate (22 Des 2026) dan Product Marketplace di aplikasi TikTok. Produk dicocokkan lewat judul dan jumlah terjual. Data TikTok diambil dari pencarian di Product Marketplace pada 22 Des 2026. Link TikTok untuk daftar awal sebagian diberikan sendiri oleh Anda. Kakha dan abaya Mouzza tidak ditemukan di sana, dan Travel N2 tidak bisa dicocokkan dengan pasti. Produk hasil hunting diambil dari pencarian Shopee berdasarkan komisi, jumlah terjual, dan harga.
+    Sumber: Penawaran Produk di dasbor Shopee Affiliate (22 dan 23 Des 2026) dan Product Marketplace di aplikasi TikTok. Produk dicocokkan lewat judul dan jumlah terjual. Data TikTok diambil dari pencarian di Product Marketplace pada 22 dan 23 Des 2026. Link TikTok untuk daftar ini sebagian diberikan sendiri oleh Anda. Kakha tidak ditemukan di sana.
   </div>
 </footer>
 
@@ -348,7 +348,7 @@
       note: "Buat video terpisah untuk tiap platform karena barangnya beda. Shopee: 4RB+ terjual, media sosial 7% + 1,5% = Rp9.891. Jangan klaim perlindungan UV tanpa bukti dari penjual." },
     { label: "Abaya Rania (Ufaira Olshop)", title: "Ufaira Olshop Abaya Gamis Rania, Simple Mewah Elegan, bahan Golden Crush", v: "ads",
       s: { price: 193550, pct: 12 }, t: { price: 159119, earn: 11232, m: "Cocok", info: "Toko sama (Ufaira Olshop), 35,6K terjual, rating 4,9, berlabel Top selling #7." },
-      note: "Abaya paling laku di hasil hunting (10RB+ terjual di Shopee). Komisi Shopee 12% jauh di atas mukena. Bisa mengisi slot Abaya." },
+      note: "10RB+ terjual di Shopee. Komisi Shopee 12% jauh di atas mukena." },
     { label: "Sajadah Kubah Turki Berjaya", title: "Sajadah Kubah Polos Turki Tebal Premium Anti Slip, gratis kartu ucapan (Berjaya Toko Muslim)", v: "organic",
       s: { price: 99000, pct: 8 }, t: { price: 95000, earn: 7920, m: "Cocok", info: "Merek Berjaya sama dengan toko Shopee, 5,7K terjual, rating 4,9. Listing TikTok adalah varian Kubah Busa (List Gold)." },
       note: "Di daftar Anda: Sajadah 3 dewasa kubah Berjaya. Terjual 10RB+ di Shopee, rating 4,9. Komisi media sosial 8% + 1,5%. Komisi per order kecil, jadi untuk konten organik. Harga flash sale TikTok bisa berubah. Dicek 22 Des 2026." },
@@ -357,7 +357,7 @@
       note: "10RB+ terjual, rating 4,9. Komisi 17% (media sosial 17% + 1,5%). Berlabel Sampel Gratis, bisa diajukan di aplikasi Shopee. Dicek di Shopee Affiliate 22 Des 2026. Jangan klaim manfaat kesehatan di video." },
     { label: "Lilin Eclat Candles 150 g", title: "Eclat Candles Boutique Lounge Collection, soy candle 150 g", v: "organic",
       s: { price: 195871, pct: 10 }, t: { price: 191871, earn: 19587, m: "Cocok", info: "Merek Eclat Candles, Boutique Lounge Collection, sama dengan Shopee. Komisi 10%, 2,4K terjual, rating 4,9." },
-      note: "1RB+ terjual, rating 4,9. Komisi per order paling besar di kelompok ini (Rp19.587), tetapi harganya premium. Berlabel Sampel Gratis. Dicek di Shopee Affiliate 22 Des 2026. Jangan klaim manfaat kesehatan di video." },
+      note: "1RB+ terjual, rating 4,9. Komisi per order Rp19.587, tetapi harganya premium. Berlabel Sampel Gratis. Dicek di Shopee Affiliate 22 Des 2026. Jangan klaim manfaat kesehatan di video." },
     // ---- Item dari daftar awal yang menunggu link ----
   ];
 
@@ -682,7 +682,7 @@
     var el = document.getElementById("list");
     var orig = list.filter(function (p) { return !p.hunt; });
     var html = "";
-    if (orig.length) html += groupHTML("orig", "Daftar awal Anda", "Produk dari catatan Afiliasi Anda.", orig, max);
+    if (orig.length) html += groupHTML("orig", "Daftar produk Anda", "Produk dari catatan Afiliasi Anda.", orig, max);
     el.innerHTML = html || '<div class="none">Tidak ada produk yang cocok. Ubah filter atau kata pencarian.</div>';
     document.getElementById("count").textContent = "Menampilkan " + list.length + " dari " + P.length + " item";
     // Isi lebar batang setelah elemen ada, supaya transisi berjalan sekali.
@@ -704,7 +704,7 @@
     var count = function (v) { return P.filter(function (p) { return p.v === v; }).length; };
     var linked = P.filter(function (p) { return p.s; }).length;
     var items = [
-      [P.filter(function (p) { return !p.hunt; }).length, "item daftar awal"],
+      [P.filter(function (p) { return !p.hunt; }).length, "produk di daftar Anda"],
       [linked, "produk Shopee sudah dicek"],
       [P.filter(function (p) { return p.t; }).length, "produk dengan data TikTok"],
       [count("ads"), "kandidat iklan"],
