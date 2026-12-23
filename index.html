@@ -203,9 +203,9 @@
     header.top { padding: 16px 0 10px; }
     h1 { font-size: 1.5rem; margin-bottom: 4px; }
     .lede { display: none; }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
-    .stats li { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
-    .stats b { display: block; font-size: 1.15rem; line-height: 1.2; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+    .stats li { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+    .stats b { display: block; font-size: 1.05rem; line-height: 1.2; }
     .stats span { display: block; font-size: 0.72rem; line-height: 1.25; }
 
     .toolbar { padding: 8px 0; }
@@ -224,6 +224,7 @@
     .sim-box[open] { padding-bottom: 10px; }
     .sim-lede { font-size: 0.9rem; }
     .sim-inputs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: end; }
+    .sim-inputs .field:last-child { grid-column: 1 / -1; }
     .sim-split { display: grid; gap: 2px; font-size: 0.95rem; }
 
     .group { margin-bottom: 20px; }
@@ -297,7 +298,7 @@
 
 <main class="wrap">
   <section class="sim" aria-labelledby="sim-title">
-    <details class="sim-box" id="simBox" open>
+    <details class="sim-box" id="simBox">
     <summary><h2 id="sim-title">Simulasi budget iklan</h2></summary>
     <p class="sim-lede">Hitungan balik modal untuk budget harian yang bisa dibagi antara Shopee dan TikTok. Balik modal berarti komisi bersih dari pesanan sama dengan biaya iklan.</p>
     <div class="sim-inputs">
@@ -585,7 +586,7 @@
     return m;
   }
 
-  if (window.matchMedia("(max-width: 640px)").matches) document.getElementById("simBox").open = false;
+  if (window.matchMedia("(min-width: 641px)").matches) document.getElementById("simBox").open = true;
   document.getElementById("list").addEventListener("click", function (e) {
     var btn = e.target.closest(".more-btn");
     if (!btn) return;
