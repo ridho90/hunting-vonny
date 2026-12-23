@@ -316,6 +316,7 @@
   .buy[data-s="1"], .buy[data-s="2"], .buy[data-s="3"], .buy[data-s="4"] { background: var(--st-bg); border: 2px solid var(--st-line); border-left-width: 8px; }
   .mc-key { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
   .mc-key[hidden] { display: none; }
+  .mc-gsi { min-height: 44px; color-scheme: light; }
   .mc-by { grid-column: 1 / -1; margin: 6px 0 0; font-size: 0.78rem; color: var(--muted); }
   .mc-who { display: inline-block; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-right: 4px; font-size: 0.78rem; }
   .mc-who.Ridho { background: #17497f; color: #fff; }
@@ -1042,6 +1043,8 @@
   // Isi dari Firebase console (Project settings > Your apps). Nilai ini memang publik; datanya dijaga aturan Firestore.
   var FIREBASE_CONFIG = {"apiKey": "AIzaSyA_Q6RpnWs3O0G9Z7YFV3GJk3NdCRu_a7w", "authDomain": "hunting-vonny.firebaseapp.com", "projectId": "hunting-vonny", "storageBucket": "hunting-vonny.firebasestorage.app", "messagingSenderId": "950434473087", "appId": "1:950434473087:web:efbee5c73326b2c06f0b4a"};
   var SDK = "https://www.gstatic.com/firebasejs/12.6.0/";
+  // ID klien web (publik). Alamat halaman harus terdaftar di "Authorized JavaScript origins" pada Google Cloud console.
+  var GOOGLE_CLIENT_ID = "950434473087-6jn0mrbl7m64a1coqtn8sl324dqavu1o.apps.googleusercontent.com";
   var TABS = ["ringkasan", "budget", "belanja", "konten", "iklan", "laporan", "produk"];
   var SUMBER = ["Komisi Shopee", "Komisi TikTok", "Bonus", "Modal tambahan", "Lainnya"];
   var POS = { produk: "Produk", properti: "Properti", alat: "Alat syuting", iklan: "Iklan", cadangan: "Cadangan" };
@@ -1356,8 +1359,33 @@
     $("mcError").textContent = error;
     $("mcAuth").innerHTML = user ? '<span>Masuk sebagai ' + chip(siapa()) + esc(user.email) + '</span><button type="button" class="mc-btn" data-logout>Keluar</button>' :
       (t === "belanja" && (FIREBASE_CONFIG || window.MC_STORE) ? '<button type="button" class="mc-btn" data-login>Masuk untuk checklist</button>' : "");
+    tombolGoogle();
     belanjaControls();
     warnaKey();
+  }
+
+  // ---- Tombol masuk ----
+  var gsiReady;
+  function loadGsi(onToken) {
+    if (!gsiReady) gsiReady = new Promise(function (ok, gagal) {
+      var s = document.createElement("script");
+      s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+      s.onload = function () { window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: function (r) { onToken(r.credential); } }); ok(); };
+      s.onerror = gagal;
+      document.head.appendChild(s);
+    });
+    return gsiReady;
+  }
+  // Tombol biasa (popup Firebase) tetap ada sebagai cadangan bila skrip Google tidak termuat.
+  function tombolGoogle() {
+    if (user || !store || !store.button) return;
+    all("[data-login]").forEach(function (el) {
+      if (el.hidden) return;
+      var box = document.createElement("div");
+      box.className = "mc-gsi";
+      el.parentNode.insertBefore(box, el);
+      store.button(box).then(function () { el.hidden = true; }).catch(function () { box.remove(); });
+    });
   }
 
   // ---- Simpan ----
@@ -1443,6 +1471,11 @@
       var stops = [];
       return {
         login: function () { return A.signInWithPopup(auth, new A.GoogleAuthProvider()); },
+        button: function (box) {
+          return loadGsi(function (token) { A.signInWithCredential(auth, A.GoogleAuthProvider.credential(token)).catch(fail); }).then(function () {
+            window.google.accounts.id.renderButton(box, { type: "standard", theme: "outline", size: "large", text: "signin_with", locale: "id", width: 260 });
+          });
+        },
         logout: function () { return A.signOut(auth); },
         onUser: function (fn) { A.onAuthStateChanged(auth, fn); },
         watch: function (col, fn, err) { stops.push(F.onSnapshot(F.collection(db, col), function (snap) { var o = {}; snap.forEach(function (d) { o[d.id] = d.data(); }); fn(o); }, err)); },
