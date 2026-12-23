@@ -302,6 +302,38 @@
   .buy-go { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--brand); font-weight: 600; font-size: 0.92rem; text-decoration: none; }
   .buy-other { margin: 0 0 40px; }
   .buy-other a { color: var(--brand); font-weight: 600; }
+  /* Mission control */
+  .views { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 640px; }
+  @media (max-width: 640px) { .views { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .mc-auth { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
+  .mc-btn { font: inherit; font-weight: 600; font-size: 0.92rem; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--brand); cursor: pointer; }
+  .mc-btn.main { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .mc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; margin: 0 0 14px; }
+  .mc-stat, .mc-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .mc-card { margin: 0 0 12px; }
+  .mc-stat b { display: block; font-size: 1.25rem; color: var(--brand); font-variant-numeric: tabular-nums; }
+  .mc-stat span { font-size: 0.8rem; color: var(--muted); }
+  .mc-card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--brand); }
+  .mc-bar { height: 8px; background: #ece6d5; border-radius: 4px; overflow: hidden; }
+  .mc-bar i { display: block; height: 100%; background: var(--brand); }
+  .mc-bar.over i { background: var(--avoid); }
+  .mc-over { color: var(--avoid); font-weight: 600; }
+  .mc-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 8px; align-items: end; margin: 8px 0 0; }
+  .mc-f { display: flex; flex-direction: column; gap: 2px; font-size: 0.8rem; color: var(--muted); min-width: 0; }
+  .mc-f input, .mc-f select { font: inherit; font-size: 16px; min-height: 44px; width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); padding: 0 10px; }
+  .mc-ctl { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .mc-tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--ads-soft); color: var(--ads); margin: 4px 0 0; }
+  .mc-tag.skip { background: var(--nolink-soft); color: var(--nolink); }
+  .mc-vids { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .mc-vids button { font: inherit; font-size: 0.72rem; line-height: 1.2; min-height: 48px; padding: 2px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+  .mc-vids button[data-s="1"] { background: var(--organic-soft); }
+  .mc-vids button[data-s="2"] { background: #fdf0d2; }
+  .mc-vids button[data-s="3"] { background: #fbe9e3; }
+  .mc-vids button[data-s="4"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .mc-item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .mc-item:first-of-type { border-top: 0; }
+  .mc-note { font-size: 0.82rem; color: var(--muted); margin: 6px 0; }
+  .mc-err { background: var(--avoid-soft); color: var(--avoid); border-radius: 8px; padding: 8px 12px; margin: 0 0 12px; font-size: 0.9rem; }
   @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
   @media print {
     .toolbar { display: none; }
@@ -315,10 +347,16 @@
 <header class="top">
   <div class="wrap">
     <h1>Hunting Vonny</h1>
-    <nav class="views" aria-label="Pilih daftar">
-      <a href="#afiliasi" aria-current="page">Produk afiliasi</a>
-      <a href="#belanja">Belanja produksi</a>
+    <nav class="views" aria-label="Menu">
+      <a href="#ringkasan">Ringkasan</a>
+      <a href="#budget">Budget</a>
+      <a href="#belanja">Belanja</a>
+      <a href="#konten">Konten</a>
+      <a href="#iklan">Iklan</a>
+      <a href="#produk">Produk</a>
     </nav>
+    <div class="mc-auth" id="mcAuth"></div>
+    <p class="mc-err" id="mcError" role="alert" hidden></p>
     <div class="only-afiliasi">
     <p class="lede">Daftar 21 produk Anda, dengan harga dan komisi per order di Shopee dan TikTok. Gunakan halaman ini untuk memilih 18 produk untuk 90 posting dan produk yang layak diiklankan.</p>
     <ul class="stats" id="stats" aria-label="Ringkasan"></ul>
@@ -403,6 +441,8 @@
   </section>
 </main>
 </div>
+
+<main class="wrap" id="viewMc" hidden></main>
 
 <main class="wrap" id="viewBelanja" hidden>
   <p class="buy-total" id="buyTotal"></p>
@@ -972,22 +1012,309 @@
     }).join("");
     document.getElementById("buyTotal").textContent = "Total " + rp(total);
   }
-  function showView() {
-    var belanja = location.hash === "#belanja";
-    document.getElementById("viewBelanja").hidden = !belanja;
-    Array.prototype.forEach.call(document.querySelectorAll(".only-afiliasi"), function (el) { el.hidden = belanja; });
-    Array.prototype.forEach.call(document.querySelectorAll(".views a"), function (a) {
-      if ((a.getAttribute("href") === "#belanja") === belanja) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
-    });
-  }
-  window.addEventListener("hashchange", function () { showView(); window.scrollTo(0, 0); });
-
   renderStats();
   renderFilters();
   render();
   renderBelanja();
-  showView();
+</script>
+<script>
+(function () {
+  "use strict";
+  // Isi dari Firebase console (Project settings > Your apps). Nilai ini memang publik; datanya dijaga aturan Firestore.
+  var FIREBASE_CONFIG = {"apiKey": "AIzaSyA_Q6RpnWs3O0G9Z7YFV3GJk3NdCRu_a7w", "authDomain": "hunting-vonny.firebaseapp.com", "projectId": "hunting-vonny", "storageBucket": "hunting-vonny.firebasestorage.app", "messagingSenderId": "950434473087", "appId": "1:950434473087:web:efbee5c73326b2c06f0b4a"};
+  var SDK = "https://www.gstatic.com/firebasejs/12.6.0/";
+  var TABS = ["ringkasan", "budget", "belanja", "konten", "iklan", "produk"];
+  var POS = { produk: "Produk", properti: "Properti", alat: "Alat syuting", iklan: "Iklan", cadangan: "Cadangan" };
+  var BELI_STATUS = ["Belum", "Sampel diajukan", "Dipesan", "Sampai", "Sudah disyuting"];
+  var BARANG_STATUS = ["Rencana", "Dibeli"];
+  var VIDEO = ["Belum", "Naskah", "Syuting", "Edit", "Tayang"];
+  var GEL1 = ["Reed diffuser Summerspring 40 ml", "Tasbih smart Windear", "Khiban Jawahra Lunera", "Al Quran MadinaQuran", "Khiban Kiaka Ceruty", "Abaya Rania (Ufaira Olshop)"];
+  var RAMADAN = new Date(2027, 1, 8);
+
+  var data = { budget: {}, beli: {}, barang: {}, konten: {}, iklan: {} };
+  var user = null, store = null, error = "", pending = false;
+
+  function $(id) { return document.getElementById(id); }
+  function all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function num(v) { var n = parseInt(String(v).replace(/[^0-9]/g, ""), 10); return isNaN(n) ? null : n; }
+  function vals(o) { return Object.keys(o).map(function (k) { return Object.assign({ id: k }, o[k]); }); }
+  function product(label) { return P.filter(function (p) { return p.label === label; })[0]; }
+  function netKomisi(label) { var p = product(label); return p ? p.s.price * p.s.pct / 100 * 0.85 : 0; }
+
+  // ---- Hitungan ----
+  function spent() {
+    var out = { produk: 0, properti: 0, alat: 0, iklan: 0, cadangan: 0 };
+    BELI.forEach(function (b) {
+      var d = data.beli[slug(b.key)];
+      if (d && d.status >= 2) out.produk += d.harga != null ? d.harga : b.price;
+    });
+    vals(data.barang).forEach(function (x) { if (x.status === 1) out[x.pos] += x.harga || 0; });
+    vals(data.iklan).forEach(function (x) { out.iklan += x.biaya || 0; });
+    return out;
+  }
+  function sum(o) { return Object.keys(o).reduce(function (a, k) { return a + (o[k] || 0); }, 0); }
+  function komisi() { return vals(data.iklan).reduce(function (a, x) { return a + (x.komisi || 0); }, 0); }
+  function videoCount(min) {
+    return PICKS.reduce(function (a, label) {
+      var d = data.konten[slug(label)] || {};
+      for (var i = 1; i <= 5; i++) if ((d["v" + i] || 0) >= min) a++;
+      return a;
+    }, 0);
+  }
+  function bar(value, max) {
+    var w = max > 0 ? Math.min(100, value / max * 100) : 0;
+    return '<div class="mc-bar' + (max > 0 && value > max ? " over" : "") + '"><i style="width:' + w.toFixed(1) + '%"></i></div>';
+  }
+  function stat(value, label) { return '<div class="mc-stat"><b>' + value + '</b><span>' + label + '</span></div>'; }
+  function opts(list, cur) { return list.map(function (t, i) { return '<option value="' + i + '"' + (i === cur ? " selected" : "") + '>' + t + '</option>'; }).join(""); }
+  function money(label, attrs, value) {
+    return '<label class="mc-f">' + label + '<input inputmode="numeric" ' + attrs + ' value="' + (value != null ? value.toLocaleString("id-ID") : "") + '"></label>';
+  }
+
+  // ---- Tampilan ----
+  function ringkasan() {
+    var s = spent(), total = data.budget.total || 0, used = sum(s), k = komisi();
+    var days = Math.max(0, Math.ceil((RAMADAN - new Date()) / 864e5));
+    var bought = BELI.filter(function (b) { var d = data.beli[slug(b.key)]; return d && d.status >= 3; }).length;
+    var next = !total ? ["#budget", "Isi total modal"] :
+      !BELI.some(function (b) { var d = data.beli[slug(b.key)]; return d && d.status >= 1; }) ? ["#belanja", "Mulai belanja gelombang 1"] :
+      videoCount(4) < videoCount(1) ? ["#konten", "Selesaikan video yang sedang dikerjakan"] : ["#konten", "Buat naskah video berikutnya"];
+    return '<div class="mc-grid">' +
+      stat(total ? rp(total - used) : "Belum diisi", total ? "sisa dari " + rp(total) : "modal") +
+      stat(rp(used), "terpakai") + stat(rp(k), "komisi masuk") +
+      stat((used ? Math.round(k / used * 100) : 0) + "%", "balik modal") +
+      stat(bought + " / " + BELI.length, "barang sudah sampai") +
+      stat(videoCount(4) + " / " + PICKS.length * 5, "video tayang") +
+      stat(days + " hari", "ke Ramadan (perkiraan 8 Feb 2027)") + '</div>' +
+      '<div class="mc-card"><h3>Langkah berikutnya</h3><a class="mc-btn main" style="display:inline-flex;align-items:center;text-decoration:none" href="' + next[0] + '">' + next[1] + '</a></div>';
+  }
+
+  function budget() {
+    var s = spent(), plan = data.budget.rencana || {}, total = data.budget.total;
+    var planned = sum(plan);
+    var html = '<div class="mc-card"><h3>Total modal</h3>' + money("Rupiah", 'data-k="total"', total) +
+      '<p class="mc-note">Sudah dibagi ke pos: ' + rp(planned) + (total ? (planned > total ? ' <span class="mc-over">(melebihi modal ' + rp(planned - total) + ')</span>' : ", belum dibagi " + rp(total - planned)) : "") + '</p></div>';
+    Object.keys(POS).forEach(function (k) {
+      var p = plan[k] || 0;
+      html += '<div class="mc-card"><h3>' + POS[k] + '</h3>' + money("Rencana", 'data-k="rencana" data-pos="' + k + '"', plan[k]) +
+        '<p class="mc-note">Terpakai ' + rp(s[k]) + (p ? (s[k] > p ? ', <span class="mc-over">lewat ' + rp(s[k] - p) + '</span>' : ", sisa " + rp(p - s[k])) : "") + '</p>' + bar(s[k], p) + '</div>';
+    });
+    var items = vals(data.barang).sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+    html += '<div class="mc-card"><h3>Properti dan alat syuting</h3>' + (items.length ? "" : '<p class="mc-note">Belum ada barang. Tambahkan di bawah.</p>');
+    items.forEach(function (x) {
+      html += '<div class="mc-item"><b>' + esc(x.nama) + '</b> <span class="mc-note">' + POS[x.pos] + '</span><div class="mc-row">' +
+        money("Harga", 'data-barang="' + x.id + '"', x.harga) +
+        '<label class="mc-f">Status<select data-barang="' + x.id + '">' + opts(BARANG_STATUS, x.status || 0) + '</select></label>' +
+        '<button type="button" class="mc-btn" data-del="barang" data-id="' + x.id + '">Hapus</button></div></div>';
+    });
+    html += '<form class="mc-row" data-add="barang"><label class="mc-f">Nama barang<input name="nama" required maxlength="80" placeholder="Tripod"></label>' +
+      '<label class="mc-f">Pos<select name="pos"><option value="alat">Alat syuting</option><option value="properti">Properti</option></select></label>' +
+      '<label class="mc-f">Harga<input name="harga" inputmode="numeric"></label><button class="mc-btn main">Tambah</button></form></div>';
+    return html;
+  }
+
+  function konten() {
+    var html = '<div class="mc-grid">' + stat(videoCount(4) + " / " + PICKS.length * 5, "tayang") + stat(videoCount(2) - videoCount(4), "sedang diproses") + '</div>' +
+      '<p class="mc-note">Ketuk kotak video untuk memajukan status: ' + VIDEO.join(", ") + ', lalu kembali ke awal.</p><div class="mc-card">';
+    PICKS.forEach(function (label) {
+      var id = slug(label), d = data.konten[id] || {};
+      html += '<div class="mc-item"><b>' + label + '</b><div class="mc-vids">';
+      for (var i = 1; i <= 5; i++) {
+        var s = d["v" + i] || 0;
+        html += '<button type="button" data-video="' + id + '" data-n="' + i + '" data-s="' + s + '">V' + i + '<br>' + VIDEO[s] + '</button>';
+      }
+      html += '</div></div>';
+    });
+    return html + '</div>';
+  }
+
+  function iklan() {
+    var rows = vals(data.iklan).sort(function (a, b) { return (b.tanggal || "").localeCompare(a.tanggal || "") || (b.at || 0) - (a.at || 0); });
+    var per = {};
+    rows.forEach(function (x) {
+      var t = per[x.produk] || (per[x.produk] = { biaya: 0, order: 0, komisi: 0 });
+      t.biaya += x.biaya || 0; t.order += x.order || 0; t.komisi += x.komisi || 0;
+    });
+    var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    var html = '<div class="mc-card"><h3>Catat iklan dan komisi</h3><p class="mc-note">Komisi dari video tanpa iklan dicatat dengan biaya 0.</p>' +
+      '<form class="mc-row" data-add="iklan"><label class="mc-f">Tanggal<input type="date" name="tanggal" value="' + today.toISOString().slice(0, 10) + '" required></label>' +
+      '<label class="mc-f">Produk<select name="produk">' + PICKS.map(function (l) { return '<option>' + l + '</option>'; }).join("") + '</select></label>' +
+      '<label class="mc-f">Platform<select name="platform"><option>Shopee</option><option>TikTok</option></select></label>' +
+      '<label class="mc-f">Biaya iklan<input name="biaya" inputmode="numeric" placeholder="0"></label>' +
+      '<label class="mc-f">Order<input name="order" inputmode="numeric" placeholder="0"></label>' +
+      '<label class="mc-f">Komisi masuk<input name="komisi" inputmode="numeric" placeholder="0"></label><button class="mc-btn main">Simpan</button></form></div>';
+    var names = Object.keys(per);
+    if (names.length) {
+      html += '<div class="mc-card"><h3>Per produk</h3>';
+      names.forEach(function (n) {
+        var t = per[n], limit = Math.round(1.5 * netKomisi(n) / 100) * 100, stop = t.order === 0 && t.biaya >= limit && limit > 0;
+        html += '<div class="mc-item"><b>' + esc(n) + '</b><p class="mc-note">Iklan ' + rp(t.biaya) + ', order ' + t.order + ', komisi ' + rp(t.komisi) + '. Batas rugi tes ' + rp(limit) + '.' +
+          (stop ? ' <span class="mc-over">Hentikan iklannya.</span>' : "") + '</p></div>';
+      });
+      html += '</div>';
+    }
+    if (rows.length) {
+      html += '<div class="mc-card"><h3>Catatan</h3>';
+      rows.forEach(function (x) {
+        html += '<div class="mc-item"><b>' + esc(x.tanggal) + ", " + esc(x.produk) + '</b><p class="mc-note">' + esc(x.platform) + ": iklan " + rp(x.biaya || 0) + ", order " + (x.order || 0) + ", komisi " + rp(x.komisi || 0) + '</p><button type="button" class="mc-btn" data-del="iklan" data-id="' + x.id + '">Hapus</button></div>';
+      });
+      html += '</div>';
+    }
+    return html;
+  }
+
+  // Kontrol status dan harga pada daftar belanja (hanya setelah masuk). Nilai diperbarui di tempat.
+  function belanjaControls() {
+    var cards = all("#buyList .buy");
+    cards.forEach(function (li, i) {
+      var b = BELI[i], id = slug(b.key);
+      var ctl = li.querySelector(".mc-ctl");
+      if (!user) { if (ctl) ctl.remove(); return; }
+      if (!ctl) {
+        ctl = document.createElement("div");
+        ctl.className = "mc-ctl";
+        ctl.innerHTML = '<label class="mc-f">Status<select data-beli="' + id + '">' + opts(BELI_STATUS, 0) + '</select></label>' + money("Harga dibayar", 'data-beli="' + id + '" placeholder="' + b.price.toLocaleString("id-ID") + '"', null);
+        li.appendChild(ctl);
+      }
+      var d = data.beli[id] || {};
+      var sel = ctl.querySelector("select"), inp = ctl.querySelector("input");
+      if (document.activeElement !== sel) sel.value = d.status || 0;
+      if (document.activeElement !== inp) inp.value = d.harga != null ? d.harga.toLocaleString("id-ID") : "";
+    });
+  }
+
+  function gate() {
+    if (!FIREBASE_CONFIG && !window.MC_STORE) return '<div class="mc-card"><h3>Belum tersambung</h3><p>Database belum dipasang. Daftar belanja dan produk tetap bisa dibuka.</p></div>';
+    return '<div class="mc-card"><h3>Khusus tim</h3><p>Masuk dengan akun Google untuk melihat budget, progres konten, dan iklan.</p><button type="button" class="mc-btn main" data-login>Masuk dengan Google</button></div>';
+  }
+
+  function tab() {
+    var h = location.hash.slice(1);
+    if (h === "afiliasi") return "produk";
+    return TABS.indexOf(h) > -1 ? h : "ringkasan";
+  }
+
+  function paint() {
+    var t = tab();
+    var box = $("viewMc");
+    // Jangan bangun ulang saat sedang mengetik; diulang setelah kolom ditinggalkan.
+    var a = document.activeElement;
+    if (a && box.contains(a) && /INPUT|SELECT/.test(a.tagName) && box.getAttribute("data-tab") === t) { pending = true; return; }
+    pending = false;
+    var mine = t !== "produk" && t !== "belanja";
+    box.hidden = !mine;
+    box.setAttribute("data-tab", t);
+    // Isian formulir tambah yang belum disimpan dipertahankan saat ada perubahan dari HP lain.
+    var draft = {};
+    all("#viewMc form [name]").forEach(function (el) { draft[el.form.getAttribute("data-add") + "." + el.name] = el.value; });
+    if (mine) box.innerHTML = !user ? gate() : ({ ringkasan: ringkasan, budget: budget, konten: konten, iklan: iklan })[t]();
+    else box.innerHTML = "";
+    all("#viewMc form [name]").forEach(function (el) { var v = draft[el.form.getAttribute("data-add") + "." + el.name]; if (v != null) el.value = v; });
+    $("viewBelanja").hidden = t !== "belanja";
+    all(".only-afiliasi").forEach(function (el) { el.hidden = t !== "produk"; });
+    all(".views a").forEach(function (el) {
+      if (el.getAttribute("href") === "#" + t) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
+    });
+    $("mcError").hidden = !error;
+    $("mcError").textContent = error;
+    $("mcAuth").innerHTML = user ? '<span>Masuk sebagai ' + esc(user.email) + '</span><button type="button" class="mc-btn" data-logout>Keluar</button>' :
+      (t === "belanja" && (FIREBASE_CONFIG || window.MC_STORE) ? '<button type="button" class="mc-btn" data-login>Masuk untuk checklist</button>' : "");
+    belanjaControls();
+  }
+
+  // ---- Simpan ----
+  function fail(e) {
+    error = e && e.code === "permission-denied" ? "Akun ini tidak punya akses. Keluar, lalu masuk dengan akun tim." : "Gagal tersambung atau menyimpan: " + (e && (e.code || e.message) || e);
+    paint();
+  }
+  function save(col, id, patch) { error = ""; store.set(col, id, patch).catch(fail); }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-login],[data-logout],[data-video],[data-del]") : null;
+    if (!el) return;
+    if (el.hasAttribute("data-login")) { if (store) store.login().catch(fail); }
+    else if (el.hasAttribute("data-logout")) store.logout();
+    else if (el.hasAttribute("data-video")) {
+      var patch = {}; patch["v" + el.getAttribute("data-n")] = (Number(el.getAttribute("data-s")) + 1) % VIDEO.length;
+      save("konten", el.getAttribute("data-video"), patch);
+    } else if (window.confirm("Hapus catatan ini?")) store.remove(el.getAttribute("data-del"), el.getAttribute("data-id")).catch(fail);
+  });
+
+  document.addEventListener("change", function (e) {
+    var el = e.target, isSelect = el.tagName === "SELECT";
+    if (el.closest("form")) return;
+    var value = isSelect ? Number(el.value) : num(el.value);
+    var patch = isSelect ? { status: value } : { harga: value };
+    if (el.hasAttribute("data-beli")) save("beli", el.getAttribute("data-beli"), patch);
+    else if (el.hasAttribute("data-barang")) save("barang", el.getAttribute("data-barang"), patch);
+    else if (el.getAttribute("data-k") === "total") save("budget", "utama", { total: value });
+    else if (el.getAttribute("data-k") === "rencana") { var r = {}; r[el.getAttribute("data-pos")] = value; save("budget", "utama", { rencana: r }); }
+    else return;
+    el.blur();
+  });
+
+  document.addEventListener("focusout", function () { setTimeout(function () { if (pending) paint(); }, 400); });
+
+  document.addEventListener("submit", function (e) {
+    var f = e.target, col = f.getAttribute("data-add");
+    if (!col) return;
+    e.preventDefault();
+    var v = {}; new FormData(f).forEach(function (val, k) { v[k] = val; });
+    var doc = col === "barang"
+      ? { nama: v.nama.trim(), pos: v.pos, harga: num(v.harga) || 0, status: 0, at: Date.now() }
+      : { tanggal: v.tanggal, produk: v.produk, platform: v.platform, biaya: num(v.biaya) || 0, order: num(v.order) || 0, komisi: num(v.komisi) || 0, at: Date.now() };
+    document.activeElement.blur();
+    f.reset();
+    all("#viewMc form [name]").forEach(function (el) { if (el.form === f) el.value = el.defaultValue || (el.options ? el.options[0].value : ""); });
+    save(col, Date.now().toString(36) + Math.random().toString(36).slice(2, 7), doc);
+  });
+
+  window.addEventListener("hashchange", function () { error = ""; paint(); window.scrollTo(0, 0); });
+
+  // ---- Sambungan ----
+  function firebaseStore() {
+    return Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-auth.js"), import(SDK + "firebase-firestore.js")]).then(function (m) {
+      var A = m[1], F = m[2];
+      var app = m[0].initializeApp(FIREBASE_CONFIG);
+      var auth = A.getAuth(app);
+      var db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) });
+      var stops = [];
+      return {
+        login: function () { return A.signInWithPopup(auth, new A.GoogleAuthProvider()); },
+        logout: function () { return A.signOut(auth); },
+        onUser: function (fn) { A.onAuthStateChanged(auth, fn); },
+        watch: function (col, fn, err) { stops.push(F.onSnapshot(F.collection(db, col), function (snap) { var o = {}; snap.forEach(function (d) { o[d.id] = d.data(); }); fn(o); }, err)); },
+        unwatch: function () { stops.forEach(function (s) { s(); }); stops = []; },
+        set: function (col, id, patch) { return F.setDoc(F.doc(db, col, id), patch, { merge: true }); },
+        remove: function (col, id) { return F.deleteDoc(F.doc(db, col, id)); }
+      };
+    });
+  }
+
+  function start(s) {
+    store = s;
+    store.onUser(function (u) {
+      user = u; error = ""; store.unwatch();
+      data = { budget: {}, beli: {}, barang: {}, konten: {}, iklan: {} };
+      if (u) Object.keys(data).forEach(function (col) {
+        store.watch(col, function (o) { data[col] = col === "budget" ? (o.utama || {}) : o; paint(); }, fail);
+      });
+      paint();
+    });
+  }
+
+  // Tanda gelombang pada daftar belanja.
+  all("#buyList .buy").forEach(function (li, i) {
+    var key = BELI[i].key, skip = PICKS.indexOf(key) === -1, first = GEL1.indexOf(key) > -1;
+    if (skip || first) li.querySelector("h3").parentNode.insertAdjacentHTML("beforeend", '<span class="mc-tag' + (skip ? " skip" : "") + '">' + (skip ? "Tidak masuk usulan 18" : "Gelombang 1") + '</span>');
+  });
+
+  paint();
+  if (window.MC_STORE) start(window.MC_STORE);
+  else if (FIREBASE_CONFIG) firebaseStore().then(start).catch(fail);
+})();
 </script>
 </body>
 </html>
