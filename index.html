@@ -444,7 +444,7 @@
       <p><b>Komisi per order</b> di Shopee adalah harga × persentase komisi tertinggi yang tampil. Di TikTok ada dua angka: "Earn" di Product Marketplace dan "Share to earn" di halaman produk. Keduanya sering beda, dan Earn biasanya sedikit lebih tinggi (penyebabnya belum saya pastikan). Pilihan dasar hitungan ada di panel simulasi, awalnya memakai angka halaman produk yang lebih hati-hati. Persentase bertanda ± dihitung dari komisi dibagi harga.</p>
       <p><b>BE-ROAS</b> adalah batas balik modal iklan: penjualan yang harus dihasilkan tiap Rp1 iklan supaya komisi bersih menutup biaya iklan. Rumusnya: harga ÷ komisi bersih per order, dengan komisi bersih = komisi × (1 − batal). Makin kecil angkanya, makin gampang balik modal.</p>
       <p><b>Gampang, agak susah, dan susah balik modal</b> hanya pembagian cepat dari BE-ROAS: sampai 10, 10 sampai 20, dan di atas 20. Angka aslinya tetap ditulis di kartu.</p>
-      <p><b>Link Shopee</b> di tiap kartu adalah link afiliasi (dibuat 24 Des 2026). <b>Link TikTok</b> masih link biasa. Link di tab Belanja juga link biasa. Link Shopee sudah diuji mengarah ke produk yang benar. Link TikTok belum bisa diuji karena browser otomatis kena pemeriksaan keamanan, jadi buka sendiri sekali untuk memastikan.</p>
+      <p><b>Link Shopee</b> di tiap kartu adalah link afiliasi (dibuat 24 Des 2026). <b>Link TikTok</b> juga link afiliasi, kecuali Abaya Rania yang masih link biasa. Link di tab Belanja juga link biasa. Link Shopee sudah diuji mengarah ke produk yang benar. Link TikTok afiliasi sudah diuji mengarah ke produk yang benar.</p>
       <p><b>Cocok</b> dan <b>Perkiraan</b> di kolom TikTok menunjukkan seberapa yakin produknya sama dengan produk di link Anda. Cocok berarti judul, harga coret, atau jumlah terjual sejalan. Perkiraan berarti mirip tapi ada selisih, jadi cek dulu sebelum dipakai memutuskan.</p>
       <p>Angka batal/retur bisa Anda ubah di bilah atas. Awalnya 15% <code>[estimasi]</code>, ganti dengan data pesanan nyata setelah ada.</p>
     </div>
@@ -578,7 +578,7 @@
   ];
   P.forEach(function (p) { p.pick = PICKS.indexOf(p.label) > -1; });
 
-  // Shopee: link afiliasi dari menu Link Khusus (24 Des 2026). TikTok: link produk biasa.
+  // Shopee: link afiliasi dari menu Link Khusus (24 Des 2026). TikTok: link afiliasi dari tombol Share di Product Marketplace (24 Des 2026); Abaya Rania masih link biasa.
   // TikTok: hanya dua produk yang ID-nya sudah terbaca. Bentuk link TikTok belum bisa diuji karena browser otomatis kena Security Check.
   var SH = "https://shopee.co.id/product/";
   var TT = "https://shop-id.tokopedia.com/view/product/";
@@ -616,8 +616,8 @@
     "Reed diffuser Summerspring 40 ml": { s: "https://s.shopee.co.id/2qX9KrzAgE" },
     "Lilin Madame Berdin 220 g": { s: "https://s.shopee.co.id/2gDj8Yzo1D" },
     "Sajadah Kubah Turki Berjaya": { s: "https://s.shopee.co.id/3qPgWhvMeS" },
-    "Mukena 3 dewasa Premium Alluna": { s: "https://s.shopee.co.id/3g6GKOvzzR", t: TT + "1737864217799132554" },
-    "Mukena 2 dewasa hampers Tazbiya×Kemiso": { s: "https://s.shopee.co.id/3Vmq85wdKQ", t: TT + "1729521883999930769" },
+    "Mukena 3 dewasa Premium Alluna": { s: "https://s.shopee.co.id/3g6GKOvzzR", t: "https://vt.tokopedia.com/t/ZS9acGCvqTKdR-wXxsv/" },
+    "Mukena 2 dewasa hampers Tazbiya×Kemiso": { s: "https://s.shopee.co.id/3Vmq85wdKQ", t: "https://vt.tokopedia.com/t/ZS9acGbdBSTEj-OTQGs/" },
     "Al Quran MadinaQuran": { s: "https://s.shopee.co.id/30qZXBBWu0" },
     "Tasbih smart Windear": { s: "https://s.shopee.co.id/3B9zjUAtZ3" },
     "Mukena 2 anak Alluna": { s: "https://s.shopee.co.id/2gDj8ZCnZy" },
@@ -640,27 +640,27 @@
   // Link produk TikTok tambahan. ID dibaca dari link pendek hasil "Copy link" di halaman produk (aplikasi TikTok),
   // lalu parameter pelacakannya dibuang. Qanita dan Mekar tidak ada: listingnya tidak muncul lagi saat dicek ulang.
   var TL = {
-    "Sajadah 1 dewasa Cacastore (Zaafirah)": "1730711878479480457",
-    "Abaya gamis anti UV": "1735478360299963977",
-    "Mukena dewasa Alluna Vanya": "1737316146013439370",
-    "Khiban Jawahra Lunera": "1732385748198524095",
-    "Khiban Amily Nata": "1732371502920795462",
-    "Khiban Kiaka Ceruty": "1731885764079617729",
-    "Reed diffuser Summerspring 40 ml": "1729667770879347434",
-    "Amplop Idul Fitri Paperkita": "1738004715450369277",
-    "Tasbih smart Windear": "1734899769019631059",
-    "Al Quran MadinaQuran": "1730105109357233401",
-    "Mukena 2 anak Alluna": "1738758423003039114",
-    "Bubuk bukhur Ar Raudhah": "1729678177795476444",
+    "Sajadah 1 dewasa Cacastore (Zaafirah)": "https://vt.tokopedia.com/t/ZS9actY7dVyaY-JLPkY/",
+    "Abaya gamis anti UV": "https://vt.tokopedia.com/t/ZS9actp9Wbtng-Sz32q/",
+    "Mukena dewasa Alluna Vanya": "https://vt.tokopedia.com/t/ZS9acGa1e2LeK-b9XVo/",
+    "Khiban Jawahra Lunera": "https://vt.tokopedia.com/t/ZS9act4NWxgLD-Rz9Ib/",
+    "Khiban Amily Nata": "https://vt.tokopedia.com/t/ZS9actxDshjfb-cQkVh/",
+    "Khiban Kiaka Ceruty": "https://vt.tokopedia.com/t/ZS9actPRPhqEL-Wtv5Y/",
+    "Reed diffuser Summerspring 40 ml": "https://vt.tokopedia.com/t/ZS9acGDSox2tb-BKybC/",
+    "Amplop Idul Fitri Paperkita": "https://vt.tokopedia.com/t/ZS9actycTQG6H-gZgu1/",
+    "Tasbih smart Windear": "https://vt.tokopedia.com/t/ZS9actJFgXHuP-jaPN1/",
+    "Al Quran MadinaQuran": "https://vt.tokopedia.com/t/ZS9acGKPvw8Uy-1f1j5/",
+    "Mukena 2 anak Alluna": "https://vt.tokopedia.com/t/ZS9acGu9ALHBj-pwFt1/",
+    "Bubuk bukhur Ar Raudhah": "https://vt.tokopedia.com/t/ZS9actdHKBjqu-kXNbp/",
     "Abaya Rania (Ufaira Olshop)": "1736033061427775350",
-    "Gelang dzikir": "1729570501965351482",
-    "Tempat bukhur Pretty Go": "1730752223867209678",
-    "Sajadah Kubah Turki Berjaya": "1732628465409164404"
+    "Gelang dzikir": "https://vt.tokopedia.com/t/ZS9acthxLNWr3-JNIUD/",
+    "Tempat bukhur Pretty Go": "https://vt.tokopedia.com/t/ZS9actBQckmyU-fYcdn/",
+    "Sajadah Kubah Turki Berjaya": "https://vt.tokopedia.com/t/ZS9acto5b5dWm-o0IDI/"
   };
   // Angka "Share to earn" di halaman produk TikTok: [harga, komisi per order]. Sering beda dari "Earn" di Marketplace.
   var ALT = {
-    "Mukena 2 dewasa hampers Tazbiya×Kemiso": { text: "listing Tazbiya × Kemiso (merek persis sama), Rp218.999, komisi Rp12.950", url: TT + "1729558821679565201" },
-    "Gelang dzikir": { text: "listing gelang batu alam (desain sama dengan Shopee), Rp41.000, komisi Rp4.500 (22 Des)", url: TT + "1729858078939318842" }
+    "Mukena 2 dewasa hampers Tazbiya×Kemiso": { text: "listing Tazbiya × Kemiso (merek persis sama), Rp218.999, komisi Rp12.950", url: "https://vt.tokopedia.com/t/ZS9acGqsUAU8V-FbWH0/" },
+    "Gelang dzikir": { text: "listing gelang batu alam (desain sama dengan Shopee), Rp41.000, komisi Rp4.500 (22 Des)", url: "https://vt.tokopedia.com/t/ZS9actMmjMSKE-SxIl5/" }
   };
   var PAGE = {
     "Abaya gamis anti UV": [166900, 17090],
@@ -682,7 +682,7 @@
   };
   P.forEach(function (p) {
     if (!p.t) return;
-    if (TL[p.label]) p.t.url = TT + TL[p.label];
+    if (TL[p.label]) p.t.url = TL[p.label].indexOf("http") === 0 ? TL[p.label] : TT + TL[p.label];
     if (PAGE[p.label]) p.t.page = { price: PAGE[p.label][0], earn: PAGE[p.label][1] };
     
   });
