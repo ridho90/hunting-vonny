@@ -444,7 +444,7 @@
       <p><b>Komisi per order</b> di Shopee adalah harga × persentase komisi tertinggi yang tampil. Di TikTok ada dua angka: "Earn" di Product Marketplace dan "Share to earn" di halaman produk. Keduanya sering beda, dan Earn biasanya sedikit lebih tinggi (penyebabnya belum saya pastikan). Pilihan dasar hitungan ada di panel simulasi, awalnya memakai angka halaman produk yang lebih hati-hati. Persentase bertanda ± dihitung dari komisi dibagi harga.</p>
       <p><b>BE-ROAS</b> adalah batas balik modal iklan: penjualan yang harus dihasilkan tiap Rp1 iklan supaya komisi bersih menutup biaya iklan. Rumusnya: harga ÷ komisi bersih per order, dengan komisi bersih = komisi × (1 − batal). Makin kecil angkanya, makin gampang balik modal.</p>
       <p><b>Gampang, agak susah, dan susah balik modal</b> hanya pembagian cepat dari BE-ROAS: sampai 10, 10 sampai 20, dan di atas 20. Angka aslinya tetap ditulis di kartu.</p>
-      <p><b>Link produk</b> di tiap kartu adalah link biasa, bukan link afiliasi. Shopee sudah diuji terbuka. Link TikTok belum bisa diuji karena browser otomatis kena pemeriksaan keamanan, jadi buka sendiri sekali untuk memastikan.</p>
+      <p><b>Link Shopee</b> di tiap kartu adalah link afiliasi (dibuat 24 Des 2026). <b>Link TikTok</b> masih link biasa. Link di tab Belanja juga link biasa. Link Shopee sudah diuji mengarah ke produk yang benar. Link TikTok belum bisa diuji karena browser otomatis kena pemeriksaan keamanan, jadi buka sendiri sekali untuk memastikan.</p>
       <p><b>Cocok</b> dan <b>Perkiraan</b> di kolom TikTok menunjukkan seberapa yakin produknya sama dengan produk di link Anda. Cocok berarti judul, harga coret, atau jumlah terjual sejalan. Perkiraan berarti mirip tapi ada selisih, jadi cek dulu sebelum dipakai memutuskan.</p>
       <p>Angka batal/retur bisa Anda ubah di bilah atas. Awalnya 15% <code>[estimasi]</code>, ganti dengan data pesanan nyata setelah ada.</p>
     </div>
@@ -578,7 +578,7 @@
   ];
   P.forEach(function (p) { p.pick = PICKS.indexOf(p.label) > -1; });
 
-  // Link produk biasa (bukan link afiliasi). Shopee: halaman "Lihat Produk" di Penawaran Produk, tanpa parameter pelacakan.
+  // Shopee: link afiliasi dari menu Link Khusus (24 Des 2026). TikTok: link produk biasa.
   // TikTok: hanya dua produk yang ID-nya sudah terbaca. Bentuk link TikTok belum bisa diuji karena browser otomatis kena Security Check.
   var SH = "https://shopee.co.id/product/";
   var TT = "https://shop-id.tokopedia.com/view/product/";
@@ -608,27 +608,27 @@
   };
 
   var LINKS = {
-    "Abaya gamis anti UV": { s: SH + "865978495/55458627864" },
-    "Khiban Jawahra Lunera": { s: SH + "88419982/40217300025" },
-    "Khiban Amily Nata": { s: SH + "923834505/40967085809" },
-    "Khiban Kiaka Ceruty": { s: SH + "32636026/43407776961" },
-    "Mukena dewasa Alluna Vanya": { s: SH + "109588470/46967928081" },
-    "Reed diffuser Summerspring 40 ml": { s: SH + "201203378/11743804839" },
-    "Lilin Madame Berdin 220 g": { s: SH + "87690191/10060514011" },
-    "Sajadah Kubah Turki Berjaya": { s: SH + "854628914/22349613621" },
-    "Mukena 3 dewasa Premium Alluna": { s: SH + "109588470/48018885083", t: TT + "1737864217799132554" },
-    "Mukena 2 dewasa hampers Tazbiya×Kemiso": { s: SH + "171311412/28479558702", t: TT + "1729521883999930769" },
-    "Al Quran MadinaQuran": { s: SH + "303357208/24935171747" },
-    "Tasbih smart Windear": { s: SH + "1671655041/57556394346" },
-    "Mukena 2 anak Alluna": { s: SH + "109588470/49922219766" },
-    "Bubuk bukhur Ar Raudhah": { s: SH + "289462343/22276195624" },
-    "Sajadah 1 dewasa Cacastore (Zaafirah)": { s: SH + "152299054/45205205549" },
-    "Gelang dzikir": { s: SH + "33127736/29233001019" },
-    "Tempat bukhur Pretty Go": { s: SH + "1113049853/24174353227" },
-    "Amplop Idul Fitri Paperkita": { s: SH + "634529139/28921323371" },
-    "Mukena 1 dewasa Kakha": { s: SH + "12719398/18420098955" },
-    "Mukena 1 anak Kakha": { s: SH + "12719398/28020985489" },
-    "Abaya Rania (Ufaira Olshop)": { s: SH + "297348149/45711977131" },
+    "Abaya gamis anti UV": { s: "https://s.shopee.co.id/1BOvLmSwRf" },
+    "Khiban Jawahra Lunera": { s: "https://s.shopee.co.id/1CxxdXNoS" },
+    "Khiban Amily Nata": { s: "https://s.shopee.co.id/BWO9wWkTV" },
+    "Khiban Kiaka Ceruty": { s: "https://s.shopee.co.id/LpoMFW78Y" },
+    "Mukena dewasa Alluna Vanya": { s: "https://s.shopee.co.id/W9EYYVTnb" },
+    "Reed diffuser Summerspring 40 ml": { s: "https://s.shopee.co.id/2qX9KrzAgE" },
+    "Lilin Madame Berdin 220 g": { s: "https://s.shopee.co.id/2gDj8Yzo1D" },
+    "Sajadah Kubah Turki Berjaya": { s: "https://s.shopee.co.id/3qPgWhvMeS" },
+    "Mukena 3 dewasa Premium Alluna": { s: "https://s.shopee.co.id/3g6GKOvzzR", t: TT + "1737864217799132554" },
+    "Mukena 2 dewasa hampers Tazbiya×Kemiso": { s: "https://s.shopee.co.id/3Vmq85wdKQ", t: TT + "1729521883999930769" },
+    "Al Quran MadinaQuran": { s: "https://s.shopee.co.id/30qZXBBWu0" },
+    "Tasbih smart Windear": { s: "https://s.shopee.co.id/3B9zjUAtZ3" },
+    "Mukena 2 anak Alluna": { s: "https://s.shopee.co.id/2gDj8ZCnZy" },
+    "Bubuk bukhur Ar Raudhah": { s: "https://s.shopee.co.id/2qX9KsCAF1" },
+    "Sajadah 1 dewasa Cacastore (Zaafirah)": { s: "https://s.shopee.co.id/3g6GKP8zYC" },
+    "Gelang dzikir": { s: "https://s.shopee.co.id/115V9VVnEf" },
+    "Tempat bukhur Pretty Go": { s: "https://s.shopee.co.id/qm4xCWQZe" },
+    "Amplop Idul Fitri Paperkita": { s: "https://s.shopee.co.id/gSektX3ud" },
+    "Mukena 1 dewasa Kakha": { s: "https://s.shopee.co.id/W9EYaXhFc" },
+    "Mukena 1 anak Kakha": { s: "https://s.shopee.co.id/LpoMHYKab" },
+    "Abaya Rania (Ufaira Olshop)": { s: "https://s.shopee.co.id/115V9Viza9" },
   };
   P.forEach(function (p) {
     var l = LINKS[p.label];
