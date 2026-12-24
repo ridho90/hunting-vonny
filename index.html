@@ -300,6 +300,14 @@
   .aff-row a { flex: 1; min-width: 0; padding: 4px 10px; text-align: center; text-decoration: none; background: var(--brand); color: #fff; }
   .aff-row button { flex: 0 0 112px; border: 1px solid var(--line); background: var(--card); color: inherit; cursor: pointer; }
   .aff-none { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); }
+  .ksp { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 0 0 12px; max-width: 720px; }
+  .ksp h3 { margin: 0 0 6px; }
+  .ksp h4 { margin: 14px 0 4px; }
+  .ksp p { margin: 0 0 6px; }
+  .ksp ol, .ksp ul { margin: 6px 0; padding-left: 20px; }
+  .ksp li { margin: 4px 0; }
+  .ksp summary { padding: 11px 0; cursor: pointer; font-weight: 600; }
+  .ksp details a { display: flex; align-items: center; min-height: 44px; }
   .views a:focus-visible, .buy-go:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .buy-total { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.15; color: var(--brand); font-variant-numeric: tabular-nums; }
   .buy-meta { margin: 2px 0 16px; color: var(--muted); font-size: 0.92rem; max-width: 70ch; }
@@ -314,8 +322,8 @@
   .buy-other { margin: 0 0 40px; }
   .buy-other a { color: var(--brand); font-weight: 600; }
   /* Mission control */
-  .views { grid-template-columns: repeat(8, minmax(0, 1fr)); max-width: 820px; }
-  @media (max-width: 640px) { .views { grid-template-columns: repeat(4, minmax(0, 1fr)); } .views a { font-size: 0.82rem; padding: 4px 2px; } }
+  .views { grid-template-columns: repeat(9, minmax(0, 1fr)); max-width: 900px; }
+  @media (max-width: 640px) { .views { grid-template-columns: repeat(3, minmax(0, 1fr)); } .views a { font-size: 0.82rem; padding: 4px 2px; } }
   .mc-line { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-variant-numeric: tabular-nums; margin: 4px 0; }
   .mc-line b { white-space: nowrap; }
   .mc-in { color: var(--ads); }
@@ -386,6 +394,7 @@
       <a href="#laporan">Laporan</a>
       <a href="#produk">Produk</a>
       <a href="#link">Link Afiliasi</a>
+      <a href="#konsep">Konsep</a>
     </nav>
     <div class="mc-auth" id="mcAuth"></div>
     <p class="mc-err" id="mcError" role="alert" hidden></p>
@@ -480,6 +489,40 @@
   <h2>Link afiliasi</h2>
   <p class="aff-note">Untuk dibagikan di video dan bio. Dibuat 24 Des 2026. Untuk membeli sendiri, pakai link di tab Produk atau Belanja.</p>
   <ul class="aff-list" id="affList"></ul>
+</main>
+
+<main class="wrap" id="viewKonsep" hidden>
+  <h2>Konsep video faceless</h2>
+  <p class="aff-note">Dikunci 24 Des 2026. Tiap produk dibuat 3 video, jadi 18 produk = 54 video. Wajah tidak tampil, barangnya asli. Tiru formatnya saja, jangan memakai ulang video atau teks orang lain.</p>
+
+  <section class="ksp">
+    <h3>Video 1: Rutinitas</h3>
+    <p>Menarik penonton. Cahaya hangat, label kecil, musik yang sedang ramai. Pilih salah satu dari dua gaya.</p>
+    <h4>Gaya A: nampan atau tatanan datar (6–9 detik)</h4>
+    <ol><li>Nampan atau sprei kosong dengan judul kecil.</li><li>Barang muncul satu per satu, dilihat dari atas.</li><li>Beri label pendek pada tiap barang.</li></ol>
+    <details><summary>8 referensi</summary><ul><li><a href="https://www.instagram.com/reels/Dd4ks9EhgxQ/" target="_blank" rel="noopener noreferrer">Nampan, barang muncul satu per satu</a></li><li><a href="https://www.instagram.com/reels/DhIX4BTIv9N/" target="_blank" rel="noopener noreferrer">Tatanan di sprei dengan tangan</a></li><li><a href="https://www.instagram.com/reels/De1uq8AIAUs/" target="_blank" rel="noopener noreferrer">Nampan diam, satu kalimat</a></li><li><a href="https://www.instagram.com/reels/Dg25g-Mtuv6/" target="_blank" rel="noopener noreferrer">Nampan rutinitas malam</a></li><li><a href="https://www.instagram.com/reels/Dg-pHdGt1ew/" target="_blank" rel="noopener noreferrer">Tatanan di kasur</a></li><li><a href="https://www.instagram.com/reels/DhTRAO4NbDN/" target="_blank" rel="noopener noreferrer">Nampan, tiap barang diberi label</a></li><li><a href="https://www.instagram.com/reels/DgVNxhSNpoC/" target="_blank" rel="noopener noreferrer">Barang ditumpuk satu per satu</a></li><li><a href="https://www.instagram.com/reels/DgahDCVR4LZ/" target="_blank" rel="noopener noreferrer">Meracik minuman di tatanan</a></li></ul></details>
+    <h4>Gaya B: vlog rumah (10–25 detik)</h4>
+    <ol><li>Buka dengan sudut rumah atau meja.</li><li>Potongan pendek tangan menata, menuang, atau membuka paket.</li><li>Produk muncul sebagai bagian dari kegiatan.</li></ol>
+    <details><summary>3 referensi</summary><ul><li><a href="https://www.instagram.com/reels/DYrOVZRNecF/" target="_blank" rel="noopener noreferrer">Menyiapkan minuman dan menata bunga</a></li><li><a href="https://www.instagram.com/reels/DgQR-vMoNhp/" target="_blank" rel="noopener noreferrer">Vlog sehari di rumah</a></li><li><a href="https://www.instagram.com/reels/Dg-KVNeNwbf/" target="_blank" rel="noopener noreferrer">Pagi di rumah dan buka paket</a></li></ul></details>
+  </section>
+
+  <section class="ksp">
+    <h3>Video 2: Kenalan dengan produk</h3>
+    <p>Menjelaskan barang. 15–25 detik, musik lembut, sudut yang ditata (bunga, buku, bingkai).</p>
+    <ol><li>Produk berdiri dengan judul.</li><li>Dekatkan ke kamera, tampak depan.</li><li>Tampak belakang.</li><li>Zoom bagian penting.</li><li>Buka atau bentangkan, tunjukkan isinya.</li><li>Dicoba, dengan satu kalimat per langkah.</li></ol>
+    <details><summary>4 referensi</summary><ul><li><a href="https://vt.tiktok.com/ZSGKcU4n1/" target="_blank" rel="noopener noreferrer">Review dengan tangan, per langkah (18 detik)</a></li><li><a href="https://vt.tiktok.com/ZSGKc9cLS/" target="_blank" rel="noopener noreferrer">Reed diffuser ditata di meja (23 detik)</a></li><li><a href="https://vt.tiktok.com/ZSGKcMnso/" target="_blank" rel="noopener noreferrer">Tumbler di sudut estetik (14 detik)</a></li><li><a href="https://vt.tiktok.com/ZSGKcAyrt/" target="_blank" rel="noopener noreferrer">Manfaat membakar bukhur (29 detik)</a></li></ul></details>
+  </section>
+
+  <section class="ksp">
+    <h3>Video 3: Jawab keraguan pembeli</h3>
+    <p>Mendorong beli. 12–20 detik, suara asli, narasi opsional. Cocok juga untuk bahan iklan.</p>
+    <ol><li>Pertanyaan pembeli dengan teks besar.</li><li>Uji di depan kamera.</li><li>Jawaban sesuai hasil uji, walaupun hasilnya kurang bagus.</li></ol>
+    <ul class="ksp-tanya">
+      <li><b>Mukena:</b> "Nerawang nggak?" lalu diuji dengan lampu di belakang kain.</li>
+      <li><b>Sajadah:</b> "Setebal apa?" lalu ditekan dan diukur.</li>
+      <li><b>Tasbih Windear:</b> "Cara hitungnya gimana?" lalu dipakai langsung.</li>
+    </ul>
+  </section>
 </main>
 
 <main class="wrap" id="viewBelanja" hidden>
@@ -1080,7 +1123,7 @@
   var SDK = "https://www.gstatic.com/firebasejs/12.6.0/";
   // ID klien web (publik). Alamat halaman harus terdaftar di "Authorized JavaScript origins" pada Google Cloud console.
   var GOOGLE_CLIENT_ID = "950434473087-6jn0mrbl7m64a1coqtn8sl324dqavu1o.apps.googleusercontent.com";
-  var TABS = ["ringkasan", "budget", "belanja", "konten", "iklan", "laporan", "produk", "link"];
+  var TABS = ["ringkasan", "budget", "belanja", "konten", "iklan", "laporan", "produk", "link", "konsep"];
   var SUMBER = ["Komisi Shopee", "Komisi TikTok", "Bonus", "Modal tambahan", "Lainnya"];
   var POS = { produk: "Produk", properti: "Properti", alat: "Alat syuting", iklan: "Iklan", cadangan: "Cadangan" };
   var BELI_STATUS = ["Belum", "Sampel diajukan", "Dipesan", "Sampai", "Sudah disyuting"];
@@ -1376,7 +1419,7 @@
     var a = document.activeElement;
     if (a && box.contains(a) && /INPUT|SELECT/.test(a.tagName) && box.getAttribute("data-tab") === t) { pending = true; return; }
     pending = false;
-    var mine = t !== "produk" && t !== "belanja" && t !== "link";
+    var mine = t !== "produk" && t !== "belanja" && t !== "link" && t !== "konsep";
     box.hidden = !mine;
     box.setAttribute("data-tab", t);
     // Isian formulir tambah yang belum disimpan dipertahankan saat ada perubahan dari HP lain.
@@ -1387,6 +1430,7 @@
     all("#viewMc form [name]").forEach(function (el) { var v = draft[el.form.getAttribute("data-add") + "." + el.name]; if (v != null) el.value = v; });
     $("viewBelanja").hidden = t !== "belanja";
     $("viewLink").hidden = t !== "link";
+    $("viewKonsep").hidden = t !== "konsep";
     all(".only-afiliasi").forEach(function (el) { el.hidden = t !== "produk"; });
     all(".views a").forEach(function (el) {
       if (el.getAttribute("href") === "#" + t) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
