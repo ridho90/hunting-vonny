@@ -289,6 +289,17 @@
   .views { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; max-width: 460px; margin: 14px 0; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   .views a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 8px; border-radius: 9px; text-align: center; text-decoration: none; font-weight: 600; font-size: 0.95rem; color: var(--brand); }
   .views a[aria-current="page"] { background: var(--brand); color: #fff; }
+  .aff-note { color: var(--muted); margin: 0 0 12px; }
+  .aff-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; }
+  .aff { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .aff-head { display: flex; align-items: center; gap: 10px; }
+  .aff-head img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+  .aff-head h3 { margin: 0; font-size: 1rem; }
+  .aff-row { display: flex; gap: 8px; margin-top: 8px; }
+  .aff-row a, .aff-row button { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 9px; font: inherit; font-weight: 600; font-size: 0.9rem; }
+  .aff-row a { flex: 1; min-width: 0; padding: 4px 10px; text-align: center; text-decoration: none; background: var(--brand); color: #fff; }
+  .aff-row button { flex: 0 0 112px; border: 1px solid var(--line); background: var(--card); color: inherit; cursor: pointer; }
+  .aff-none { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); }
   .views a:focus-visible, .buy-go:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .buy-total { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.15; color: var(--brand); font-variant-numeric: tabular-nums; }
   .buy-meta { margin: 2px 0 16px; color: var(--muted); font-size: 0.92rem; max-width: 70ch; }
@@ -303,7 +314,7 @@
   .buy-other { margin: 0 0 40px; }
   .buy-other a { color: var(--brand); font-weight: 600; }
   /* Mission control */
-  .views { grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 720px; }
+  .views { grid-template-columns: repeat(8, minmax(0, 1fr)); max-width: 820px; }
   @media (max-width: 640px) { .views { grid-template-columns: repeat(4, minmax(0, 1fr)); } .views a { font-size: 0.82rem; padding: 4px 2px; } }
   .mc-line { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-variant-numeric: tabular-nums; margin: 4px 0; }
   .mc-line b { white-space: nowrap; }
@@ -374,6 +385,7 @@
       <a href="#iklan">Iklan</a>
       <a href="#laporan">Laporan</a>
       <a href="#produk">Produk</a>
+      <a href="#link">Link Afiliasi</a>
     </nav>
     <div class="mc-auth" id="mcAuth"></div>
     <p class="mc-err" id="mcError" role="alert" hidden></p>
@@ -444,7 +456,7 @@
       <p><b>Komisi per order</b> di Shopee adalah harga × persentase komisi tertinggi yang tampil. Di TikTok ada dua angka: "Earn" di Product Marketplace dan "Share to earn" di halaman produk. Keduanya sering beda, dan Earn biasanya sedikit lebih tinggi (penyebabnya belum saya pastikan). Pilihan dasar hitungan ada di panel simulasi, awalnya memakai angka halaman produk yang lebih hati-hati. Persentase bertanda ± dihitung dari komisi dibagi harga.</p>
       <p><b>BE-ROAS</b> adalah batas balik modal iklan: penjualan yang harus dihasilkan tiap Rp1 iklan supaya komisi bersih menutup biaya iklan. Rumusnya: harga ÷ komisi bersih per order, dengan komisi bersih = komisi × (1 − batal). Makin kecil angkanya, makin gampang balik modal.</p>
       <p><b>Gampang, agak susah, dan susah balik modal</b> hanya pembagian cepat dari BE-ROAS: sampai 10, 10 sampai 20, dan di atas 20. Angka aslinya tetap ditulis di kartu.</p>
-      <p><b>Link Shopee</b> di tiap kartu adalah link afiliasi (dibuat 24 Des 2026). <b>Link TikTok</b> juga link afiliasi, kecuali Abaya Rania yang masih link biasa. Link di tab Belanja juga link biasa. Link Shopee sudah diuji mengarah ke produk yang benar. Link TikTok afiliasi sudah diuji mengarah ke produk yang benar.</p>
+      <p><b>Link produk</b> di tiap kartu adalah link biasa, bukan link afiliasi. Shopee sudah diuji terbuka. Link TikTok belum bisa diuji karena browser otomatis kena pemeriksaan keamanan, jadi buka sendiri sekali untuk memastikan.</p>
       <p><b>Cocok</b> dan <b>Perkiraan</b> di kolom TikTok menunjukkan seberapa yakin produknya sama dengan produk di link Anda. Cocok berarti judul, harga coret, atau jumlah terjual sejalan. Perkiraan berarti mirip tapi ada selisih, jadi cek dulu sebelum dipakai memutuskan.</p>
       <p>Angka batal/retur bisa Anda ubah di bilah atas. Awalnya 15% <code>[estimasi]</code>, ganti dengan data pesanan nyata setelah ada.</p>
     </div>
@@ -463,6 +475,12 @@
 </div>
 
 <main class="wrap" id="viewMc" hidden></main>
+
+<main class="wrap" id="viewLink" hidden>
+  <h2>Link afiliasi</h2>
+  <p class="aff-note">Untuk dibagikan di video dan bio. Dibuat 24 Des 2026. Untuk membeli sendiri, pakai link di tab Produk atau Belanja.</p>
+  <ul class="aff-list" id="affList"></ul>
+</main>
 
 <main class="wrap" id="viewBelanja" hidden>
   <p class="buy-total" id="buyTotal"></p>
@@ -578,7 +596,7 @@
   ];
   P.forEach(function (p) { p.pick = PICKS.indexOf(p.label) > -1; });
 
-  // Shopee: link afiliasi dari menu Link Khusus (24 Des 2026). TikTok: link afiliasi dari tombol Share di Product Marketplace (24 Des 2026); Abaya Rania masih link biasa.
+  // Link produk biasa (bukan link afiliasi). Shopee: halaman "Lihat Produk" di Penawaran Produk, tanpa parameter pelacakan.
   // TikTok: hanya dua produk yang ID-nya sudah terbaca. Bentuk link TikTok belum bisa diuji karena browser otomatis kena Security Check.
   var SH = "https://shopee.co.id/product/";
   var TT = "https://shop-id.tokopedia.com/view/product/";
@@ -608,27 +626,27 @@
   };
 
   var LINKS = {
-    "Abaya gamis anti UV": { s: "https://s.shopee.co.id/1BOvLmSwRf" },
-    "Khiban Jawahra Lunera": { s: "https://s.shopee.co.id/1CxxdXNoS" },
-    "Khiban Amily Nata": { s: "https://s.shopee.co.id/BWO9wWkTV" },
-    "Khiban Kiaka Ceruty": { s: "https://s.shopee.co.id/LpoMFW78Y" },
-    "Mukena dewasa Alluna Vanya": { s: "https://s.shopee.co.id/W9EYYVTnb" },
-    "Reed diffuser Summerspring 40 ml": { s: "https://s.shopee.co.id/2qX9KrzAgE" },
-    "Lilin Madame Berdin 220 g": { s: "https://s.shopee.co.id/2gDj8Yzo1D" },
-    "Sajadah Kubah Turki Berjaya": { s: "https://s.shopee.co.id/3qPgWhvMeS" },
-    "Mukena 3 dewasa Premium Alluna": { s: "https://s.shopee.co.id/3g6GKOvzzR", t: "https://vt.tokopedia.com/t/ZS9acGCvqTKdR-wXxsv/" },
-    "Mukena 2 dewasa hampers Tazbiya×Kemiso": { s: "https://s.shopee.co.id/3Vmq85wdKQ", t: "https://vt.tokopedia.com/t/ZS9acGbdBSTEj-OTQGs/" },
-    "Al Quran MadinaQuran": { s: "https://s.shopee.co.id/30qZXBBWu0" },
-    "Tasbih smart Windear": { s: "https://s.shopee.co.id/3B9zjUAtZ3" },
-    "Mukena 2 anak Alluna": { s: "https://s.shopee.co.id/2gDj8ZCnZy" },
-    "Bubuk bukhur Ar Raudhah": { s: "https://s.shopee.co.id/2qX9KsCAF1" },
-    "Sajadah 1 dewasa Cacastore (Zaafirah)": { s: "https://s.shopee.co.id/3g6GKP8zYC" },
-    "Gelang dzikir": { s: "https://s.shopee.co.id/115V9VVnEf" },
-    "Tempat bukhur Pretty Go": { s: "https://s.shopee.co.id/qm4xCWQZe" },
-    "Amplop Idul Fitri Paperkita": { s: "https://s.shopee.co.id/gSektX3ud" },
-    "Mukena 1 dewasa Kakha": { s: "https://s.shopee.co.id/W9EYaXhFc" },
-    "Mukena 1 anak Kakha": { s: "https://s.shopee.co.id/LpoMHYKab" },
-    "Abaya Rania (Ufaira Olshop)": { s: "https://s.shopee.co.id/115V9Viza9" },
+    "Abaya gamis anti UV": { s: SH + "865978495/55458627864" },
+    "Khiban Jawahra Lunera": { s: SH + "88419982/40217300025" },
+    "Khiban Amily Nata": { s: SH + "923834505/40967085809" },
+    "Khiban Kiaka Ceruty": { s: SH + "32636026/43407776961" },
+    "Mukena dewasa Alluna Vanya": { s: SH + "109588470/46967928081" },
+    "Reed diffuser Summerspring 40 ml": { s: SH + "201203378/11743804839" },
+    "Lilin Madame Berdin 220 g": { s: SH + "87690191/10060514011" },
+    "Sajadah Kubah Turki Berjaya": { s: SH + "854628914/22349613621" },
+    "Mukena 3 dewasa Premium Alluna": { s: SH + "109588470/48018885083", t: TT + "1737864217799132554" },
+    "Mukena 2 dewasa hampers Tazbiya×Kemiso": { s: SH + "171311412/28479558702", t: TT + "1729521883999930769" },
+    "Al Quran MadinaQuran": { s: SH + "303357208/24935171747" },
+    "Tasbih smart Windear": { s: SH + "1671655041/57556394346" },
+    "Mukena 2 anak Alluna": { s: SH + "109588470/49922219766" },
+    "Bubuk bukhur Ar Raudhah": { s: SH + "289462343/22276195624" },
+    "Sajadah 1 dewasa Cacastore (Zaafirah)": { s: SH + "152299054/45205205549" },
+    "Gelang dzikir": { s: SH + "33127736/29233001019" },
+    "Tempat bukhur Pretty Go": { s: SH + "1113049853/24174353227" },
+    "Amplop Idul Fitri Paperkita": { s: SH + "634529139/28921323371" },
+    "Mukena 1 dewasa Kakha": { s: SH + "12719398/18420098955" },
+    "Mukena 1 anak Kakha": { s: SH + "12719398/28020985489" },
+    "Abaya Rania (Ufaira Olshop)": { s: SH + "297348149/45711977131" },
   };
   P.forEach(function (p) {
     var l = LINKS[p.label];
@@ -640,27 +658,27 @@
   // Link produk TikTok tambahan. ID dibaca dari link pendek hasil "Copy link" di halaman produk (aplikasi TikTok),
   // lalu parameter pelacakannya dibuang. Qanita dan Mekar tidak ada: listingnya tidak muncul lagi saat dicek ulang.
   var TL = {
-    "Sajadah 1 dewasa Cacastore (Zaafirah)": "https://vt.tokopedia.com/t/ZS9actY7dVyaY-JLPkY/",
-    "Abaya gamis anti UV": "https://vt.tokopedia.com/t/ZS9actp9Wbtng-Sz32q/",
-    "Mukena dewasa Alluna Vanya": "https://vt.tokopedia.com/t/ZS9acGa1e2LeK-b9XVo/",
-    "Khiban Jawahra Lunera": "https://vt.tokopedia.com/t/ZS9act4NWxgLD-Rz9Ib/",
-    "Khiban Amily Nata": "https://vt.tokopedia.com/t/ZS9actxDshjfb-cQkVh/",
-    "Khiban Kiaka Ceruty": "https://vt.tokopedia.com/t/ZS9actPRPhqEL-Wtv5Y/",
-    "Reed diffuser Summerspring 40 ml": "https://vt.tokopedia.com/t/ZS9acGDSox2tb-BKybC/",
-    "Amplop Idul Fitri Paperkita": "https://vt.tokopedia.com/t/ZS9actycTQG6H-gZgu1/",
-    "Tasbih smart Windear": "https://vt.tokopedia.com/t/ZS9actJFgXHuP-jaPN1/",
-    "Al Quran MadinaQuran": "https://vt.tokopedia.com/t/ZS9acGKPvw8Uy-1f1j5/",
-    "Mukena 2 anak Alluna": "https://vt.tokopedia.com/t/ZS9acGu9ALHBj-pwFt1/",
-    "Bubuk bukhur Ar Raudhah": "https://vt.tokopedia.com/t/ZS9actdHKBjqu-kXNbp/",
+    "Sajadah 1 dewasa Cacastore (Zaafirah)": "1730711878479480457",
+    "Abaya gamis anti UV": "1735478360299963977",
+    "Mukena dewasa Alluna Vanya": "1737316146013439370",
+    "Khiban Jawahra Lunera": "1732385748198524095",
+    "Khiban Amily Nata": "1732371502920795462",
+    "Khiban Kiaka Ceruty": "1731885764079617729",
+    "Reed diffuser Summerspring 40 ml": "1729667770879347434",
+    "Amplop Idul Fitri Paperkita": "1738004715450369277",
+    "Tasbih smart Windear": "1734899769019631059",
+    "Al Quran MadinaQuran": "1730105109357233401",
+    "Mukena 2 anak Alluna": "1738758423003039114",
+    "Bubuk bukhur Ar Raudhah": "1729678177795476444",
     "Abaya Rania (Ufaira Olshop)": "1736033061427775350",
-    "Gelang dzikir": "https://vt.tokopedia.com/t/ZS9acthxLNWr3-JNIUD/",
-    "Tempat bukhur Pretty Go": "https://vt.tokopedia.com/t/ZS9actBQckmyU-fYcdn/",
-    "Sajadah Kubah Turki Berjaya": "https://vt.tokopedia.com/t/ZS9acto5b5dWm-o0IDI/"
+    "Gelang dzikir": "1729570501965351482",
+    "Tempat bukhur Pretty Go": "1730752223867209678",
+    "Sajadah Kubah Turki Berjaya": "1732628465409164404"
   };
   // Angka "Share to earn" di halaman produk TikTok: [harga, komisi per order]. Sering beda dari "Earn" di Marketplace.
   var ALT = {
-    "Mukena 2 dewasa hampers Tazbiya×Kemiso": { text: "listing Tazbiya × Kemiso (merek persis sama), Rp218.999, komisi Rp12.950", url: "https://vt.tokopedia.com/t/ZS9acGqsUAU8V-FbWH0/" },
-    "Gelang dzikir": { text: "listing gelang batu alam (desain sama dengan Shopee), Rp41.000, komisi Rp4.500 (22 Des)", url: "https://vt.tokopedia.com/t/ZS9actMmjMSKE-SxIl5/" }
+    "Mukena 2 dewasa hampers Tazbiya×Kemiso": { text: "listing Tazbiya × Kemiso (merek persis sama), Rp218.999, komisi Rp12.950", url: TT + "1729558821679565201" },
+    "Gelang dzikir": { text: "listing gelang batu alam (desain sama dengan Shopee), Rp41.000, komisi Rp4.500 (22 Des)", url: TT + "1729858078939318842" }
   };
   var PAGE = {
     "Abaya gamis anti UV": [166900, 17090],
@@ -682,7 +700,7 @@
   };
   P.forEach(function (p) {
     if (!p.t) return;
-    if (TL[p.label]) p.t.url = TL[p.label].indexOf("http") === 0 ? TL[p.label] : TT + TL[p.label];
+    if (TL[p.label]) p.t.url = TT + TL[p.label];
     if (PAGE[p.label]) p.t.page = { price: PAGE[p.label][0], earn: PAGE[p.label][1] };
     
   });
@@ -978,6 +996,24 @@
   document.getElementById("cvr").addEventListener("input", function () { state.cvr = readNum("cvr", 0.1, 20, 2); render(); });
   document.getElementById("ttbasis").addEventListener("change", function (e) { state.ttBasis = e.target.value; render(); });
 
+  // Link afiliasi (24 Des 2026), hanya dipakai di tab Link Afiliasi. Shopee per produk, TikTok per ID produk.
+  var AFF_S = {"865978495/55458627864": "1BOvLmSwRf", "88419982/40217300025": "1CxxdXNoS", "923834505/40967085809": "BWO9wWkTV", "32636026/43407776961": "LpoMFW78Y", "109588470/46967928081": "W9EYYVTnb", "201203378/11743804839": "2qX9KrzAgE", "87690191/10060514011": "2gDj8Yzo1D", "854628914/22349613621": "3qPgWhvMeS", "109588470/48018885083": "3g6GKOvzzR", "171311412/28479558702": "3Vmq85wdKQ", "303357208/24935171747": "30qZXBBWu0", "1671655041/57556394346": "3B9zjUAtZ3", "109588470/49922219766": "2gDj8ZCnZy", "289462343/22276195624": "2qX9KsCAF1", "152299054/45205205549": "3g6GKP8zYC", "33127736/29233001019": "115V9VVnEf", "1113049853/24174353227": "qm4xCWQZe", "634529139/28921323371": "gSektX3ud", "12719398/18420098955": "W9EYaXhFc", "12719398/28020985489": "LpoMHYKab", "297348149/45711977131": "115V9Viza9"};
+  var AFF_T = {"1729667770879347434": "ZS9acGDSox2tb-BKybC", "1738758423003039114": "ZS9acGu9ALHBj-pwFt1", "1737316146013439370": "ZS9acGa1e2LeK-b9XVo", "1737864217799132554": "ZS9acGCvqTKdR-wXxsv", "1729521883999930769": "ZS9acGbdBSTEj-OTQGs", "1729558821679565201": "ZS9acGqsUAU8V-FbWH0", "1730105109357233401": "ZS9acGKPvw8Uy-1f1j5", "1734899769019631059": "ZS9actJFgXHuP-jaPN1", "1729678177795476444": "ZS9actdHKBjqu-kXNbp", "1730711878479480457": "ZS9actY7dVyaY-JLPkY", "1729570501965351482": "ZS9acthxLNWr3-JNIUD", "1729858078939318842": "ZS9actMmjMSKE-SxIl5", "1730752223867209678": "ZS9actBQckmyU-fYcdn", "1738004715450369277": "ZS9actycTQG6H-gZgu1", "1731885764079617729": "ZS9actPRPhqEL-Wtv5Y", "1732371502920795462": "ZS9actxDshjfb-cQkVh", "1732385748198524095": "ZS9act4NWxgLD-Rz9Ib", "1735478360299963977": "ZS9actp9Wbtng-Sz32q", "1732628465409164404": "ZS9acto5b5dWm-o0IDI"};
+  function renderAff() {
+    function row(teks, url) { return '<div class="aff-row"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + teks + '</a><button type="button" class="copy" data-url="' + url + '">Salin link</button></div>'; }
+    function tiktok(url) { var c = url && AFF_T[url.split("/").pop()]; return c ? "https://vt.tokopedia.com/t/" + c + "/" : ""; }
+    document.getElementById("affList").innerHTML = Object.keys(LINKS).map(function (label) {
+      var p = P.filter(function (x) { return x.label === label; })[0] || {};
+      var code = AFF_S[LINKS[label].s.replace(SH, "")];
+      var utama = tiktok(p.t && p.t.url), lain = tiktok(ALT[label] && ALT[label].url);
+      return '<li class="aff"><div class="aff-head">' + (IMG[label] ? '<img src="https://down-id.img.susercontent.com/file/' + IMG[label] + '_tn" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">' : "") + '<h3>' + label + '</h3></div>' +
+        (code ? row("Shopee", "https://s.shopee.co.id/" + code) : "") +
+        (utama ? row("TikTok", utama) : "") +
+        (lain ? row("TikTok, listing lain", lain) : "") +
+        (!utama && !lain ? '<p class="aff-none">Belum ada link afiliasi TikTok.</p>' : "") + '</li>';
+    }).join("");
+  }
+
   // Tombol "Salin link"
   document.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest("button.copy") : null;
@@ -1034,6 +1070,7 @@
   renderFilters();
   render();
   renderBelanja();
+  renderAff();
 </script>
 <script>
 (function () {
@@ -1043,7 +1080,7 @@
   var SDK = "https://www.gstatic.com/firebasejs/12.6.0/";
   // ID klien web (publik). Alamat halaman harus terdaftar di "Authorized JavaScript origins" pada Google Cloud console.
   var GOOGLE_CLIENT_ID = "950434473087-6jn0mrbl7m64a1coqtn8sl324dqavu1o.apps.googleusercontent.com";
-  var TABS = ["ringkasan", "budget", "belanja", "konten", "iklan", "laporan", "produk"];
+  var TABS = ["ringkasan", "budget", "belanja", "konten", "iklan", "laporan", "produk", "link"];
   var SUMBER = ["Komisi Shopee", "Komisi TikTok", "Bonus", "Modal tambahan", "Lainnya"];
   var POS = { produk: "Produk", properti: "Properti", alat: "Alat syuting", iklan: "Iklan", cadangan: "Cadangan" };
   var BELI_STATUS = ["Belum", "Sampel diajukan", "Dipesan", "Sampai", "Sudah disyuting"];
@@ -1339,7 +1376,7 @@
     var a = document.activeElement;
     if (a && box.contains(a) && /INPUT|SELECT/.test(a.tagName) && box.getAttribute("data-tab") === t) { pending = true; return; }
     pending = false;
-    var mine = t !== "produk" && t !== "belanja";
+    var mine = t !== "produk" && t !== "belanja" && t !== "link";
     box.hidden = !mine;
     box.setAttribute("data-tab", t);
     // Isian formulir tambah yang belum disimpan dipertahankan saat ada perubahan dari HP lain.
@@ -1349,6 +1386,7 @@
     else box.innerHTML = "";
     all("#viewMc form [name]").forEach(function (el) { var v = draft[el.form.getAttribute("data-add") + "." + el.name]; if (v != null) el.value = v; });
     $("viewBelanja").hidden = t !== "belanja";
+    $("viewLink").hidden = t !== "link";
     all(".only-afiliasi").forEach(function (el) { el.hidden = t !== "produk"; });
     all(".views a").forEach(function (el) {
       if (el.getAttribute("href") === "#" + t) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
