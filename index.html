@@ -358,6 +358,7 @@
   .bk-bulan { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; padding: 8px 4px; background: var(--paper); font-size: 0.78rem; border-top: 1px solid var(--line); }
   .bk-jumlah { border-top: 2px solid var(--ink); font-weight: 700; font-size: 0.7rem; }
   .bk-detail { padding: 0 4px 10px; }
+  .bk-input { display: block; color: var(--muted); font-size: 0.76rem; }
   @media (min-width: 641px) { .bk-row { grid-template-columns: minmax(0, 1fr) repeat(3, 120px); font-size: 0.9rem; } }
   .mc-auth { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
   .mc-btn { font: inherit; font-weight: 600; font-size: 0.92rem; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--brand); cursor: pointer; }
@@ -1394,7 +1395,7 @@
     html += '<div class="bk-row bk-jumlah">' + baris("Total", "", modal + tambah + pendapatan, keluar, saldo) + '</div></div>';
 
     var tunda = vals(data.barang).filter(function (x) { return x.status !== 1; });
-    if (tunda.length) html += '<div class="mc-card"><h3>Belum dihitung</h3><p class="mc-note">' + tunda.length + ' barang di tab Budget masih berstatus Rencana. Ubah ke Dibeli agar masuk buku kas.</p>' + tunda.map(function (x) { return line(esc(x.nama), rp(x.harga || 0)); }).join("") + '</div>';
+    if (tunda.length) html += '<div class="mc-card"><h3>Belum dihitung</h3><p class="mc-note">' + tunda.length + ' barang di tab Budget masih berstatus Rencana. Ubah ke Dibeli agar masuk buku kas.</p>' + tunda.sort(function (a, b) { return (a.at || 0) - (b.at || 0); }).map(function (x) { return line(esc(x.nama) + '<small class="bk-input">' + (x.at ? "diinput " + new Date(x.at).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) + ", " + new Date(x.at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "tanggal input tidak tercatat") + '</small>', rp(x.harga || 0)); }).join("") + '</div>';
     if (keluar) html += '<div class="mc-card"><h3>Pengeluaran per pos</h3>' + Object.keys(kat).map(function (k) { return line(k, rp(kat[k])) + bar(kat[k], keluar); }).join("") + '</div>';
     return html;
   }
