@@ -343,6 +343,22 @@
   .mc-vids .mc-who { margin: 2px 0 0; padding: 0 5px; font-size: 0.62rem; }
   .mc-key span { font-size: 0.82rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 2px solid var(--st-line, var(--line)); background: var(--st-bg, var(--card)); }
   .mc-out { color: var(--avoid); }
+  .bk-total { border-top: 2px solid var(--ink); padding-top: 6px; font-size: 1.1rem; font-weight: 700; }
+  .bk-form summary { min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 700; color: var(--brand); }
+  .mc-kas:has(select[name="jenis"] option[value="keluar"]:checked) .f-sumber, .mc-kas:has(select[name="jenis"] option[value="masuk"]:checked) .f-pos { display: none; }
+  .bk { padding-left: 8px; padding-right: 8px; }
+  .bk h3, .bk > p { padding: 0 4px; }
+  .bk-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 70px); gap: 4px; align-items: center; min-height: 44px; padding: 6px 4px; border-top: 1px solid var(--line); font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+  .bk-row > span:not(.bk-ket), .bk-row > b { text-align: right; }
+  .bk-ket { overflow-wrap: anywhere; line-height: 1.25; }
+  .bk-ket small { display: block; color: var(--muted); }
+  .bk summary { list-style: none; cursor: pointer; }
+  .bk summary::-webkit-details-marker { display: none; }
+  .bk-head { min-height: 0; font-weight: 700; color: var(--muted); border-top: 0; }
+  .bk-bulan { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; padding: 8px 4px; background: var(--paper); font-size: 0.78rem; border-top: 1px solid var(--line); }
+  .bk-jumlah { border-top: 2px solid var(--ink); font-weight: 700; font-size: 0.7rem; }
+  .bk-detail { padding: 0 4px 10px; }
+  @media (min-width: 641px) { .bk-row { grid-template-columns: minmax(0, 1fr) repeat(3, 120px); font-size: 0.9rem; } }
   .mc-auth { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
   .mc-btn { font: inherit; font-weight: 600; font-size: 0.92rem; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--brand); cursor: pointer; }
   .mc-btn.main { background: var(--brand); border-color: var(--brand); color: #fff; }
@@ -1254,7 +1270,7 @@
     var s = spent(), plan = data.budget.rencana || {}, total = data.budget.total;
     var planned = sum(plan);
     var html = '<div class="mc-card"><h3>Total modal</h3>' + money("Rupiah", 'data-k="total"', total) + jejak((data.budget.jejak || {}).total) +
-      '<p class="mc-note">Sudah dibagi ke pos: ' + rp(planned) + (total ? (planned > total ? ' <span class="mc-over">(melebihi modal ' + rp(planned - total) + ')</span>' : ", belum dibagi " + rp(total - planned)) : "") + '</p></div>';
+      '<p class="mc-note">Sudah dibagi ke pos: ' + rp(planned) + (total ? (planned > total ? ' <span class="mc-over">(melebihi modal ' + rp(planned - total) + ')</span>' : ", belum dibagi " + rp(total - planned)) : "") + '</p><p class="mc-note">Total modal tercatat sebagai Modal awal di <a href="#laporan">Laporan</a>. Angka Rencana di bawah hanya anggaran, belum uang keluar.</p></div>';
     Object.keys(POS).forEach(function (k) {
       var p = plan[k] || 0;
       html += '<div class="mc-card"><h3>' + POS[k] + '</h3>' + money("Rencana", 'data-k="rencana" data-pos="' + k + '"', plan[k]) + jejak((data.budget.jejak || {})[k]) +
@@ -1324,47 +1340,65 @@
     return html;
   }
 
+  // Laporan disusun seperti buku kas: urut tanggal, dengan saldo berjalan. Modal awal diambil dari Total modal di tab Budget.
+  var bukuBuka = {};
+  function duit(n) { return (n < 0 ? "-" : "") + Math.abs(Math.round(n)).toLocaleString("id-ID"); }
   function laporan() {
-    var list = transaksi(), masuk = 0, keluar = 0, bulan = {}, kat = {};
+    var list = transaksi().slice().reverse(), modal = data.budget.total || 0;
+    var tambah = 0, pendapatan = 0, keluar = 0, kat = {}, bulan = {};
     list.forEach(function (t) {
       var key = t.tanggal ? t.tanggal.slice(0, 7) : "";
       var m = bulan[key] || (bulan[key] = { masuk: 0, keluar: 0 });
-      if (t.masuk) { masuk += t.jumlah; m.masuk += t.jumlah; }
+      if (t.masuk) { if (t.kategori === "Modal tambahan") tambah += t.jumlah; else pendapatan += t.jumlah; m.masuk += t.jumlah; }
       else { keluar += t.jumlah; m.keluar += t.jumlah; kat[t.kategori] = (kat[t.kategori] || 0) + t.jumlah; }
     });
-    function line(a, b, cls) { return '<div class="mc-line"><span>' + a + '</span><b class="' + (cls || "") + '">' + b + '</b></div>'; }
+    var saldo = modal + tambah + pendapatan - keluar, laba = pendapatan - keluar;
+    function line(a, b, cls) { return '<div class="mc-line ' + (cls || "") + '"><span>' + a + '</span><b>' + b + '</b></div>'; }
     function nama(k) { return k ? new Date(k + "-01T00:00:00").toLocaleDateString("id-ID", { month: "long", year: "numeric" }) : "Belum bertanggal"; }
-    var selisih = masuk - keluar;
-    var html = '<div class="mc-grid">' + stat(rp(masuk), "uang masuk") + stat(rp(keluar), "uang keluar") +
-      stat((selisih < 0 ? "-" : "") + rp(Math.abs(selisih)), selisih < 0 ? "belum kembali" : "untung") + '</div>';
-    html += '<div class="mc-card"><h3>Catat uang masuk atau keluar</h3><p class="mc-note">Barang di tab Belanja dan Budget serta biaya dan komisi di tab Iklan sudah terhitung otomatis. Di sini catat yang lain saja, misalnya pencairan komisi yang belum dicatat di tab Iklan, ongkir, atau modal tambahan.</p>' +
-      '<form class="mc-row" data-add="kas"><label class="mc-f">Tanggal<input type="date" name="tanggal" value="' + hariIni() + '" required></label>' +
-      '<label class="mc-f">Jenis<select name="jenis"><option value="masuk">Uang masuk</option><option value="keluar">Uang keluar</option></select></label>' +
-      '<label class="mc-f">Sumber (bila masuk)<select name="sumber">' + SUMBER.map(function (s) { return '<option>' + s + '</option>'; }).join("") + '</select></label>' +
-      '<label class="mc-f">Pos (bila keluar)<select name="pos">' + Object.keys(POS).map(function (k) { return '<option value="' + k + '"' + (k === "cadangan" ? " selected" : "") + '>' + POS[k] + '</option>'; }).join("") + '</select></label>' +
+    function tgl(t) { return t ? new Date(t + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short" }) : "tanpa tanggal"; }
+    function baris(ket, kecil, m, k, s) { return '<span class="bk-ket">' + ket + '<small>' + kecil + '</small></span><span class="mc-in">' + (m ? duit(m) : "") + '</span><span class="mc-out">' + (k ? duit(k) : "") + '</span><b>' + duit(s) + '</b>'; }
+
+    var html = '<div class="mc-card"><h3>Ringkasan kas</h3>' +
+      line("Modal awal", rp(modal)) +
+      (tambah ? line("Modal tambahan", rp(tambah)) : "") +
+      line("Pendapatan", rp(pendapatan), "mc-in") +
+      line("Pengeluaran", "-" + rp(keluar), "mc-out") +
+      line("Saldo kas", (saldo < 0 ? "-" : "") + rp(Math.abs(saldo)), "bk-total") +
+      line(laba < 0 ? "Rugi (pendapatan dikurangi pengeluaran)" : "Laba (pendapatan dikurangi pengeluaran)", rp(Math.abs(laba))) +
+      (modal ? "" : '<p class="mc-note">Modal awal masih kosong. Isi <a href="#budget">Total modal di tab Budget</a>.</p>') + '</div>';
+
+    html += '<details class="mc-card bk-form" data-buka="form"' + (bukuBuka.form ? " open" : "") + '><summary>+ Catat transaksi</summary><p class="mc-note">Belanja, barang, dan iklan sudah masuk otomatis. Di sini catat yang lain saja, misalnya komisi cair, ongkir, atau modal tambahan.</p>' +
+      '<form class="mc-row mc-kas" data-add="kas"><label class="mc-f">Tanggal<input type="date" name="tanggal" value="' + hariIni() + '" required></label>' +
+      '<label class="mc-f">Jenis<select name="jenis"><option value="keluar">Uang keluar</option><option value="masuk">Uang masuk</option></select></label>' +
+      '<label class="mc-f f-sumber">Sumber<select name="sumber">' + SUMBER.map(function (s) { return '<option>' + s + '</option>'; }).join("") + '</select></label>' +
+      '<label class="mc-f f-pos">Pos<select name="pos">' + Object.keys(POS).map(function (k) { return '<option value="' + k + '"' + (k === "cadangan" ? " selected" : "") + '>' + POS[k] + '</option>'; }).join("") + '</select></label>' +
       '<label class="mc-f">Jumlah<input name="jumlah" inputmode="numeric" required></label>' +
-      '<label class="mc-f">Catatan<input name="catatan" maxlength="80"></label><button class="mc-btn main">Simpan</button></form></div>';
-    html += '<div class="mc-card"><h3>Per bulan</h3>';
-    var keys = Object.keys(bulan).sort().reverse();
-    if (!keys.length) html += '<p class="mc-note">Belum ada transaksi.</p>';
-    keys.forEach(function (k) {
-      var m = bulan[k], s = m.masuk - m.keluar;
-      html += '<div class="mc-item"><b>' + nama(k) + '</b>' + line("Masuk", rp(m.masuk), "mc-in") + line("Keluar", rp(m.keluar), "mc-out") + line("Selisih", (s < 0 ? "-" : "") + rp(Math.abs(s))) + '</div>';
+      '<label class="mc-f">Keterangan<input name="catatan" maxlength="80"></label><button class="mc-btn main">Simpan</button></form></details>';
+
+    html += '<div class="mc-card bk"><h3>Buku kas</h3><p class="mc-note">Angka dalam rupiah. Ketuk baris untuk rincian, ubah tanggal, atau hapus.</p>' +
+      '<div class="bk-row bk-head"><span>Keterangan</span><span>Masuk</span><span>Keluar</span><span>Saldo</span></div>' +
+      '<div class="bk-row">' + baris("Modal awal", "dari tab Budget", modal, 0, modal) + '</div>';
+    var jalan = modal, bln = null, urut = {};
+    list.forEach(function (t) {
+      var key = t.tanggal ? t.tanggal.slice(0, 7) : "";
+      if (key !== bln) { bln = key; html += '<div class="bk-bulan"><b>' + nama(key) + '</b><span>masuk ' + duit(bulan[key].masuk) + ', keluar ' + duit(bulan[key].keluar) + '</span></div>'; }
+      jalan += t.masuk ? t.jumlah : -t.jumlah;
+      var id = t.tgl || (t.del ? "kas:" + t.del : "x:" + t.kategori + t.uraian + t.tanggal);
+      id += urut[id] ? "#" + urut[id] : ""; urut[id] = (urut[id] || 0) + 1;
+      html += '<details data-buka="' + esc(id) + '"' + (bukuBuka[id] ? " open" : "") + '><summary class="bk-row">' + baris(esc(t.uraian), tgl(t.tanggal), t.masuk ? t.jumlah : 0, t.masuk ? 0 : t.jumlah, jalan) + '</summary><div class="bk-detail">' +
+        '<p class="mc-note">' + esc(t.kategori) + '</p>' +
+        (t.tgl ? '<label class="mc-f">Tanggal bayar<input type="date" data-tgl="' + t.tgl + '" value="' + esc(t.tanggal) + '"></label>' : "") +
+        (t.del ? '<button type="button" class="mc-btn" data-del="kas" data-id="' + t.del + '">Hapus</button>' : "") + jejak(t) + '</div></details>';
     });
-    html += '</div>';
+    if (!list.length) html += '<p class="mc-note">Belum ada transaksi.</p>';
+    html += '<div class="bk-row bk-jumlah">' + baris("Total", "", modal + tambah + pendapatan, keluar, saldo) + '</div></div>';
+
+    var tunda = vals(data.barang).filter(function (x) { return x.status !== 1; });
+    if (tunda.length) html += '<div class="mc-card"><h3>Belum dihitung</h3><p class="mc-note">' + tunda.length + ' barang di tab Budget masih berstatus Rencana. Ubah ke Dibeli agar masuk buku kas.</p>' + tunda.map(function (x) { return line(esc(x.nama), rp(x.harga || 0)); }).join("") + '</div>';
     if (keluar) html += '<div class="mc-card"><h3>Pengeluaran per pos</h3>' + Object.keys(kat).map(function (k) { return line(k, rp(kat[k])) + bar(kat[k], keluar); }).join("") + '</div>';
-    if (list.length) {
-      html += '<div class="mc-card"><h3>Rincian</h3>';
-      list.forEach(function (t) {
-        html += '<div class="mc-item">' + line(esc(t.uraian), (t.masuk ? "+" : "-") + rp(t.jumlah), t.masuk ? "mc-in" : "mc-out") +
-          '<p class="mc-note">' + esc(t.kategori) + ", " + (t.tanggal ? esc(t.tanggal) : "belum bertanggal") + '</p>' +
-          (t.tgl ? '<label class="mc-f">Tanggal bayar<input type="date" data-tgl="' + t.tgl + '" value="' + esc(t.tanggal) + '"></label>' : "") +
-          (t.del ? '<button type="button" class="mc-btn" data-del="kas" data-id="' + t.del + '">Hapus</button>' : "") + jejak(t) + '</div>';
-      });
-      html += '</div>';
-    }
     return html;
   }
+  document.addEventListener("toggle", function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-buka"); if (k) bukuBuka[k] = e.target.open; }, true);
 
   // Kontrol status dan harga pada daftar belanja (hanya setelah masuk). Nilai diperbarui di tempat.
   function belanjaControls() {
@@ -1535,7 +1569,7 @@
       : { tanggal: v.tanggal, produk: v.produk, platform: v.platform, biaya: num(v.biaya) || 0, order: num(v.order) || 0, komisi: num(v.komisi) || 0, at: Date.now() };
     document.activeElement.blur();
     f.reset();
-    all("#viewMc form [name]").forEach(function (el) { if (el.form === f) el.value = el.defaultValue || (el.options ? el.options[0].value : ""); });
+    all("#viewMc form [name]").forEach(function (el) { if (el.form === f) el.value = el.options ? (Array.prototype.filter.call(el.options, function (o) { return o.defaultSelected; })[0] || el.options[0]).value : el.defaultValue; });
     save(col, idBaru(), doc);
   });
 
