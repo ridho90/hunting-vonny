@@ -3,9 +3,11 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e4">
-<title>Hunting Vonny: harga dan komisi produk afiliasi Shopee dan TikTok</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Hunting Vonny — Dashboard Afiliasi &amp; Produksi</title>
 <style>
   :root {
     --paper: #f6f1e4;
@@ -28,94 +30,1644 @@
     --focus: #1a5fd0;
     --brand: #1f4d3a;
     --gold: #b8934a;
+
+    /* Derived elevation & radius scale (strictly from palette above) */
+    --surface-soft: #faf5e8;
+    --surface-well: #efe8d5;
+    --brand-deep: #16392b;
+    --brand-soft: rgba(31, 77, 58, 0.08);
+    --gold-soft: rgba(184, 147, 74, 0.14);
+    --radius-xl: 22px;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 10px;
+    --shadow-card: 0 1px 2px rgba(28, 42, 35, 0.03), 0 8px 24px rgba(28, 42, 35, 0.045);
+    --shadow-pill: 0 2px 8px rgba(28, 42, 35, 0.05);
+    --shadow-float: 0 10px 30px rgba(28, 42, 35, 0.12);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-    font-size: 16px;
+    font-family: var(--sans);
+    font-size: 15px;
     line-height: 1.5;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  button, input, select, a { touch-action: manipulation; }
+  button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
 
-  /* Header */
-  header.top { padding: 40px 0 20px; }
-  h1 {
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    font-size: clamp(1.9rem, 4vw, 2.7rem);
-    line-height: 1.15;
-    margin: 0 0 10px;
+  /* =========================================================
+     APP SHELL (Finexy-inspired Top Bar + Left Icon Rail)
+     ========================================================= */
+  .app-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(246, 241, 228, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(227, 219, 198, 0.85);
+    padding-top: env(safe-area-inset-top);
+  }
+  .topbar-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--brand);
+    flex-shrink: 0;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--brand) 0%, var(--brand-deep) 100%);
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 10px rgba(31, 77, 58, 0.22);
+    border: 1px solid rgba(184, 147, 74, 0.45);
+    flex-shrink: 0;
+  }
+  .brand-mark svg { width: 20px; height: 20px; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--brand);
     letter-spacing: -0.01em;
-    max-width: 22ch;
   }
-  .lede { margin: 0; max-width: 62ch; color: var(--muted); font-size: 1.05rem; }
-  .stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 22px 0 0; padding: 0; list-style: none; }
-  .stats li { display: flex; align-items: baseline; gap: 8px; }
-  .stats b { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
-  .stats span { color: var(--muted); font-size: 0.95rem; }
+  .brand-sub {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
 
-  /* Toolbar */
-  .toolbar {
-    position: sticky; top: 0; z-index: 5;
-    background: rgba(246,241,228,0.96);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--line);
-    padding: 12px 0;
+  /* Center floating segmented pill nav (Finexy top pills) */
+  nav.views {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: var(--shadow-pill);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  .toolbar .wrap { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+  nav.views::-webkit-scrollbar { display: none; }
+  nav.views a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 13px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.84rem;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+  nav.views a:hover { color: var(--brand); background: var(--surface-soft); }
+  nav.views a[aria-current="page"] {
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(31, 77, 58, 0.24);
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .ramadan-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid rgba(184, 147, 74, 0.55);
+    color: var(--brand);
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    box-shadow: var(--shadow-pill);
+  }
+  .ramadan-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* User Profile Pill in Topbar */
+  .mc-auth {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 6px 4px 5px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: var(--shadow-pill);
+  }
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .user-avatar.Ridho { background: #17497f; }
+  .user-avatar.Vonny { background: #a3286a; }
+  .user-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    padding-right: 4px;
+    max-width: 132px;
+  }
+  .user-meta b {
+    font-size: 0.82rem;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .user-meta small {
+    font-size: 0.7rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .icon-btn:hover { background: var(--avoid-soft); color: var(--avoid); border-color: rgba(168, 34, 27, 0.25); }
+  .icon-btn svg { width: 15px; height: 15px; }
+
+  /* Main 2-column workspace: Left floating icon rail + Main Stage */
+  .app-shell {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 20px 24px 56px;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .app-rail {
+    position: sticky;
+    top: 84px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .rail-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: var(--shadow-card);
+  }
+  .rail-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+  }
+  .rail-btn svg { width: 19px; height: 19px; }
+  .rail-btn:hover { background: var(--surface-soft); color: var(--brand); }
+  .rail-btn[aria-current="page"] {
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(31, 77, 58, 0.28);
+  }
+  .rail-btn.accent {
+    background: var(--gold-soft);
+    color: var(--brand);
+  }
+  .rail-btn.accent:hover { background: var(--brand); color: #fff; }
+  .rail-btn.danger:hover { background: var(--avoid-soft); color: var(--avoid); }
+
+  .app-stage { min-width: 0; }
+  .wrap { max-width: 100%; margin: 0; padding: 0; }
+
+  /* Greeting / Page Header Row */
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin: 0 0 20px;
+  }
+  .page-head-copy { min-width: 0; }
+  .page-head h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+    line-height: 1.15;
+    margin: 0 0 4px;
+    letter-spacing: -0.015em;
+    color: var(--brand);
+    max-width: none;
+  }
+  .page-sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+    max-width: 68ch;
+  }
+  .page-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Shared Buttons */
+  .mc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.88rem;
+    min-height: 42px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--brand);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+  }
+  .mc-btn:hover { background: var(--surface-soft); border-color: var(--gold); }
+  .mc-btn:active { transform: scale(0.98); }
+  .mc-btn.main {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(31, 77, 58, 0.2);
+  }
+  .mc-btn.main:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+  .mc-btn.sm { min-height: 36px; padding: 0 13px; font-size: 0.82rem; }
+  .mc-btn.danger { color: var(--avoid); }
+  .mc-btn.danger:hover { background: var(--avoid-soft); border-color: rgba(168, 34, 27, 0.3); }
+  .mc-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .mc-err {
+    background: var(--avoid-soft);
+    color: var(--avoid);
+    border: 1px solid rgba(168, 34, 27, 0.22);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    margin: 0 0 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  /* =========================================================
+     BENTO CARDS & DASHBOARD (Finexy Architecture)
+     ========================================================= */
+  .bento-card, .mc-card, .panel, .sim {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+  }
+  .mc-card { margin: 0 0 16px; }
+  .mc-card h3, .bento-title {
+    margin: 0 0 4px;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.25;
+    color: var(--brand);
+  }
+  .bento-sub {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .bento-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  /* Dashboard Row 1: 3-column Bento Grid */
+  .db-row1 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 18px;
+    margin-bottom: 18px;
+    align-items: stretch;
+  }
+  /* Dashboard Row 2: 2-column Asymmetric Bento Grid */
+  .db-row2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 2.08fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .db-stack { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+  /* Card 1: Total Balance + Wallets (Saldo Kas & Pos Anggaran) */
+  .bal-card { display: flex; flex-direction: column; }
+  .bal-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--brand);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .bal-amount {
+    font-size: clamp(1.65rem, 2.3vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    margin: 2px 0 8px;
+    overflow-wrap: anywhere;
+  }
+  .bal-delta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .delta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .delta-pill.up { background: var(--ads-soft); color: var(--ads); }
+  .delta-pill.down { background: var(--avoid-soft); color: var(--avoid); }
+  .delta-pill.neutral { background: var(--surface-well); color: var(--brand); }
+  .delta-pill.on-dark { background: rgba(255, 253, 247, 0.18); color: #fffdf7; }
+
+  .bal-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .bal-actions .mc-btn { width: 100%; min-height: 44px; }
+
+  .wallets-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    margin-top: auto;
+    margin-bottom: 10px;
+  }
+  .wallets-head b { color: var(--ink); font-size: 0.82rem; }
+  .wallets-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .wallet-mini {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .wallet-mini:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .wallet-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .wallet-val {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wallet-lim {
+    font-size: 0.69rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wallet-st {
+    font-size: 0.69rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .wallet-st.ok { color: var(--ads); }
+  .wallet-st.over { color: var(--avoid); }
+  .wallet-st.idle { color: var(--muted); }
+
+  /* Card 2: 2x2 KPI Summary Grid (Finexy Center) */
+  .kpi-shell {
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kpi-tile {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.16s ease, transform 0.12s ease;
+  }
+  .kpi-tile:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .kpi-tile.featured {
+    background: linear-gradient(145deg, #245b44 0%, var(--brand) 58%, var(--brand-deep) 100%);
+    border-color: rgba(184, 147, 74, 0.45);
+    color: #fffdf7;
+    box-shadow: 0 8px 20px rgba(31, 77, 58, 0.22);
+  }
+  .kpi-tile.featured:hover { border-color: var(--gold); }
+  .kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .kpi-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .kpi-tile.featured .kpi-label { color: rgba(255, 253, 247, 0.88); }
+  .kpi-ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--brand);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .kpi-ico svg { width: 16px; height: 16px; }
+  .kpi-tile.featured .kpi-ico {
+    background: rgba(255, 253, 247, 0.16);
+    border-color: rgba(255, 253, 247, 0.22);
+    color: #fffdf7;
+  }
+  .kpi-val {
+    font-size: clamp(1.2rem, 1.85vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  .kpi-tile.featured .kpi-val { color: #fffdf7; }
+  .kpi-foot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .kpi-tile.featured .kpi-foot { color: rgba(255, 253, 247, 0.8); }
+
+  /* Card 3: Arus Kas Bulanan (Finexy Stacked Capsule Chart) */
+  .chart-card { display: flex; flex-direction: column; }
+  .chart-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+  }
+  .chart-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .chart-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .legend-swatch.in {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--ads),
+      var(--ads) 2.5px,
+      #278958 2.5px,
+      #278958 5px
+    );
+  }
+  .legend-swatch.out { background: var(--ink); }
+
+  .capsule-chart {
+    flex: 1;
+    min-height: 185px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .chart-yaxis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 0 24px;
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .chart-plot {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 8px;
+    padding: 4px 4px 0;
+  }
+  .chart-gridlines {
+    position: absolute;
+    inset: 4px 0 24px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .chart-gridlines span {
+    border-top: 1px dashed rgba(227, 219, 198, 0.95);
+    width: 100%;
+  }
+  .chart-col {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    max-width: 44px;
+    min-width: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .chart-bars {
+    width: 100%;
+    height: 155px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 3px;
+  }
+  .cap-seg {
+    width: 100%;
+    max-width: 26px;
+    border-radius: 8px;
+    min-height: 4px;
+    transition: height 0.5s ease;
+  }
+  .cap-seg.in {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--brand),
+      var(--brand) 3.5px,
+      #2b694f 3.5px,
+      #2b694f 7px
+    );
+  }
+  .cap-seg.out {
+    background: var(--ink);
+  }
+  .chart-col-lbl {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+    height: 18px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  .chart-empty {
+    flex: 1;
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 16px;
+  }
+  .chart-summary-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .chart-summary-row b { color: var(--ink); }
+
+  /* Card 4: Hatched Spending Limit & Progress (Finexy Monthly Spending Limit) */
+  .hatch-bar {
+    height: 13px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: repeating-linear-gradient(
+      -45deg,
+      #ece6d5,
+      #ece6d5 5px,
+      #e3dbc6 5px,
+      #e3dbc6 10px
+    );
+  }
+  .hatch-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--brand) 0%, #27684e 100%);
+    transition: width 0.5s ease;
+  }
+  .hatch-bar.over i { background: var(--avoid); }
+  .hatch-bar.thin { height: 8px; }
+  .limit-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .limit-meta b { color: var(--ink); }
+  .mini-progs {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 10px;
+  }
+  .db-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .db-line b { color: var(--brand); }
+
+  /* Card 5: Executive Cards Carousel (Finexy "My Cards") */
+  .deck-carousel {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .deck-carousel::-webkit-scrollbar { display: none; }
+  .exec-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    border-radius: 18px;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 168px;
+  }
+  .exec-card.emerald {
+    background:
+      radial-gradient(circle at 92% 14%, rgba(184, 147, 74, 0.25), transparent 46%),
+      linear-gradient(140deg, #1d352b 0%, var(--brand) 60%, var(--brand-deep) 100%);
+    color: #fffdf7;
+    border: 1px solid rgba(184, 147, 74, 0.4);
+  }
+  .exec-card.gold {
+    background:
+      radial-gradient(circle at 90% 10%, rgba(184, 147, 74, 0.22), transparent 52%),
+      linear-gradient(140deg, #fffdf7 0%, #f5ebd4 100%);
+    color: var(--ink);
+    border: 1px solid rgba(184, 147, 74, 0.55);
+  }
+  .exec-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .exec-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .exec-card.emerald .exec-badge { background: rgba(255, 253, 247, 0.16); color: #fffdf7; }
+  .exec-card.gold .exec-badge { background: rgba(31, 77, 58, 0.1); color: var(--brand); }
+  .exec-tasks { display: flex; flex-direction: column; gap: 6px; }
+  .exec-task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 36px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: rgba(255, 253, 247, 0.12);
+    border: 1px solid rgba(255, 253, 247, 0.16);
+    color: #fffdf7;
+    text-decoration: none;
+    font-size: 0.81rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+  }
+  .exec-task:hover { background: rgba(255, 253, 247, 0.22); }
+  .exec-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .exec-m b {
+    display: block;
+    font-size: 1.25rem;
+    line-height: 1.15;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+  }
+  .exec-m span { font-size: 0.72rem; color: var(--muted); }
+
+  /* Card 6: Wide Table Card (Finexy "Recent Activities") */
+  .table-head-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    margin-bottom: 14px;
+  }
+  .sub-tabs {
+    display: inline-flex;
+    padding: 3px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    gap: 2px;
+  }
+  .sub-tabs button {
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    min-height: 34px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .sub-tabs button[aria-pressed="true"] {
+    background: var(--brand);
+    color: #fff;
+  }
+  .table-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 11px;
+    width: 15px;
+    height: 15px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .search-input {
+    font: inherit;
+    font-size: 0.85rem;
+    min-height: 38px;
+    padding: 0 12px 0 33px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    width: 185px;
+  }
+  .filter-select {
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  /* Finexy-style Clean Data Table */
+  .fx-table-wrap { width: 100%; overflow-x: auto; }
+  .fx-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .fx-table th {
+    text-align: left;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    padding: 10px 10px;
+    background: var(--surface-soft);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .fx-table th:first-child { border-radius: 10px 0 0 10px; }
+  .fx-table th:last-child { border-radius: 0 10px 10px 0; text-align: right; }
+  .fx-table td {
+    padding: 11px 10px;
+    border-bottom: 1px solid rgba(227, 219, 198, 0.75);
+    vertical-align: middle;
+  }
+  .fx-table tbody tr:last-child td { border-bottom: 0; }
+  .fx-table tbody tr:hover td { background: rgba(250, 245, 232, 0.65); }
+
+  .fx-prod {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .fx-thumb {
+    width: 36px;
+    height: 36px;
+    border-radius: 50% 50% 7px 7px / 24% 24% 7px 7px;
+    border: 1.5px solid var(--gold);
+    object-fit: cover;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .fx-prod-name {
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .fx-g1 {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: var(--ads-soft);
+    color: var(--ads);
+    vertical-align: middle;
+  }
+
+  /* Finexy Dot Status Pattern */
+  .dot-st {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .dot-st::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--nolink);
+    flex-shrink: 0;
+  }
+  .dot-st[data-s="1"] { color: #673fa0; }
+  .dot-st[data-s="1"]::before { background: #7a4fb0; }
+  .dot-st[data-s="2"] { color: #8c5f00; }
+  .dot-st[data-s="2"]::before { background: #b97f00; }
+  .dot-st[data-s="3"] { color: #17497f; }
+  .dot-st[data-s="3"]::before { background: #1f66c1; }
+  .dot-st[data-s="4"] { color: var(--ads); }
+  .dot-st[data-s="4"]::before { background: var(--ads); }
+
+  /* Video Pips */
+  .vid-pips {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .vid-pip {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 0.66rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+  }
+  .vid-pip[data-s="1"] { background: var(--organic-soft); border-color: rgba(52,67,154,0.3); color: var(--organic); }
+  .vid-pip[data-s="2"] { background: #fdf0d2; border-color: rgba(185,127,0,0.35); color: #7a4f00; }
+  .vid-pip[data-s="3"] { background: var(--shopee-soft); border-color: rgba(210,69,30,0.35); color: var(--shopee); }
+  .vid-pip[data-s="4"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .vid-count {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+  .fx-act {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .fx-act a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    color: var(--brand);
+    text-decoration: none;
+    background: var(--card);
+    font-weight: 700;
+  }
+  .fx-act a:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+  /* =========================================================
+     MISSION CONTROL SHARED COMPONENTS (Budget, Konten, Iklan, Laporan)
+     ========================================================= */
+  .mc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+    gap: 12px;
+    margin: 0 0 18px;
+  }
+  .mc-stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 15px 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .mc-stat b {
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1.18;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 2px;
+    overflow-wrap: anywhere;
+  }
+  .mc-stat span { font-size: 0.8rem; color: var(--muted); }
+
+  .mc-bar { height: 10px; background: #ece6d5; border-radius: 999px; overflow: hidden; }
+  .mc-bar i { display: block; height: 100%; background: var(--brand); border-radius: 999px; }
+  .mc-bar.over i { background: var(--avoid); }
+  .mc-over { color: var(--avoid); font-weight: 700; }
+  .mc-in { color: var(--ads); font-weight: 600; }
+  .mc-out { color: var(--avoid); font-weight: 600; }
+
+  .mc-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+    gap: 10px;
+    align-items: end;
+    margin: 10px 0 0;
+  }
+  .mc-f {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    min-width: 0;
+  }
+  .mc-f input, .mc-f select {
+    font: inherit;
+    font-weight: 500;
+    font-size: 16px;
+    min-height: 44px;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--ink);
+    padding: 0 11px;
+  }
+  .mc-ctl {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(28, 42, 35, 0.14);
+  }
+  .mc-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--ads-soft);
+    color: var(--ads);
+    margin: 4px 0 0;
+  }
+  .mc-tag.skip { background: var(--nolink-soft); color: var(--nolink); }
+  .mc-item { border-top: 1px solid var(--line); padding: 12px 0; }
+  .mc-item:first-of-type { border-top: 0; }
+  .mc-note { font-size: 0.84rem; color: var(--muted); margin: 6px 0; }
+  .mc-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: baseline;
+    font-variant-numeric: tabular-nums;
+    padding: 5px 0;
+  }
+  .mc-line b { white-space: nowrap; }
+  .bk-total { border-top: 2px solid var(--ink); margin-top: 6px; padding-top: 9px; font-size: 1.08rem; font-weight: 700; }
+
+  .mc-by { grid-column: 1 / -1; margin: 6px 0 0; font-size: 0.76rem; color: var(--muted); }
+  .mc-who {
+    display: inline-block;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 999px;
+    margin-right: 5px;
+    font-size: 0.74rem;
+  }
+  .mc-who.Ridho { background: #17497f; color: #fff; }
+  .mc-who.Vonny { background: #a3286a; color: #fff; }
+
+  /* Budget Bento Layout */
+  .budget-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .pos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .pos-grid .mc-card { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+
+  /* Konten Bento Grid */
+  .konten-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: 14px;
+  }
+  .konten-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .konten-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .konten-card-head b {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--brand);
+    line-height: 1.25;
+  }
+  .mc-vids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .mc-vids button {
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    min-height: 54px;
+    padding: 6px 4px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .mc-vids button:active { transform: scale(0.96); }
+  .mc-vids button[data-s="1"] { background: var(--organic-soft); border-color: rgba(52,67,154,0.3); color: var(--organic); }
+  .mc-vids button[data-s="2"] { background: #fdf0d2; border-color: rgba(185,127,0,0.35); color: #7a4f00; }
+  .mc-vids button[data-s="3"] { background: var(--shopee-soft); border-color: rgba(210,69,30,0.35); color: var(--shopee); }
+  .mc-vids button[data-s="4"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .mc-vids .mc-who { margin: 3px 0 0; padding: 0 5px; font-size: 0.62rem; }
+
+  /* Filter Pills Bar */
+  .pill-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0 0 14px;
+  }
+  .pill-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pill-filter[aria-pressed="true"] {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+
+  /* Laporan & Buku Kas */
+  .laporan-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .laporan-top .mc-card { margin: 0; }
+  .bk-form summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--brand);
+    list-style: none;
+  }
+  .bk-form summary::-webkit-details-marker { display: none; }
+  .mc-kas:has(select[name="jenis"] option[value="keluar"]:checked) .f-sumber,
+  .mc-kas:has(select[name="jenis"] option[value="masuk"]:checked) .f-pos { display: none; }
+  .bk { padding-left: 14px; padding-right: 14px; }
+  .bk-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, 118px);
+    gap: 8px;
+    align-items: center;
+    min-height: 46px;
+    padding: 8px 8px;
+    border-top: 1px solid var(--line);
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .bk-row > span:not(.bk-ket), .bk-row > b { text-align: right; }
+  .bk-ket { overflow-wrap: anywhere; line-height: 1.3; font-weight: 500; }
+  .bk-ket small { display: block; color: var(--muted); font-weight: 400; font-size: 0.76rem; }
+  .bk summary { list-style: none; cursor: pointer; border-radius: 8px; }
+  .bk summary:hover { background: var(--surface-soft); }
+  .bk summary::-webkit-details-marker { display: none; }
+  .bk-head {
+    min-height: 0;
+    font-weight: 700;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    background: var(--surface-soft);
+    border-radius: 10px;
+    border-top: 0;
+    padding: 10px 8px;
+  }
+  .bk-bulan {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 10px;
+    padding: 8px 10px;
+    background: var(--paper);
+    border-radius: 8px;
+    margin: 6px 0 2px;
+    font-size: 0.8rem;
+  }
+  .bk-jumlah { border-top: 2px solid var(--ink); font-weight: 700; font-size: 0.88rem; }
+  .bk-detail { padding: 8px 10px 14px; background: var(--surface-soft); border-radius: 0 0 10px 10px; margin-bottom: 4px; }
+  .bk-input { display: block; color: var(--muted); font-size: 0.76rem; }
+
+  /* Logged-out Gate Card */
+  .gate-card {
+    max-width: 560px;
+    margin: 24px auto;
+    text-align: center;
+    padding: 32px 26px;
+  }
+  .gate-crest {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, var(--brand) 0%, var(--brand-deep) 100%);
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 8px 20px rgba(31, 77, 58, 0.2);
+  }
+  .gate-crest svg { width: 28px; height: 28px; }
+  .gate-card h2 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--brand);
+    margin: 0 0 8px;
+  }
+  .gate-card p { color: var(--muted); margin: 0 0 20px; font-size: 0.94rem; }
+  .gate-signin { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .mc-gsi { min-height: 44px; color-scheme: light; }
+  .gate-public {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .gate-public span {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+  }
+  .gate-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+  /* =========================================================
+     BELANJA PRODUKSI
+     ========================================================= */
+  .buy-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 16px;
+  }
+  .buy-total {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(1.55rem, 3vw, 2.05rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+  }
+  .buy-meta { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; max-width: 68ch; }
+  .mc-key { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 14px; }
+  .mc-key[hidden] { display: none; }
+  .mc-key button {
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    min-height: 36px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--st-line, var(--line));
+    background: var(--st-bg, var(--card));
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.15s ease;
+  }
+  .mc-key button[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px var(--brand);
+    transform: translateY(-1px);
+  }
+  .mc-key button.all-btn[aria-pressed="true"] {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+    box-shadow: none;
+  }
+  .buy-list {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: 14px;
+  }
+  .buy {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: 10px 14px;
+    padding: 15px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+  .buy[hidden] { display: none; }
+  .buy .thumb { display: block; width: 84px; height: 84px; }
+  .buy h3 { margin: 0; font-family: var(--serif); font-size: 1.02rem; line-height: 1.3; color: var(--brand); }
+  .buy-price { margin: 4px 0 2px; font-size: 1.22rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .buy-where { margin: 0; font-size: 0.84rem; font-weight: 600; color: var(--ink); }
+  .buy-note { margin: 3px 0 0; font-size: 0.8rem; color: var(--muted); }
+  .buy-go {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--brand);
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
+  .buy-go:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .buy-other { margin: 0 0 32px; }
+  .buy-other a { color: var(--brand); font-weight: 600; }
+
+  /* Warna kartu belanja menurut status (preserved) */
+  [data-s="1"] { --st-bg: #eee6f8; --st-line: #7a4fb0; }
+  .buy[data-s="2"], .mc-key button[data-s="2"] { --st-bg: #ffe9b8; --st-line: #b97f00; }
+  .buy[data-s="3"], .mc-key button[data-s="3"] { --st-bg: #d5e8fc; --st-line: #1f66c1; }
+  .buy[data-s="4"], .mc-key button[data-s="4"] { --st-bg: #cfeeda; --st-line: #1b6f45; }
+  .buy[data-s="1"], .buy[data-s="2"], .buy[data-s="3"], .buy[data-s="4"] {
+    background: var(--st-bg);
+    border: 1.5px solid var(--st-line);
+    border-left-width: 7px;
+  }
+
+  /* =========================================================
+     KATALOG PRODUK (Tab Produk / Afiliasi)
+     ========================================================= */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+    gap: 10px;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+  }
+  .stats li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 13px 15px;
+    box-shadow: var(--shadow-card);
+  }
+  .stats b {
+    display: block;
+    font-size: 1.45rem;
+    line-height: 1.15;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+  }
+  .stats span { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+
+  .toolbar {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-card);
+  }
+  .toolbar .wrap { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
   .seg { display: flex; flex-wrap: wrap; gap: 6px; }
   .seg button {
-    font: inherit; font-size: 0.95rem;
-    border: 1px solid var(--line); background: var(--card); color: var(--ink);
-    padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    min-height: 38px;
+    padding: 0 13px;
+    border-radius: 999px;
+    cursor: pointer;
   }
   .seg button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
-  .field { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; color: var(--muted); }
+  .field { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
   .field input, .field select {
-    font: inherit; color: var(--ink);
-    border: 1px solid var(--line); background: var(--card);
-    border-radius: 8px; padding: 7px 10px;
+    font: inherit;
+    font-weight: 500;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: var(--radius-sm);
+    min-height: 38px;
+    padding: 0 10px;
   }
   .field input[type="number"] { width: 4.5rem; }
-  .field input[type="search"] { width: 13rem; }
-  button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
-    outline: 3px solid var(--focus); outline-offset: 2px;
-  }
+  .field input[type="search"] { width: 12.5rem; }
 
-  /* List */
-  main { padding: 22px 0 10px; }
-  .count { color: var(--muted); margin: 0 0 14px; font-size: 0.95rem; }
+  .count { color: var(--muted); margin: 0 0 12px; font-size: 0.88rem; }
   .list { display: grid; gap: 14px; }
-  .group { margin: 0 0 36px; }
+  .group { margin: 0 0 28px; }
   .group-head { margin: 0 0 14px; padding: 0 0 10px; border-bottom: 2px solid var(--gold); }
-  .group.hunt .group-head { border-bottom-color: #17497f; }
-  .group-head h2 {
-    margin: 0 0 4px;
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    font-size: 1.6rem; line-height: 1.2;
-  }
-  .group-head p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 80ch; }
+  .group-head h2 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.45rem; line-height: 1.2; color: var(--brand); }
+  .group-head p { margin: 0; color: var(--muted); font-size: 0.9rem; max-width: 80ch; }
   .group-body { display: grid; gap: 14px; }
 
   .item {
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius-xl);
     padding: 18px;
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr);
-    gap: 18px;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    box-shadow: var(--shadow-card);
   }
-  .info h3 { font-size: 1.12rem; line-height: 1.3; margin: 8px 0 4px; }
-  .info .link-title { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
-  .info .note { margin: 0; font-size: 0.95rem; }
-  .pill {
-    display: inline-block; font-size: 0.88rem; font-weight: 600;
-    padding: 3px 11px; border-radius: 999px;
+  .info h3 { font-family: var(--serif); color: var(--brand); font-size: 1.12rem; line-height: 1.3; margin: 8px 0 4px; }
+  .info .link-title { margin: 0 0 10px; color: var(--muted); font-size: 0.88rem; }
+  .info .note { margin: 0; font-size: 0.9rem; }
+  .info .head { display: flex; gap: 12px; align-items: flex-start; margin: 8px 0 10px; }
+  .info .head h3 { margin-top: 0; }
+  .info .head .link-title { margin-bottom: 0; }
+  .thumb {
+    flex: 0 0 88px;
+    width: 88px;
+    height: 88px;
+    border-radius: 50% 50% 10px 10px / 24% 24% 10px 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--gold);
+    background: #fff;
   }
+  .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .thumb[hidden] { display: none; }
+
+  .pill { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
   .pill.ads { background: var(--ads-soft); color: var(--ads); }
   .pill.organic { background: var(--organic-soft); color: var(--organic); }
   .pill.avoid { background: var(--avoid-soft); color: var(--avoid); }
@@ -124,302 +1676,568 @@
   .pill.pick { background: var(--brand); color: #fff; }
 
   .plat {
-    border-radius: 10px; padding: 14px 14px 12px;
+    border-radius: var(--radius-lg);
+    padding: 14px;
     border: 1px solid var(--line);
-    display: flex; flex-direction: column; gap: 6px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
   .plat.shopee { border-top: 4px solid var(--shopee); }
   .plat.tiktok { border-top: 4px solid var(--tiktok); }
   .plat.empty { border-style: dashed; border-top-style: dashed; background: #fbf8ee; justify-content: center; }
   .plat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .plat-name { font-weight: 700; font-size: 0.98rem; }
+  .plat-name { font-weight: 700; font-size: 0.94rem; }
   .shopee .plat-name { color: var(--shopee); }
   .tiktok .plat-name { color: var(--tiktok); }
-  .bigger { font-size: 0.82rem; font-weight: 600; background: var(--ads-soft); color: var(--ads); padding: 2px 9px; border-radius: 999px; }
-  .earn { font-size: 1.75rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; margin-top: 2px; }
-  .earn-label { font-size: 0.88rem; color: var(--muted); margin-top: -2px; }
-  .bar { height: 8px; background: #ece6d5; border-radius: 4px; overflow: hidden; margin: 4px 0 4px; }
-  .bar i { display: block; height: 100%; border-radius: 4px; width: 0; transition: width 0.7s ease-out; }
+  .bigger { font-size: 0.74rem; font-weight: 700; background: var(--ads-soft); color: var(--ads); padding: 2px 9px; border-radius: 999px; }
+  .earn { font-size: 1.6rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .earn-label { font-size: 0.82rem; color: var(--muted); margin-top: -2px; }
+  .bar { height: 7px; background: #ece6d5; border-radius: 999px; overflow: hidden; margin: 4px 0; }
+  .bar i { display: block; height: 100%; border-radius: 999px; width: 0; transition: width 0.6s ease-out; }
   .shopee .bar i { background: var(--shopee); }
   .tiktok .bar i { background: var(--tiktok); }
-  dl.facts { margin: 4px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 0.95rem; }
+  dl.facts { margin: 4px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 0.9rem; }
   dl.facts dt { color: var(--muted); }
   dl.facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-  .match { display: inline-block; margin-left: 8px; font-size: 0.8rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; vertical-align: 1px; }
+  .match { display: inline-block; margin-left: 6px; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; vertical-align: 1px; }
   .match.sure { background: var(--ads-soft); color: var(--ads); }
   .match.guess { background: #fdf0d2; color: #7a4f00; }
-  .plat-info { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
-  .plat-link { margin: 6px 0 0; font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+  .plat-info { margin: 4px 0 0; font-size: 0.84rem; color: var(--muted); }
+  .plat-link { margin: 8px 0 0; font-size: 0.86rem; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
   .plat-link a { color: var(--brand); font-weight: 600; }
-  .plat-link .copy { font: inherit; font-size: 0.85rem; border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 2px 9px; cursor: pointer; }
+  .plat-link .copy { font: inherit; font-size: 0.82rem; font-weight: 600; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 4px 11px; cursor: pointer; }
   .plat-link .alt-link { flex-basis: 100%; }
-  .plat-link .untested { color: #7a4f00; background: #fdf0d2; border-radius: 999px; padding: 1px 8px; font-size: 0.8rem; }
-  .sim { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--brand); border-radius: 12px; padding: 20px 22px; margin: 0 0 30px; }
-  .sim h2 { margin: 0 0 4px; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.5rem; }
-  .sim-lede { margin: 0 0 14px; color: var(--muted); max-width: 75ch; }
-  .sim-inputs { display: flex; flex-wrap: wrap; gap: 12px 22px; margin: 0 0 16px; }
+  .plat-link .untested { color: #7a4f00; background: #fdf0d2; border-radius: 999px; padding: 1px 8px; font-size: 0.74rem; }
+
+  .sim { border-top: 4px solid var(--brand); margin: 0 0 20px; }
+  .sim h2 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.35rem; color: var(--brand); }
+  .sim-box > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+  .sim-box > summary::-webkit-details-marker { display: none; }
+  .sim-box > summary::after { content: "▾"; font-size: 1.1rem; color: var(--brand); transition: transform 0.2s ease; }
+  .sim-box[open] > summary::after { transform: rotate(180deg); }
+  .sim-box > summary h2 { display: inline; }
+  .sim-lede { margin: 8px 0 14px; color: var(--muted); max-width: 75ch; font-size: 0.9rem; }
+  .sim-inputs { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 0 0 16px; }
   #budget { width: 7.5rem; }
-  .est { color: #7a4f00; font-size: 0.85rem; }
-  .sim-split { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0 0 14px; font-size: 1.05rem; }
-  .sim-split b { font-variant-numeric: tabular-nums; }
-  .sim ul { margin: 0 0 14px; padding-left: 1.2em; max-width: 90ch; }
+  .est { color: #7a4f00; font-size: 0.82rem; }
+  .sim-split { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 14px; font-size: 0.98rem; }
+  .sim-split b { font-variant-numeric: tabular-nums; color: var(--brand); }
+  .sim ul { margin: 0 0 14px; padding-left: 1.2em; max-width: 90ch; font-size: 0.9rem; }
   .sim li { margin: 4px 0; }
   .sim-table { overflow-x: auto; margin: 0 0 12px; }
-  .sim table { border-collapse: collapse; width: 100%; font-size: 0.93rem; font-variant-numeric: tabular-nums; }
-  .sim th, .sim td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .sim table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+  .sim th, .sim td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   .sim th:nth-child(2), .sim td:nth-child(2), .sim th:nth-child(3), .sim td:nth-child(3) { text-align: left; }
-  .sim th { font-weight: 600; color: var(--muted); font-size: 0.86rem; white-space: normal; vertical-align: bottom; }
-  .sim-note { margin: 0; color: var(--muted); font-size: 0.9rem; max-width: 90ch; }
-  .be-word { margin: 0; font-size: 0.9rem; font-weight: 600; text-align: right; }
+  .sim th { font-weight: 700; color: var(--muted); font-size: 0.78rem; white-space: normal; vertical-align: bottom; background: var(--surface-soft); }
+  .sim-note { margin: 0; color: var(--muted); font-size: 0.85rem; max-width: 90ch; }
+  .be-word { margin: 2px 0 0; font-size: 0.85rem; font-weight: 700; text-align: right; }
   .be-easy { color: var(--ads); }
   .be-mid { color: #8a5a00; }
   .be-hard { color: var(--avoid); }
-  .empty-text { margin: 0; color: var(--muted); font-size: 0.95rem; }
-
-  .none { padding: 30px; background: var(--card); border: 1px dashed var(--line); border-radius: 12px; text-align: center; color: var(--muted); }
-
-  /* Notes */
-  .reading { margin: 30px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
-  .panel h3 { margin: 0 0 8px; font-size: 1.05rem; }
-  .panel ul { margin: 0; padding-left: 1.2em; }
-  .panel li { margin: 5px 0; }
-  .panel p { margin: 6px 0; }
-  footer { padding: 26px 0 50px; color: var(--muted); font-size: 0.92rem; }
-  code { background: #ece6d5; padding: 1px 6px; border-radius: 4px; font-size: 0.92em; }
-
-  @media (max-width: 920px) {
-    .item { grid-template-columns: 1fr; }
-    .toolbar { position: static; }
-    .field input[type="search"] { width: 100%; }
-    .field.grow { flex: 1 1 100%; }
-  }
+  .empty-text { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .none { padding: 30px; background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius-xl); text-align: center; color: var(--muted); }
   .more-btn { display: none; }
-  .info .head { display: flex; gap: 12px; align-items: flex-start; margin: 8px 0 10px; }
-  .info .head h3 { margin-top: 0; }
-  .info .head .link-title { margin-bottom: 0; }
-  .thumb { flex: 0 0 96px; width: 96px; height: 96px; border-radius: 50% 50% 10px 10px / 24% 24% 10px 10px; overflow: hidden; border: 1.5px solid var(--gold); background: #fff; }
-  .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .thumb[hidden] { display: none; }
-  .sim-box > summary { cursor: pointer; }
-  .sim-box > summary h2 { display: inline; }
-  .reading { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
 
-  /* Gaya: krem, hijau tua, emas tipis; judul serif; bingkai gambar lengkung. */
-  h1, .group-head h2, .sim h2, .stats b { color: var(--brand); }
-  .info h3 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; color: var(--brand); }
-  .plat { background: #fff; }
-  .plat.empty { background: #fbf8ee; }
+  .reading { margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+  .panel h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 1.08rem; color: var(--brand); }
+  .panel ul { margin: 0; padding-left: 1.2em; font-size: 0.9rem; }
+  .panel li { margin: 5px 0; }
+  .panel p { margin: 6px 0; font-size: 0.9rem; }
+  footer { padding: 24px 0 40px; color: var(--muted); font-size: 0.86rem; }
+  code { background: #ece6d5; padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
 
-  /* Ponsel: kartu ringkas, Shopee dan TikTok berdampingan, rincian dibuka per produk. */
-  @media (max-width: 640px) {
-    body { font-size: 15px; line-height: 1.45; }
-    .wrap { padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
-    header.top { padding: 16px 0 10px; }
-    h1 { font-size: 1.5rem; margin-bottom: 4px; }
-    .lede { display: none; }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
-    .stats li { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
-    .stats b { display: block; font-size: 1.05rem; line-height: 1.2; }
-    .stats span { display: block; font-size: 0.72rem; line-height: 1.25; }
+  /* =========================================================
+     LINK AFILIASI & KONSEP
+     ========================================================= */
+  .aff-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .aff-note { color: var(--muted); margin: 0; font-size: 0.9rem; }
+  .aff-list {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+    gap: 14px;
+  }
+  .aff {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 15px;
+    box-shadow: var(--shadow-card);
+  }
+  .aff[hidden] { display: none; }
+  .aff-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .aff-head img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 50% 50% 8px 8px / 24% 24% 8px 8px;
+    border: 1.5px solid var(--gold);
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .aff-head h3 { margin: 0; font-family: var(--serif); font-size: 1rem; color: var(--brand); line-height: 1.25; }
+  .aff-row { display: flex; gap: 8px; margin-top: 8px; }
+  .aff-row a, .aff-row button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.86rem;
+  }
+  .aff-row a {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 12px;
+    text-align: center;
+    text-decoration: none;
+    background: var(--brand);
+    color: #fff;
+  }
+  .aff-row a:hover { background: var(--brand-deep); }
+  .aff-row button {
+    flex: 0 0 112px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .aff-row button:hover { border-color: var(--gold); }
+  .aff-none { margin: 8px 0 0; font-size: 0.82rem; color: var(--muted); }
 
-    .toolbar { padding: 8px 0; }
+  .ksp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 16px;
+  }
+  .ksp {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--brand);
+    border-radius: var(--radius-xl);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+  }
+  .ksp-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: var(--brand);
+    margin-bottom: 8px;
+  }
+  .ksp h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.2rem; color: var(--brand); }
+  .ksp h4 { margin: 14px 0 4px; font-size: 0.94rem; color: var(--ink); }
+  .ksp p { margin: 0 0 8px; font-size: 0.9rem; color: var(--muted); }
+  .ksp ol, .ksp ul { margin: 6px 0; padding-left: 20px; font-size: 0.9rem; }
+  .ksp li { margin: 4px 0; }
+  .ksp details { margin-top: 10px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 0 12px; }
+  .ksp summary { padding: 11px 0; cursor: pointer; font-weight: 700; font-size: 0.86rem; color: var(--brand); }
+  .ksp details a { display: flex; align-items: center; min-height: 44px; color: var(--brand); font-weight: 500; }
+
+  /* =========================================================
+     MOBILE iOS BOTTOM TAB BAR & BOTTOM SHEET
+     ========================================================= */
+  .mobile-nav { display: none; }
+  .mobile-sheet-backdrop { display: none; }
+  .mobile-sheet { display: none; }
+
+  /* =========================================================
+     RESPONSIVE BREAKPOINTS
+     ========================================================= */
+  @media (max-width: 1180px) {
+    .topbar-inner { padding: 10px 16px; }
+    .app-shell { padding: 16px 16px 48px; gap: 14px; }
+    .db-row1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .db-row1 > .chart-card { grid-column: 1 / -1; }
+    .db-row2 { grid-template-columns: 1fr; }
+    .item { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 960px) {
+    .app-shell { grid-template-columns: 1fr; }
+    .app-rail { display: none; }
+    .budget-hero, .laporan-top { grid-template-columns: 1fr; }
+  }
+
+  /* iPhone & Mobile Experience (<= 768px) */
+  @media (max-width: 768px) {
+    body {
+      font-size: 15px;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+    .topbar-inner {
+      padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+      gap: 10px;
+    }
+    nav.views { display: none; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+    .brand-name { font-size: 1.06rem; }
+    .brand-sub { display: none; }
+    .ramadan-pill { min-height: 32px; padding: 0 9px; font-size: 0.72rem; }
+    .user-meta { display: none; }
+    .user-pill { padding: 3px; gap: 4px; }
+    .user-avatar { width: 30px; height: 30px; font-size: 0.78rem; }
+    .icon-btn { width: 30px; height: 30px; }
+
+    .app-shell {
+      padding: 14px max(14px, env(safe-area-inset-right)) 24px max(14px, env(safe-area-inset-left));
+    }
+    .page-head { margin-bottom: 14px; gap: 8px; }
+    .page-head h1 { font-size: 1.52rem; }
+    .page-sub { font-size: 0.86rem; }
+
+    .bento-card, .mc-card, .panel, .sim {
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .db-row1 { grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+    .db-row2 { grid-template-columns: 1fr; gap: 14px; }
+    .db-stack { gap: 14px; }
+
+    /* Horizontal snap wallets strip on iPhone */
+    .wallets-strip {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 8px;
+      padding-bottom: 2px;
+    }
+    .wallets-strip::-webkit-scrollbar { display: none; }
+    .wallet-mini { flex: 0 0 132px; scroll-snap-align: start; }
+
+    /* 2x2 KPI stays crisp 2x2 on iPhone! */
+    .kpi-shell { padding: 10px; gap: 8px; }
+    .kpi-tile { padding: 12px; gap: 10px; border-radius: 14px; }
+    .kpi-ico { width: 28px; height: 28px; }
+    .kpi-ico svg { width: 14px; height: 14px; }
+    .kpi-val { font-size: 1.18rem; }
+    .kpi-label { font-size: 0.76rem; }
+
+    /* Search & Filter full width on iPhone */
+    .table-head-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+    .sub-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+    .table-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+    .search-wrap { width: 100%; }
+    .search-input { width: 100%; min-height: 44px; font-size: 16px; }
+    .filter-select { min-height: 44px; font-size: 15px; max-width: 148px; }
+
+    /* Mobile Card-Table transform for Dashboard 18 Produk & Aktivitas */
+    .fx-table thead { display: none; }
+    .fx-table, .fx-table tbody, .fx-table tr, .fx-table td { display: block; width: 100%; }
+    .fx-table tr {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 10px;
+      align-items: center;
+    }
+    .fx-table tbody tr:hover td { background: transparent; }
+    .fx-table td { padding: 0; border: 0; }
+    .fx-table td.m-full { grid-column: 1 / -1; }
+    .fx-table td.m-right { text-align: right; }
+    .fx-table td.fx-act { display: none; }
+    .fx-thumb { width: 40px; height: 40px; }
+
+    /* Buku Kas compact on iPhone */
+    .bk { padding-left: 10px; padding-right: 10px; }
+    .bk-row {
+      grid-template-columns: minmax(0, 1fr) repeat(3, 68px);
+      gap: 4px;
+      font-size: 0.76rem;
+      padding: 7px 4px;
+    }
+    .bk-jumlah { font-size: 0.72rem; }
+
+    /* Produk tab mobile polish & FIX for .more-btn */
+    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .stats li { padding: 10px; border-radius: 12px; }
+    .stats b { font-size: 1.15rem; }
+    .stats span { font-size: 0.7rem; }
+
+    .toolbar { padding: 12px; border-radius: 16px; }
     .toolbar .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
-    .seg { grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; min-width: 0; }
-    .seg button { flex: 0 0 auto; min-height: 44px; font-size: 0.9rem; padding: 0 14px; }
-    .field { flex-direction: column; align-items: stretch; gap: 2px; font-size: 0.8rem; min-width: 0; }
-    .field input, .field select, .field input[type="number"], .field input[type="search"], #budget { width: 100%; min-width: 0; min-height: 44px; font-size: 16px; }
+    .seg { grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+    .seg button { flex: 0 0 auto; min-height: 44px; font-size: 0.86rem; padding: 0 14px; }
+    .field { flex-direction: column; align-items: stretch; gap: 3px; font-size: 0.78rem; min-width: 0; }
+    .field input, .field select, .field input[type="number"], .field input[type="search"], #budget {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      font-size: 16px;
+    }
     .toolbar .field:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 8px; }
-    .toolbar .field:last-child input { width: 5rem; }
+    .toolbar .field:last-child input { width: 5.2rem; }
 
-    main { padding-top: 12px; }
-    .sim { padding: 4px 12px; margin-bottom: 16px; }
+    .sim { padding: 8px 14px; }
     .sim h2 { font-size: 1.1rem; }
-    .sim-box > summary { padding: 9px 0; min-height: 44px; }
-    .sim-box[open] { padding-bottom: 10px; }
-    .sim-lede { font-size: 0.9rem; }
+    .sim-box > summary { min-height: 44px; }
     .sim-inputs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: end; }
     .sim-inputs .field:last-child { grid-column: 1 / -1; }
-    .sim-split { display: grid; gap: 2px; font-size: 0.95rem; }
 
-    .group { margin-bottom: 20px; }
-    .group-head h2 { font-size: 1.25rem; }
-    .group-head p { font-size: 0.82rem; }
-    .group-body { gap: 10px; }
-    .item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 12px; }
+    .item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding: 14px; border-radius: 18px; }
     .info { grid-column: 1 / -1; }
     .info .head { gap: 10px; margin: 8px 0 0; }
-    .thumb { flex-basis: 88px; width: 88px; height: 88px; }
-    .info h3 { font-size: 1.08rem; margin: 6px 0 2px; }
-    .info .link-title { font-size: 0.82rem; margin: 0; }
+    .thumb { flex-basis: 76px; width: 76px; height: 76px; }
     .info .note { display: none; }
-    .pill { font-size: 0.75rem; padding: 2px 8px; }
-    .plat { padding: 8px; gap: 3px; min-width: 0; }
+    .item.open .info .note { display: block; margin-top: 8px; font-size: 0.86rem; }
+    .plat { padding: 10px; gap: 4px; min-width: 0; border-radius: 14px; }
     .plat-head { flex-wrap: wrap; gap: 4px; }
-    .plat-name { font-size: 0.85rem; }
-    .match { margin-left: 5px; font-size: 0.68rem; padding: 1px 6px; }
-    .bigger { font-size: 0.68rem; padding: 1px 6px; }
-    .earn { font-size: 1.25rem; }
+    .plat-name { font-size: 0.84rem; }
+    .earn { font-size: 1.24rem; }
     .earn-label { font-size: 0.72rem; }
-    .bar { height: 5px; margin: 2px 0; }
-    dl.facts { font-size: 0.8rem; gap: 1px 6px; margin-top: 0; }
+    dl.facts { font-size: 0.8rem; gap: 2px 6px; }
+    dl.facts dd { white-space: nowrap; }
     .be-word { font-size: 0.75rem; text-align: left; }
-    .empty-text { font-size: 0.8rem; }
-    .plat-info { font-size: 0.78rem; }
-    .plat-link { font-size: 0.82rem; margin-top: auto; gap: 6px; }
-    .plat-link > a { display: flex; flex: 1 1 100%; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
-    .plat-link .copy { min-height: 44px; width: 100%; font-size: 0.82rem; }
-    .plat-link .alt-link { overflow-wrap: anywhere; }
+    .plat-link > a {
+      display: flex;
+      flex: 1 1 100%;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      text-decoration: none;
+      text-align: center;
+      padding: 4px 8px;
+      line-height: 1.2;
+      font-size: 0.8rem;
+    }
+    .plat-link .copy { min-height: 44px; width: 100%; }
     .item:not(.open) .x { display: none; }
     .item.open .plat { grid-column: 1 / -1; }
-    dl.facts dd { white-space: nowrap; }
-    .plat-link > a { text-align: center; padding: 4px 6px; line-height: 1.25; }
+    /* FIXED: Always show "Lihat rincian" button on mobile <= 768px! */
+    .more-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      grid-column: 1 / -1;
+      min-height: 44px;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--brand);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Native iOS Fixed Bottom Tab Bar */
+    .mobile-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 2px;
+      padding: 6px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      background: rgba(255, 253, 247, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -4px 20px rgba(28, 42, 35, 0.06);
+    }
+    .m-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 50px;
+      padding: 4px 2px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      text-decoration: none;
+      font: inherit;
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 12px;
+    }
+    .m-tab-ico {
+      width: 42px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .m-tab svg { width: 20px; height: 20px; }
+    .m-tab[aria-current="page"],
+    .m-tab[aria-expanded="true"],
+    .m-tab.is-active {
+      color: var(--brand);
+      font-weight: 700;
+    }
+    .m-tab[aria-current="page"] .m-tab-ico,
+    .m-tab.is-active .m-tab-ico {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    /* Native iOS Bottom Sheet Drawer */
+    .mobile-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(28, 42, 35, 0.42);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+    .mobile-sheet-backdrop.open { display: block; }
+    .mobile-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--card);
+      border-radius: 24px 24px 0 0;
+      border-top: 1px solid var(--line);
+      padding: 10px max(16px, env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      box-shadow: var(--shadow-float);
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+    .mobile-sheet.open { display: block; animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes sheetUp {
+      from { transform: translateY(100%); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-grab {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--line);
+      margin: 0 auto 14px;
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sheet-head b {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--brand);
+    }
+    .sheet-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .sheet-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sheet-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .sheet-link[aria-current="page"] {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+    .sheet-link-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sheet-link[aria-current="page"] .sheet-link-ico {
+      background: rgba(255, 253, 247, 0.18);
+      color: #fff;
+    }
+    .sheet-link-ico svg { width: 18px; height: 18px; }
+    .sheet-link-txt { display: flex; flex-direction: column; line-height: 1.25; }
+    .sheet-link-txt b { font-size: 0.94rem; }
+    .sheet-link-txt small { font-size: 0.76rem; color: var(--muted); }
+    .sheet-link[aria-current="page"] .sheet-link-txt small { color: rgba(255, 253, 247, 0.8); }
+    .sheet-account {
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
   }
-  @media (max-width: 360px) {
-    .plat { padding: 8px 6px; }
-    dl.facts { font-size: 0.75rem; column-gap: 4px; }
-    dl.facts dt { white-space: nowrap; }
-    .item.open dl.facts dt { white-space: normal; }
-    .item:not(.open) .plat-link > a { font-size: 0.78rem; }
-    .item.open .info .note { display: block; margin-top: 8px; font-size: 0.85rem; }
-    .more-btn { display: block; grid-column: 1 / -1; min-height: 44px; font: inherit; font-weight: 600; font-size: 0.88rem; color: var(--brand); background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
-    .panel { padding: 14px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar i, .hatch-bar i, .cap-seg, .mobile-sheet.open { transition: none; animation: none; }
+    html { scroll-behavior: auto; }
   }
-  /* Pilih daftar: produk afiliasi dan belanja produksi tampil terpisah. */
-  .views { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; max-width: 460px; margin: 14px 0; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-  .views a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 8px; border-radius: 9px; text-align: center; text-decoration: none; font-weight: 600; font-size: 0.95rem; color: var(--brand); }
-  .views a[aria-current="page"] { background: var(--brand); color: #fff; }
-  .aff-note { color: var(--muted); margin: 0 0 12px; }
-  .aff-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; }
-  .aff { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
-  .aff-head { display: flex; align-items: center; gap: 10px; }
-  .aff-head img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
-  .aff-head h3 { margin: 0; font-size: 1rem; }
-  .aff-row { display: flex; gap: 8px; margin-top: 8px; }
-  .aff-row a, .aff-row button { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 9px; font: inherit; font-weight: 600; font-size: 0.9rem; }
-  .aff-row a { flex: 1; min-width: 0; padding: 4px 10px; text-align: center; text-decoration: none; background: var(--brand); color: #fff; }
-  .aff-row button { flex: 0 0 112px; border: 1px solid var(--line); background: var(--card); color: inherit; cursor: pointer; }
-  .aff-none { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); }
-  .ksp { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 0 0 12px; max-width: 720px; }
-  .ksp h3 { margin: 0 0 6px; }
-  .ksp h4 { margin: 14px 0 4px; }
-  .ksp p { margin: 0 0 6px; }
-  .ksp ol, .ksp ul { margin: 6px 0; padding-left: 20px; }
-  .ksp li { margin: 4px 0; }
-  .ksp summary { padding: 11px 0; cursor: pointer; font-weight: 600; }
-  .ksp details a { display: flex; align-items: center; min-height: 44px; }
-  .views a:focus-visible, .buy-go:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .buy-total { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.15; color: var(--brand); font-variant-numeric: tabular-nums; }
-  .buy-meta { margin: 2px 0 16px; color: var(--muted); font-size: 0.92rem; max-width: 70ch; }
-  .buy-list { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 12px; }
-  .buy { display: grid; grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 10px 12px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-  .buy .thumb { display: block; width: 88px; height: 88px; }
-  .buy h3 { margin: 0; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.02rem; line-height: 1.3; color: var(--brand); }
-  .buy-price { margin: 4px 0 2px; font-size: 1.3rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
-  .buy-where { margin: 0; font-size: 0.88rem; font-weight: 600; }
-  .buy-note { margin: 3px 0 0; font-size: 0.83rem; color: var(--muted); }
-  .buy-go { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--brand); font-weight: 600; font-size: 0.92rem; text-decoration: none; }
-  .buy-other { margin: 0 0 40px; }
-  .buy-other a { color: var(--brand); font-weight: 600; }
-  /* Mission control */
-  .views { grid-template-columns: repeat(9, minmax(0, 1fr)); max-width: 900px; }
-  @media (max-width: 640px) { .views { grid-template-columns: repeat(3, minmax(0, 1fr)); } .views a { font-size: 0.82rem; padding: 4px 2px; } }
-  .mc-line { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-variant-numeric: tabular-nums; margin: 4px 0; }
-  .mc-line b { white-space: nowrap; }
-  .mc-in { color: var(--ads); }
-  /* Warna kartu belanja menurut status. */
-  [data-s="1"] { --st-bg: #eee6f8; --st-line: #7a4fb0; }
-  .buy[data-s="2"], .mc-key span[data-s="2"] { --st-bg: #ffe9b8; --st-line: #b97f00; }
-  .buy[data-s="3"], .mc-key span[data-s="3"] { --st-bg: #d5e8fc; --st-line: #1f66c1; }
-  .buy[data-s="4"], .mc-key span[data-s="4"] { --st-bg: #cfeeda; --st-line: #1b6f45; }
-  .buy[data-s="1"], .buy[data-s="2"], .buy[data-s="3"], .buy[data-s="4"] { background: var(--st-bg); border: 2px solid var(--st-line); border-left-width: 8px; }
-  .mc-key { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
-  .mc-key[hidden] { display: none; }
-  .mc-gsi { min-height: 44px; color-scheme: light; }
-  .mc-by { grid-column: 1 / -1; margin: 6px 0 0; font-size: 0.78rem; color: var(--muted); }
-  .mc-who { display: inline-block; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-right: 4px; font-size: 0.78rem; }
-  .mc-who.Ridho { background: #17497f; color: #fff; }
-  .mc-who.Vonny { background: #a3286a; color: #fff; }
-  .mc-vids .mc-who { margin: 2px 0 0; padding: 0 5px; font-size: 0.62rem; }
-  .mc-key span { font-size: 0.82rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 2px solid var(--st-line, var(--line)); background: var(--st-bg, var(--card)); }
-  .mc-out { color: var(--avoid); }
-  .bk-total { border-top: 2px solid var(--ink); padding-top: 6px; font-size: 1.1rem; font-weight: 700; }
-  .bk-form summary { min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 700; color: var(--brand); }
-  .mc-kas:has(select[name="jenis"] option[value="keluar"]:checked) .f-sumber, .mc-kas:has(select[name="jenis"] option[value="masuk"]:checked) .f-pos { display: none; }
-  .bk { padding-left: 8px; padding-right: 8px; }
-  .bk h3, .bk > p { padding: 0 4px; }
-  .bk-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 70px); gap: 4px; align-items: center; min-height: 44px; padding: 6px 4px; border-top: 1px solid var(--line); font-size: 0.76rem; font-variant-numeric: tabular-nums; }
-  .bk-row > span:not(.bk-ket), .bk-row > b { text-align: right; }
-  .bk-ket { overflow-wrap: anywhere; line-height: 1.25; }
-  .bk-ket small { display: block; color: var(--muted); }
-  .bk summary { list-style: none; cursor: pointer; }
-  .bk summary::-webkit-details-marker { display: none; }
-  .bk-head { min-height: 0; font-weight: 700; color: var(--muted); border-top: 0; }
-  .bk-bulan { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; padding: 8px 4px; background: var(--paper); font-size: 0.78rem; border-top: 1px solid var(--line); }
-  .bk-jumlah { border-top: 2px solid var(--ink); font-weight: 700; font-size: 0.7rem; }
-  .bk-detail { padding: 0 4px 10px; }
-  .bk-input { display: block; color: var(--muted); font-size: 0.76rem; }
-  @media (min-width: 641px) { .bk-row { grid-template-columns: minmax(0, 1fr) repeat(3, 120px); font-size: 0.9rem; } }
-  .mc-auth { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
-  .mc-btn { font: inherit; font-weight: 600; font-size: 0.92rem; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--brand); cursor: pointer; }
-  .mc-btn.main { background: var(--brand); border-color: var(--brand); color: #fff; }
-  .mc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; margin: 0 0 14px; }
-  .mc-stat, .mc-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
-  .mc-card { margin: 0 0 12px; }
-  .mc-stat b { display: block; font-size: 1.25rem; color: var(--brand); font-variant-numeric: tabular-nums; }
-  .mc-stat span { font-size: 0.8rem; color: var(--muted); }
-  .mc-card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--brand); }
-  .mc-bar { height: 8px; background: #ece6d5; border-radius: 4px; overflow: hidden; }
-  .mc-bar i { display: block; height: 100%; background: var(--brand); }
-  .mc-bar.over i { background: var(--avoid); }
-  .mc-over { color: var(--avoid); font-weight: 600; }
-  .mc-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 8px; align-items: end; margin: 8px 0 0; }
-  .mc-f { display: flex; flex-direction: column; gap: 2px; font-size: 0.8rem; color: var(--muted); min-width: 0; }
-  .mc-f input, .mc-f select { font: inherit; font-size: 16px; min-height: 44px; width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); padding: 0 10px; }
-  .mc-ctl { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
-  .mc-tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--ads-soft); color: var(--ads); margin: 4px 0 0; }
-  .mc-tag.skip { background: var(--nolink-soft); color: var(--nolink); }
-  .mc-vids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-  .mc-vids button { font: inherit; font-size: 0.72rem; line-height: 1.2; min-height: 48px; padding: 2px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
-  .mc-vids button[data-s="1"] { background: var(--organic-soft); }
-  .mc-vids button[data-s="2"] { background: #fdf0d2; }
-  .mc-vids button[data-s="3"] { background: #fbe9e3; }
-  .mc-vids button[data-s="4"] { background: var(--brand); border-color: var(--brand); color: #fff; }
-  .mc-item { border-top: 1px solid var(--line); padding: 10px 0; }
-  .mc-item:first-of-type { border-top: 0; }
-  .mc-note { font-size: 0.82rem; color: var(--muted); margin: 6px 0; }
-  .mc-err { background: var(--avoid-soft); color: var(--avoid); border-radius: 8px; padding: 8px 12px; margin: 0 0 12px; font-size: 0.9rem; }
-  @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
   @media print {
-    .toolbar { display: none; }
-    body { background: #fff; }
-    .item { break-inside: avoid; }
+    .app-topbar, .app-rail, .mobile-nav, .toolbar { display: none !important; }
+    .app-shell { display: block; padding: 0; }
+    body { background: #fff; padding-bottom: 0; }
+    .item, .bento-card, .mc-card { break-inside: avoid; box-shadow: none; }
   }
-  .db-uang { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .db-uang b { overflow-wrap: anywhere; font-size: 1.1rem; }
-  @media (min-width: 641px) { .db-uang { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .db-tugas { display: flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--brand); font-weight: 600; text-decoration: none; }
-  .db-bar { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px; align-items: center; margin-top: 6px; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
-  .db-bar i { height: 12px; background: #ece6d5; border-radius: 4px; overflow: hidden; }
-  .db-bar em { display: block; height: 100%; }
-  .db-bar.out em { background: var(--avoid); }
-  .db-bar.in em { background: var(--ads); }
-  .db-prog { margin-top: 8px; }
-  .db-line { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 0.9rem; }
-  .db-produk { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 8px; }
-  .db-p { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 0.85rem; }
-  .db-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; margin-top: 4px; color: var(--muted); font-size: 0.8rem; }
-  .db-st[data-s="1"], .db-st[data-s="2"] { color: #7a5200; font-weight: 700; }
-  .db-st[data-s="3"] { color: #17497f; font-weight: 700; }
-  .db-st[data-s="4"] { color: var(--ads); font-weight: 700; }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <h1>Hunting Vonny</h1>
-    <nav class="views" aria-label="Menu">
+<header class="app-topbar">
+  <div class="topbar-inner">
+    <a class="brand-lockup" href="#ringkasan" aria-label="Hunting Vonny Dashboard">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3z"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Hunting Vonny</span>
+        <span class="brand-sub">Mission Control</span>
+      </span>
+    </a>
+
+    <nav class="views" aria-label="Menu utama">
       <a href="#ringkasan">Dashboard</a>
       <a href="#budget">Budget</a>
       <a href="#belanja">Belanja</a>
@@ -427,157 +2245,284 @@
       <a href="#iklan">Iklan</a>
       <a href="#laporan">Laporan</a>
       <a href="#produk">Produk</a>
-      <a href="#link">Link Afiliasi</a>
+      <a href="#link">Link</a>
       <a href="#konsep">Konsep</a>
     </nav>
-    <div class="mc-auth" id="mcAuth"></div>
-    <p class="mc-err" id="mcError" role="alert" hidden></p>
-    <div class="only-afiliasi">
-    <p class="lede">Daftar 21 produk Anda, dengan harga dan komisi per order di Shopee dan TikTok. Gunakan halaman ini untuk memilih 18 produk untuk 54 video dan produk yang layak diiklankan.</p>
-    <ul class="stats" id="stats" aria-label="Ringkasan"></ul>
+
+    <div class="topbar-right">
+      <span class="ramadan-pill" id="ramadanChip" title="Perkiraan Ramadan 8 Feb 2027"><span class="ramadan-dot"></span><span>Ramadan</span></span>
+      <div class="mc-auth" id="mcAuth"></div>
     </div>
   </div>
 </header>
 
-<div class="only-afiliasi">
-<div class="toolbar" role="region" aria-label="Filter dan urutan">
-  <div class="wrap">
-    <div class="seg" id="filters" role="group" aria-label="Tampilkan produk"></div>
-    <label class="field grow">Cari
-      <input type="search" id="q" placeholder="Nama produk" autocomplete="off">
-    </label>
-    <label class="field">Urutkan
-      <select id="sort">
-        <option value="rec">Rekomendasi</option>
-        <option value="earn">Komisi per order terbesar</option>
-        <option value="be">BE-ROAS terendah</option>
-        <option value="price">Harga termurah</option>
-      </select>
-    </label>
-    <label class="field">Asumsi batal atau retur
-      <input type="number" id="cancel" value="15" min="0" max="90" step="1" inputmode="numeric"> %
-    </label>
+<div class="app-shell">
+  <aside class="app-rail" aria-label="Navigasi cepat">
+    <div class="rail-group">
+      <a class="rail-btn" href="#ringkasan" title="Dashboard" aria-label="Dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </a>
+      <a class="rail-btn" href="#budget" title="Budget &amp; Modal" aria-label="Budget">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M16 12h5"/></svg>
+      </a>
+      <a class="rail-btn" href="#belanja" title="Belanja Produksi" aria-label="Belanja">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </a>
+      <a class="rail-btn" href="#konten" title="Konten 54 Video" aria-label="Konten">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+      </a>
+      <a class="rail-btn" href="#iklan" title="Iklan &amp; Komisi" aria-label="Iklan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      </a>
+      <a class="rail-btn" href="#laporan" title="Laporan Buku Kas" aria-label="Laporan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      </a>
+    </div>
+
+    <div class="rail-group">
+      <a class="rail-btn" href="#produk" title="Katalog 21 Produk" aria-label="Produk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </a>
+      <a class="rail-btn" href="#link" title="Link Afiliasi" aria-label="Link Afiliasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </a>
+      <a class="rail-btn" href="#konsep" title="Konsep 54 Video" aria-label="Konsep">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </a>
+    </div>
+
+    <div class="rail-group">
+      <button type="button" class="rail-btn accent" data-quick-kas title="Catat transaksi baru" aria-label="Catat transaksi baru">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button type="button" class="rail-btn danger" id="railLogout" data-logout title="Keluar akun" aria-label="Keluar akun" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-stage">
+    <p class="mc-err" id="mcError" role="alert" hidden></p>
+
+    <section class="page-head" id="pageHead">
+      <div class="page-head-copy">
+        <h1 id="pageTitle">Hunting Vonny</h1>
+        <p class="page-sub" id="pageSub">Pantau kas, belanja produksi, progres 54 video, dan komisi afiliasi.</p>
+      </div>
+      <div class="page-head-actions" id="pageActions"></div>
+    </section>
+
+    <div class="only-afiliasi">
+      <ul class="stats" id="stats" aria-label="Ringkasan"></ul>
+
+      <div class="toolbar" role="region" aria-label="Filter dan urutan">
+        <div class="wrap">
+          <div class="seg" id="filters" role="group" aria-label="Tampilkan produk"></div>
+          <label class="field grow">Cari
+            <input type="search" id="q" placeholder="Nama produk" autocomplete="off">
+          </label>
+          <label class="field">Urutkan
+            <select id="sort">
+              <option value="rec">Rekomendasi</option>
+              <option value="earn">Komisi per order terbesar</option>
+              <option value="be">BE-ROAS terendah</option>
+              <option value="price">Harga termurah</option>
+            </select>
+          </label>
+          <label class="field">Asumsi batal atau retur
+            <input type="number" id="cancel" value="15" min="0" max="90" step="1" inputmode="numeric"> %
+          </label>
+        </div>
+      </div>
+
+      <main class="wrap">
+        <section class="sim" aria-labelledby="sim-title">
+          <details class="sim-box" id="simBox">
+          <summary><h2 id="sim-title">Simulasi budget iklan</h2></summary>
+          <p class="sim-lede">Hitungan balik modal untuk budget harian yang bisa dibagi antara Shopee dan TikTok. Balik modal berarti komisi bersih dari pesanan sama dengan biaya iklan.</p>
+          <div class="sim-inputs">
+            <label class="field">Budget iklan per hari (Rp)
+              <input type="number" id="budget" value="50000" min="0" step="5000" inputmode="numeric">
+            </label>
+            <label class="field">Porsi Shopee (%)
+              <input type="number" id="share" value="90" min="0" max="100" step="5" inputmode="numeric">
+            </label>
+            <label class="field">Klik yang jadi pesanan (%)
+              <input type="number" id="cvr" value="2" min="0.1" max="20" step="0.1" inputmode="decimal"> <span class="est">[estimasi]</span>
+            </label>
+            <label class="field">Dasar komisi TikTok
+              <select id="ttbasis">
+                <option value="page">Halaman produk (lebih hati-hati)</option>
+                <option value="market">Earn di Marketplace</option>
+              </select>
+            </label>
+          </div>
+          <div id="simOut"></div>
+          </details>
+        </section>
+
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="list" id="list"></div>
+
+        <section class="reading" aria-label="Cara membaca dan hal yang perlu dicek">
+          <div class="panel">
+            <h3>Aturan padanan TikTok</h3>
+            <p>Data TikTok hanya ditampilkan bila merek dan itemnya cocok dengan produk Shopee (audit 22 Des 2026). Penjual, warna, atau ukuran masih bisa berbeda, jadi cek catatan di tiap kartu. Produk yang belum terbukti sama dibiarkan tanpa data TikTok beserta alasannya. Label Pilihan Anda berarti linknya Anda berikan sendiri; perbedaannya ditulis di kartu.</p>
+          </div>
+          <div class="panel">
+            <h3>Cara membaca angka</h3>
+            <p><b>Komisi per order</b> di Shopee adalah harga × persentase komisi tertinggi yang tampil. Di TikTok ada dua angka: "Earn" di Product Marketplace dan "Share to earn" di halaman produk. Keduanya sering beda, dan Earn biasanya sedikit lebih tinggi (penyebabnya belum saya pastikan). Pilihan dasar hitungan ada di panel simulasi, awalnya memakai angka halaman produk yang lebih hati-hati. Persentase bertanda ± dihitung dari komisi dibagi harga.</p>
+            <p><b>BE-ROAS</b> adalah batas balik modal iklan: penjualan yang harus dihasilkan tiap Rp1 iklan supaya komisi bersih menutup biaya iklan. Rumusnya: harga ÷ komisi bersih per order, dengan komisi bersih = komisi × (1 − batal). Makin kecil angkanya, makin gampang balik modal.</p>
+            <p><b>Gampang, agak susah, dan susah balik modal</b> hanya pembagian cepat dari BE-ROAS: sampai 10, 10 sampai 20, dan di atas 20. Angka aslinya tetap ditulis di kartu.</p>
+            <p><b>Link produk</b> di tiap kartu adalah link biasa, bukan link afiliasi. Shopee sudah diuji terbuka. Link TikTok belum bisa diuji karena browser otomatis kena pemeriksaan keamanan, jadi buka sendiri sekali untuk memastikan.</p>
+            <p><b>Cocok</b> dan <b>Perkiraan</b> di kolom TikTok menunjukkan seberapa yakin produknya sama dengan produk di link Anda. Cocok berarti judul, harga coret, atau jumlah terjual sejalan. Perkiraan berarti mirip tapi ada selisih, jadi cek dulu sebelum dipakai memutuskan.</p>
+            <p>Angka batal/retur bisa Anda ubah di bilah atas. Awalnya 15% <code>[estimasi]</code>, ganti dengan data pesanan nyata setelah ada.</p>
+          </div>
+          <div class="panel">
+            <h3>Yang perlu dicek sebelum beriklan</h3>
+            <ul>
+              <li>"Komisi hingga" di Shopee adalah batas atas. Komisi nyata bisa lebih rendah. Cek di laporan pesanan.</li>
+              <li>Komisi tinggi (Al Quran 16,5%, cincin dzikir 15%) mungkin termasuk komisi ekstra yang ada batas waktunya.</li>
+              <li>Showcase TikTok baru aktif di 600 pengikut. Akun Anda 108. Cek apakah keranjang kuning di video ikut terkunci.</li>
+              <li>Apakah video afiliasi bisa di-boost di Shopee dan TikTok belum diverifikasi. Uji dengan budget kecil.</li>
+              <li>Harga di halaman produk bisa berbeda dari harga listing karena voucher dan varian.</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <main class="wrap" id="viewMc" hidden></main>
+
+    <main class="wrap" id="viewLink" hidden>
+      <div class="aff-toolbar">
+        <p class="aff-note">Untuk dibagikan di video dan bio (24 Des 2026). Untuk membeli sendiri, pakai tab Produk atau Belanja.</p>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" class="search-input" id="affSearch" placeholder="Cari produk afiliasi..." autocomplete="off">
+        </div>
+      </div>
+      <ul class="aff-list" id="affList"></ul>
+    </main>
+
+    <main class="wrap" id="viewKonsep" hidden>
+      <div class="ksp-grid">
+        <section class="ksp">
+          <span class="ksp-badge">Video 1 · Menarik Penonton</span>
+          <h3>Rutinitas</h3>
+          <p>Cahaya hangat, label kecil, musik yang sedang ramai. Pilih salah satu dari dua gaya.</p>
+          <h4>Gaya A: nampan atau tatanan datar (6–9 detik)</h4>
+          <ol><li>Nampan atau sprei kosong dengan judul kecil.</li><li>Barang muncul satu per satu, dilihat dari atas.</li><li>Beri label pendek pada tiap barang.</li></ol>
+          <details><summary>8 referensi Gaya A</summary><ul><li><a href="https://www.instagram.com/reels/Dd4ks9EhgxQ/" target="_blank" rel="noopener noreferrer">Nampan, barang muncul satu per satu</a></li><li><a href="https://www.instagram.com/reels/DhIX4BTIv9N/" target="_blank" rel="noopener noreferrer">Tatanan di sprei dengan tangan</a></li><li><a href="https://www.instagram.com/reels/De1uq8AIAUs/" target="_blank" rel="noopener noreferrer">Nampan diam, satu kalimat</a></li><li><a href="https://www.instagram.com/reels/Dg25g-Mtuv6/" target="_blank" rel="noopener noreferrer">Nampan rutinitas malam</a></li><li><a href="https://www.instagram.com/reels/Dg-pHdGt1ew/" target="_blank" rel="noopener noreferrer">Tatanan di kasur</a></li><li><a href="https://www.instagram.com/reels/DhTRAO4NbDN/" target="_blank" rel="noopener noreferrer">Nampan, tiap barang diberi label</a></li><li><a href="https://www.instagram.com/reels/DgVNxhSNpoC/" target="_blank" rel="noopener noreferrer">Barang ditumpuk satu per satu</a></li><li><a href="https://www.instagram.com/reels/DgahDCVR4LZ/" target="_blank" rel="noopener noreferrer">Meracik minuman di tatanan</a></li></ul></details>
+          <h4>Gaya B: vlog rumah (10–25 detik)</h4>
+          <ol><li>Buka dengan sudut rumah atau meja.</li><li>Potongan pendek tangan menata, menuang, atau membuka paket.</li><li>Produk muncul sebagai bagian dari kegiatan.</li></ol>
+          <details><summary>3 referensi Gaya B</summary><ul><li><a href="https://www.instagram.com/reels/DYrOVZRNecF/" target="_blank" rel="noopener noreferrer">Menyiapkan minuman dan menata bunga</a></li><li><a href="https://www.instagram.com/reels/DgQR-vMoNhp/" target="_blank" rel="noopener noreferrer">Vlog sehari di rumah</a></li><li><a href="https://www.instagram.com/reels/Dg-KVNeNwbf/" target="_blank" rel="noopener noreferrer">Pagi di rumah dan buka paket</a></li></ul></details>
+        </section>
+
+        <section class="ksp">
+          <span class="ksp-badge">Video 2 · Menjelaskan Barang</span>
+          <h3>Kenalan dengan produk</h3>
+          <p>15–25 detik, musik lembut, sudut yang ditata (bunga, buku, bingkai).</p>
+          <ol><li>Produk berdiri dengan judul.</li><li>Dekatkan ke kamera, tampak depan.</li><li>Tampak belakang.</li><li>Zoom bagian penting.</li><li>Buka atau bentangkan, tunjukkan isinya.</li><li>Dicoba, dengan satu kalimat per langkah.</li></ol>
+          <details><summary>4 referensi Video 2</summary><ul><li><a href="https://vt.tiktok.com/ZSGKcU4n1/" target="_blank" rel="noopener noreferrer">Review dengan tangan, per langkah (18 detik)</a></li><li><a href="https://vt.tiktok.com/ZSGKc9cLS/" target="_blank" rel="noopener noreferrer">Reed diffuser ditata di meja (23 detik)</a></li><li><a href="https://vt.tiktok.com/ZSGKcMnso/" target="_blank" rel="noopener noreferrer">Tumbler di sudut estetik (14 detik)</a></li><li><a href="https://vt.tiktok.com/ZSGKcAyrt/" target="_blank" rel="noopener noreferrer">Manfaat membakar bukhur (29 detik)</a></li></ul></details>
+        </section>
+
+        <section class="ksp">
+          <span class="ksp-badge">Video 3 · Mendorong Beli</span>
+          <h3>Jawab keraguan pembeli</h3>
+          <p>12–20 detik, suara asli, narasi opsional. Cocok juga untuk bahan iklan.</p>
+          <ol><li>Pertanyaan pembeli dengan teks besar.</li><li>Uji di depan kamera.</li><li>Jawaban sesuai hasil uji, walaupun hasilnya kurang bagus.</li></ol>
+          <ul class="ksp-tanya">
+            <li><b>Mukena:</b> "Nerawang nggak?" lalu diuji dengan lampu di belakang kain.</li>
+            <li><b>Sajadah:</b> "Setebal apa?" lalu ditekan dan diukur.</li>
+            <li><b>Tasbih Windear:</b> "Cara hitungnya gimana?" lalu dipakai langsung.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <main class="wrap" id="viewBelanja" hidden>
+      <div class="bento-card buy-hero">
+        <div>
+          <p class="buy-total" id="buyTotal"></p>
+          <p class="buy-meta">21 barang untuk produksi video, masing-masing 1 buah, belum termasuk ongkir. Harga dicek 23 Des 2026 di Shopee, Tokopedia, dan aplikasi TikTok. Harga promo dan voucher bisa berubah.</p>
+        </div>
+        <div id="buyAuthCta"></div>
+      </div>
+      <ol class="buy-list" id="buyList"></ol>
+      <section class="panel buy-other">
+        <h3>Lebih murah, tapi belum dipastikan atau tidak persis sama</h3>
+        <ul>
+          <li>Hampers Tazbiya×Kemiso motif lain (Afiyah, Zevita, Meirania): <a href="https://www.tokopedia.com/tazbiya/tazbiya-x-kemiso-gift-set-hampers-kado-mukena-sajadah-allsize-souvenir-pengajian-hadiah-pernikahan-1729775160635393425" target="_blank" rel="noopener noreferrer">Rp188.300 di toko Tazbiya, Tokopedia</a>. Hemat Rp170.700.</li>
+          <li>Bukhur Ar Raudhah: toko resminya di Tokopedia punya listing lain Rp49.500–64.000 (<a href="https://www.tokopedia.com/arraudhahgaharu/bukhur-raudhah-madinah-gaharu-asli-dari-aquilaria-sp-wewangian-khas-arab-madinah-dupa-buhur-1731925516825102300" target="_blank" rel="noopener noreferrer">contoh Rp64.000</a>). Isi dan ukurannya belum bisa dipastikan sama.</li>
+          <li>Amplop Paperkita: toko resmi PAPERKITA.ID menampilkan <a href="https://www.tokopedia.com/paperkitaid/amplop-lebaran-idul-fitri-2027-ukuran-besar-uang-thr-tanpa-lipat-box-isi-50pcs-kwalitas-premium-box-1738004715450369277-1738004978248025341" target="_blank" rel="noopener noreferrer">Rp1.999 untuk box isi 50</a> (pre-order 3 hari). Harganya tidak wajar dan motifnya berbeda-beda, jadi cek di halaman pembayaran dulu.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="only-afiliasi">
+      <div class="wrap">
+        Sumber: Penawaran Produk di dasbor Shopee Affiliate (22 dan 23 Des 2026) dan Product Marketplace di aplikasi TikTok. Produk dicocokkan lewat judul dan jumlah terjual. Data TikTok diambil dari pencarian di Product Marketplace pada 22 dan 23 Des 2026. Link TikTok untuk daftar ini sebagian diberikan sendiri oleh Anda. Kakha tidak ditemukan di sana.
+      </div>
+    </footer>
   </div>
 </div>
 
-<main class="wrap">
-  <section class="sim" aria-labelledby="sim-title">
-    <details class="sim-box" id="simBox">
-    <summary><h2 id="sim-title">Simulasi budget iklan</h2></summary>
-    <p class="sim-lede">Hitungan balik modal untuk budget harian yang bisa dibagi antara Shopee dan TikTok. Balik modal berarti komisi bersih dari pesanan sama dengan biaya iklan.</p>
-    <div class="sim-inputs">
-      <label class="field">Budget iklan per hari (Rp)
-        <input type="number" id="budget" value="50000" min="0" step="5000" inputmode="numeric">
-      </label>
-      <label class="field">Porsi Shopee (%)
-        <input type="number" id="share" value="90" min="0" max="100" step="5" inputmode="numeric">
-      </label>
-      <label class="field">Klik yang jadi pesanan (%)
-        <input type="number" id="cvr" value="2" min="0.1" max="20" step="0.1" inputmode="decimal"> <span class="est">[estimasi]</span>
-      </label>
-      <label class="field">Dasar komisi TikTok
-        <select id="ttbasis">
-          <option value="page">Halaman produk (lebih hati-hati)</option>
-          <option value="market">Earn di Marketplace</option>
-        </select>
-      </label>
-    </div>
-    <div id="simOut"></div>
-    </details>
-  </section>
+<!-- Native iOS Fixed Bottom Tab Bar -->
+<nav class="mobile-nav" aria-label="Navigasi ponsel">
+  <a class="m-tab" href="#ringkasan">
+    <span class="m-tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+    <span>Dashboard</span>
+  </a>
+  <a class="m-tab" href="#belanja">
+    <span class="m-tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+    <span>Belanja</span>
+  </a>
+  <a class="m-tab" href="#konten">
+    <span class="m-tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg></span>
+    <span>Konten</span>
+  </a>
+  <a class="m-tab" href="#laporan">
+    <span class="m-tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+    <span>Laporan</span>
+  </a>
+  <button type="button" class="m-tab" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileSheet">
+    <span class="m-tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+    <span>Lainnya</span>
+  </button>
+</nav>
 
-  <p class="count" id="count" aria-live="polite"></p>
-  <div class="list" id="list"></div>
-
-  <section class="reading" aria-label="Cara membaca dan hal yang perlu dicek">
-    <div class="panel">
-      <h3>Aturan padanan TikTok</h3>
-      <p>Data TikTok hanya ditampilkan bila merek dan itemnya cocok dengan produk Shopee (audit 22 Des 2026). Penjual, warna, atau ukuran masih bisa berbeda, jadi cek catatan di tiap kartu. Produk yang belum terbukti sama dibiarkan tanpa data TikTok beserta alasannya. Label Pilihan Anda berarti linknya Anda berikan sendiri; perbedaannya ditulis di kartu.</p>
-    </div>
-    <div class="panel">
-      <h3>Cara membaca angka</h3>
-      <p><b>Komisi per order</b> di Shopee adalah harga × persentase komisi tertinggi yang tampil. Di TikTok ada dua angka: "Earn" di Product Marketplace dan "Share to earn" di halaman produk. Keduanya sering beda, dan Earn biasanya sedikit lebih tinggi (penyebabnya belum saya pastikan). Pilihan dasar hitungan ada di panel simulasi, awalnya memakai angka halaman produk yang lebih hati-hati. Persentase bertanda ± dihitung dari komisi dibagi harga.</p>
-      <p><b>BE-ROAS</b> adalah batas balik modal iklan: penjualan yang harus dihasilkan tiap Rp1 iklan supaya komisi bersih menutup biaya iklan. Rumusnya: harga ÷ komisi bersih per order, dengan komisi bersih = komisi × (1 − batal). Makin kecil angkanya, makin gampang balik modal.</p>
-      <p><b>Gampang, agak susah, dan susah balik modal</b> hanya pembagian cepat dari BE-ROAS: sampai 10, 10 sampai 20, dan di atas 20. Angka aslinya tetap ditulis di kartu.</p>
-      <p><b>Link produk</b> di tiap kartu adalah link biasa, bukan link afiliasi. Shopee sudah diuji terbuka. Link TikTok belum bisa diuji karena browser otomatis kena pemeriksaan keamanan, jadi buka sendiri sekali untuk memastikan.</p>
-      <p><b>Cocok</b> dan <b>Perkiraan</b> di kolom TikTok menunjukkan seberapa yakin produknya sama dengan produk di link Anda. Cocok berarti judul, harga coret, atau jumlah terjual sejalan. Perkiraan berarti mirip tapi ada selisih, jadi cek dulu sebelum dipakai memutuskan.</p>
-      <p>Angka batal/retur bisa Anda ubah di bilah atas. Awalnya 15% <code>[estimasi]</code>, ganti dengan data pesanan nyata setelah ada.</p>
-    </div>
-    <div class="panel">
-      <h3>Yang perlu dicek sebelum beriklan</h3>
-      <ul>
-        <li>"Komisi hingga" di Shopee adalah batas atas. Komisi nyata bisa lebih rendah. Cek di laporan pesanan.</li>
-        <li>Komisi tinggi (Al Quran 16,5%, cincin dzikir 15%) mungkin termasuk komisi ekstra yang ada batas waktunya.</li>
-        <li>Showcase TikTok baru aktif di 600 pengikut. Akun Anda 108. Cek apakah keranjang kuning di video ikut terkunci.</li>
-        <li>Apakah video afiliasi bisa di-boost di Shopee dan TikTok belum diverifikasi. Uji dengan budget kecil.</li>
-        <li>Harga di halaman produk bisa berbeda dari harga listing karena voucher dan varian.</li>
-      </ul>
-    </div>
-  </section>
-</main>
-</div>
-
-<main class="wrap" id="viewMc" hidden></main>
-
-<main class="wrap" id="viewLink" hidden>
-  <h2>Link afiliasi</h2>
-  <p class="aff-note">Untuk dibagikan di video dan bio. Dibuat 24 Des 2026. Untuk membeli sendiri, pakai link di tab Produk atau Belanja.</p>
-  <ul class="aff-list" id="affList"></ul>
-</main>
-
-<main class="wrap" id="viewKonsep" hidden>
-  <h2>Konsep video faceless</h2>
-  <p class="aff-note">Dikunci 24 Des 2026. Tiap produk dibuat 3 video, jadi 18 produk = 54 video. Wajah tidak tampil, barangnya asli. Tiru formatnya saja, jangan memakai ulang video atau teks orang lain.</p>
-
-  <section class="ksp">
-    <h3>Video 1: Rutinitas</h3>
-    <p>Menarik penonton. Cahaya hangat, label kecil, musik yang sedang ramai. Pilih salah satu dari dua gaya.</p>
-    <h4>Gaya A: nampan atau tatanan datar (6–9 detik)</h4>
-    <ol><li>Nampan atau sprei kosong dengan judul kecil.</li><li>Barang muncul satu per satu, dilihat dari atas.</li><li>Beri label pendek pada tiap barang.</li></ol>
-    <details><summary>8 referensi</summary><ul><li><a href="https://www.instagram.com/reels/Dd4ks9EhgxQ/" target="_blank" rel="noopener noreferrer">Nampan, barang muncul satu per satu</a></li><li><a href="https://www.instagram.com/reels/DhIX4BTIv9N/" target="_blank" rel="noopener noreferrer">Tatanan di sprei dengan tangan</a></li><li><a href="https://www.instagram.com/reels/De1uq8AIAUs/" target="_blank" rel="noopener noreferrer">Nampan diam, satu kalimat</a></li><li><a href="https://www.instagram.com/reels/Dg25g-Mtuv6/" target="_blank" rel="noopener noreferrer">Nampan rutinitas malam</a></li><li><a href="https://www.instagram.com/reels/Dg-pHdGt1ew/" target="_blank" rel="noopener noreferrer">Tatanan di kasur</a></li><li><a href="https://www.instagram.com/reels/DhTRAO4NbDN/" target="_blank" rel="noopener noreferrer">Nampan, tiap barang diberi label</a></li><li><a href="https://www.instagram.com/reels/DgVNxhSNpoC/" target="_blank" rel="noopener noreferrer">Barang ditumpuk satu per satu</a></li><li><a href="https://www.instagram.com/reels/DgahDCVR4LZ/" target="_blank" rel="noopener noreferrer">Meracik minuman di tatanan</a></li></ul></details>
-    <h4>Gaya B: vlog rumah (10–25 detik)</h4>
-    <ol><li>Buka dengan sudut rumah atau meja.</li><li>Potongan pendek tangan menata, menuang, atau membuka paket.</li><li>Produk muncul sebagai bagian dari kegiatan.</li></ol>
-    <details><summary>3 referensi</summary><ul><li><a href="https://www.instagram.com/reels/DYrOVZRNecF/" target="_blank" rel="noopener noreferrer">Menyiapkan minuman dan menata bunga</a></li><li><a href="https://www.instagram.com/reels/DgQR-vMoNhp/" target="_blank" rel="noopener noreferrer">Vlog sehari di rumah</a></li><li><a href="https://www.instagram.com/reels/Dg-KVNeNwbf/" target="_blank" rel="noopener noreferrer">Pagi di rumah dan buka paket</a></li></ul></details>
-  </section>
-
-  <section class="ksp">
-    <h3>Video 2: Kenalan dengan produk</h3>
-    <p>Menjelaskan barang. 15–25 detik, musik lembut, sudut yang ditata (bunga, buku, bingkai).</p>
-    <ol><li>Produk berdiri dengan judul.</li><li>Dekatkan ke kamera, tampak depan.</li><li>Tampak belakang.</li><li>Zoom bagian penting.</li><li>Buka atau bentangkan, tunjukkan isinya.</li><li>Dicoba, dengan satu kalimat per langkah.</li></ol>
-    <details><summary>4 referensi</summary><ul><li><a href="https://vt.tiktok.com/ZSGKcU4n1/" target="_blank" rel="noopener noreferrer">Review dengan tangan, per langkah (18 detik)</a></li><li><a href="https://vt.tiktok.com/ZSGKc9cLS/" target="_blank" rel="noopener noreferrer">Reed diffuser ditata di meja (23 detik)</a></li><li><a href="https://vt.tiktok.com/ZSGKcMnso/" target="_blank" rel="noopener noreferrer">Tumbler di sudut estetik (14 detik)</a></li><li><a href="https://vt.tiktok.com/ZSGKcAyrt/" target="_blank" rel="noopener noreferrer">Manfaat membakar bukhur (29 detik)</a></li></ul></details>
-  </section>
-
-  <section class="ksp">
-    <h3>Video 3: Jawab keraguan pembeli</h3>
-    <p>Mendorong beli. 12–20 detik, suara asli, narasi opsional. Cocok juga untuk bahan iklan.</p>
-    <ol><li>Pertanyaan pembeli dengan teks besar.</li><li>Uji di depan kamera.</li><li>Jawaban sesuai hasil uji, walaupun hasilnya kurang bagus.</li></ol>
-    <ul class="ksp-tanya">
-      <li><b>Mukena:</b> "Nerawang nggak?" lalu diuji dengan lampu di belakang kain.</li>
-      <li><b>Sajadah:</b> "Setebal apa?" lalu ditekan dan diukur.</li>
-      <li><b>Tasbih Windear:</b> "Cara hitungnya gimana?" lalu dipakai langsung.</li>
-    </ul>
-  </section>
-</main>
-
-<main class="wrap" id="viewBelanja" hidden>
-  <p class="buy-total" id="buyTotal"></p>
-  <p class="buy-meta">21 barang untuk produksi video, masing-masing 1 buah, belum termasuk ongkir. Harga dicek 23 Des 2026 di Shopee, Tokopedia, dan aplikasi TikTok. Harga promo dan voucher bisa berubah. Link TikTok belum diuji.</p>
-  <ol class="buy-list" id="buyList"></ol>
-  <section class="panel buy-other">
-    <h3>Lebih murah, tapi belum dipastikan atau tidak persis sama</h3>
-    <ul>
-      <li>Hampers Tazbiya×Kemiso motif lain (Afiyah, Zevita, Meirania): <a href="https://www.tokopedia.com/tazbiya/tazbiya-x-kemiso-gift-set-hampers-kado-mukena-sajadah-allsize-souvenir-pengajian-hadiah-pernikahan-1729775160635393425" target="_blank" rel="noopener noreferrer">Rp188.300 di toko Tazbiya, Tokopedia</a>. Hemat Rp170.700.</li>
-      <li>Bukhur Ar Raudhah: toko resminya di Tokopedia punya listing lain Rp49.500–64.000 (<a href="https://www.tokopedia.com/arraudhahgaharu/bukhur-raudhah-madinah-gaharu-asli-dari-aquilaria-sp-wewangian-khas-arab-madinah-dupa-buhur-1731925516825102300" target="_blank" rel="noopener noreferrer">contoh Rp64.000</a>). Isi dan ukurannya belum bisa dipastikan sama.</li>
-      <li>Amplop Paperkita: toko resmi PAPERKITA.ID menampilkan <a href="https://www.tokopedia.com/paperkitaid/amplop-lebaran-idul-fitri-2027-ukuran-besar-uang-thr-tanpa-lipat-box-isi-50pcs-kwalitas-premium-box-1738004715450369277-1738004978248025341" target="_blank" rel="noopener noreferrer">Rp1.999 untuk box isi 50</a> (pre-order 3 hari). Harganya tidak wajar dan motifnya berbeda-beda, jadi cek di halaman pembayaran dulu.</li>
-    </ul>
-  </section>
-</main>
-
-<footer class="only-afiliasi">
-  <div class="wrap">
-    Sumber: Penawaran Produk di dasbor Shopee Affiliate (22 dan 23 Des 2026) dan Product Marketplace di aplikasi TikTok. Produk dicocokkan lewat judul dan jumlah terjual. Data TikTok diambil dari pencarian di Product Marketplace pada 22 dan 23 Des 2026. Link TikTok untuk daftar ini sebagian diberikan sendiri oleh Anda. Kakha tidak ditemukan di sana.
+<div class="mobile-sheet-backdrop" id="mobileSheetBackdrop"></div>
+<div class="mobile-sheet" id="mobileSheet" role="dialog" aria-modal="true" aria-label="Menu lainnya">
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <b>Menu Lainnya</b>
+    <button type="button" class="sheet-close" id="mobileSheetClose" aria-label="Tutup menu">×</button>
   </div>
-</footer>
+  <div class="sheet-list">
+    <a class="sheet-link" href="#budget">
+      <span class="sheet-link-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M16 12h5"/></svg></span>
+      <span class="sheet-link-txt"><b>Budget &amp; Modal</b><small>Atur modal awal, 5 pos anggaran &amp; properti</small></span>
+    </a>
+    <a class="sheet-link" href="#iklan">
+      <span class="sheet-link-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+      <span class="sheet-link-txt"><b>Iklan &amp; Komisi</b><small>Catat biaya iklan, order &amp; batas rugi tes</small></span>
+    </a>
+    <a class="sheet-link" href="#produk">
+      <span class="sheet-link-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+      <span class="sheet-link-txt"><b>Katalog 21 Produk</b><small>Perbandingan Shopee vs TikTok &amp; simulasi iklan</small></span>
+    </a>
+    <a class="sheet-link" href="#link">
+      <span class="sheet-link-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+      <span class="sheet-link-txt"><b>Link Afiliasi</b><small>Salin link Shopee &amp; TikTok siap tempel</small></span>
+    </a>
+    <a class="sheet-link" href="#konsep">
+      <span class="sheet-link-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+      <span class="sheet-link-txt"><b>Konsep 54 Video</b><small>Panduan 3 format faceless &amp; referensi</small></span>
+    </a>
+  </div>
+  <div class="sheet-account" id="sheetAccount"></div>
+</div>
 
 <script>
   // Data. price = harga listing (Rp). pct = komisi hingga (%). earn = kolom "Earn" TikTok (Rp).
@@ -1158,6 +3103,7 @@
   // ID klien web (publik). Alamat halaman harus terdaftar di "Authorized JavaScript origins" pada Google Cloud console.
   var GOOGLE_CLIENT_ID = "950434473087-6jn0mrbl7m64a1coqtn8sl324dqavu1o.apps.googleusercontent.com";
   var TABS = ["ringkasan", "budget", "belanja", "konten", "iklan", "laporan", "produk", "link", "konsep"];
+  var SECONDARY_TABS = ["budget", "iklan", "produk", "link", "konsep"];
   var SUMBER = ["Komisi Shopee", "Komisi TikTok", "Bonus", "Modal tambahan", "Lainnya"];
   var POS = { produk: "Produk", properti: "Properti", alat: "Alat syuting", iklan: "Iklan", cadangan: "Cadangan" };
   var BELI_STATUS = ["Belum", "Sampel diajukan", "Dipesan", "Sampai", "Sudah disyuting"];
@@ -1169,6 +3115,12 @@
   var data = { budget: {}, beli: {}, barang: {}, konten: {}, iklan: {}, kas: {}, riwayat: {} };
   var user = null, store = null, error = "", pending = false;
 
+  // Interactive UI filter states (preserved across live Firestore updates)
+  var dbUi = { sub: "produk", q: "", filter: "all" };
+  var beliFilter = "all";
+  var kontenFilter = "all";
+  var bukuBuka = {};
+
   function $(id) { return document.getElementById(id); }
   function all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
@@ -1177,6 +3129,18 @@
   function vals(o) { return Object.keys(o).map(function (k) { return Object.assign({ id: k }, o[k]); }); }
   function product(label) { return P.filter(function (p) { return p.label === label; })[0]; }
   function netKomisi(label) { var p = product(label); return p ? p.s.price * p.s.pct / 100 * 0.85 : 0; }
+  function rpShort(n) {
+    var a = Math.abs(n);
+    if (a >= 1e6) return (n < 0 ? "-" : "") + (a / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + "jt";
+    if (a >= 1e3) return (n < 0 ? "-" : "") + Math.round(a / 1e3) + "rb";
+    return String(Math.round(n));
+  }
+  function sapaan() {
+    var h = new Date().getHours();
+    return h < 11 ? "Selamat pagi" : h < 15 ? "Selamat siang" : h < 18 ? "Selamat sore" : "Selamat malam";
+  }
+  function daysToRamadan() { return Math.max(0, Math.ceil((RAMADAN - new Date()) / 864e5)); }
+  function thumbUrl(label) { return IMG[label] ? "https://down-id.img.susercontent.com/file/" + IMG[label] + "_tn" : ""; }
 
   // ---- Hitungan ----
   function spent() {
@@ -1194,7 +3158,6 @@
   function komisi() { return transaksi().reduce(function (a, t) { return a + (t.masuk && t.kategori !== "Modal tambahan" ? t.jumlah : 0); }, 0); }
   function hariIni(t) { var d = t ? new Date(t) : new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
 
-  // Semua uang masuk dan keluar, dirangkai dari belanja, barang, iklan, dan catatan kas.
   function transaksi() {
     var list = [];
     BELI.forEach(function (b) {
@@ -1221,8 +3184,7 @@
       return a;
     }, 0);
   }
-  // Hanya dua akun yang diizinkan, jadi cukup dibedakan dari namanya.
-  function siapa() { return /ridho/i.test(user.email || "") ? "Ridho" : "Vonny"; }
+  function siapa() { return user && /ridho/i.test(user.email || "") ? "Ridho" : "Vonny"; }
   function waktu(ms) { return new Date(ms).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
   function chip(nama) { return nama ? '<span class="mc-who ' + (nama === "Ridho" ? "Ridho" : "Vonny") + '">' + esc(nama) + '</span>' : ""; }
   function jejak(d, kata) { return d && d.oleh ? '<p class="mc-by">' + chip(d.oleh) + (kata || "mengubah") + (d.pada ? ", " + waktu(d.pada) : "") + '</p>' : ""; }
@@ -1250,15 +3212,9 @@
     return nama + ": tanggal bayar " + (patch.tanggal || "dikosongkan");
   }
   function catat(teks) { store.set("riwayat", idBaru(), { oleh: siapa(), pada: Date.now(), teks: teks }).catch(fail); }
-  function aktivitas() {
-    var rows = vals(data.riwayat).sort(function (a, b) { return b.pada - a.pada; }).slice(0, 30);
-    return '<div class="mc-card"><h3>Aktivitas terakhir</h3>' + (rows.length ? rows.map(function (x) {
-      return '<div class="mc-item">' + chip(x.oleh) + esc(x.teks) + '<p class="mc-by">' + waktu(x.pada) + '</p></div>';
-    }).join("") : '<p class="mc-note">Belum ada aktivitas tercatat.</p>') + '</div>';
-  }
-  function bar(value, max) {
+  function hatchBar(value, max, thin) {
     var w = max > 0 ? Math.min(100, value / max * 100) : 0;
-    return '<div class="mc-bar' + (max > 0 && value > max ? " over" : "") + '"><i style="width:' + w.toFixed(1) + '%"></i></div>';
+    return '<div class="hatch-bar' + (thin ? " thin" : "") + (max > 0 && value > max ? " over" : "") + '"><i style="width:' + w.toFixed(1) + '%"></i></div>';
   }
   function stat(value, label) { return '<div class="mc-stat"><b>' + value + '</b><span>' + label + '</span></div>'; }
   function opts(list, cur) { return list.map(function (t, i) { return '<option value="' + i + '"' + (i === cur ? " selected" : "") + '>' + t + '</option>'; }).join(""); }
@@ -1266,145 +3222,394 @@
     return '<label class="mc-f">' + label + '<input inputmode="numeric" ' + attrs + ' value="' + (value != null ? value.toLocaleString("id-ID") : "") + '"></label>';
   }
 
-  // ---- Tampilan ----
-  function progres(judul, n, total) {
-    return '<div class="db-prog"><div class="db-line"><span>' + judul + '</span><b>' + n + ' / ' + total + '</b></div>' + bar(n, total) + '</div>';
+  // ---- Dashboard Helpers (Finexy Bento Architecture) ----
+  function dashboardProducts() {
+    var iklanPer = {};
+    vals(data.iklan).forEach(function (x) {
+      var p = iklanPer[x.produk] || (iklanPer[x.produk] = { biaya: 0, komisi: 0 });
+      p.biaya += x.biaya || 0; p.komisi += x.komisi || 0;
+    });
+    return PICKS.map(function (label) {
+      var id = slug(label), d = data.beli[id] || {}, v = data.konten[id] || {};
+      var stages = [v.v1 || 0, v.v2 || 0, v.v3 || 0];
+      var tayang = stages.filter(function (s) { return s >= 4; }).length;
+      var proses = stages.filter(function (s) { return s >= 1 && s < 4; }).length;
+      return {
+        nama: label,
+        gel1: GEL1.indexOf(label) > -1,
+        status: d.status || 0,
+        stages: stages,
+        tayang: tayang,
+        proses: proses,
+        iklan: iklanPer[label] || null
+      };
+    });
   }
+
+  function renderDbTableContent() {
+    var q = dbUi.q.trim().toLowerCase();
+    if (dbUi.sub === "aktivitas") {
+      var rows = vals(data.riwayat).sort(function (a, b) { return b.pada - a.pada; }).filter(function (x) {
+        if (!q) return true;
+        return ((x.oleh || "") + " " + (x.teks || "")).toLowerCase().indexOf(q) > -1;
+      }).slice(0, 30);
+      if (!rows.length) return '<p class="mc-note" style="padding:16px 4px">Belum ada aktivitas yang cocok.</p>';
+      return '<div class="fx-table-wrap"><table class="fx-table"><thead><tr><th>Anggota</th><th>Aktivitas</th><th style="text-align:right">Waktu</th></tr></thead><tbody>' +
+        rows.map(function (x) {
+          return '<tr><td>' + chip(x.oleh) + '</td><td class="m-full">' + esc(x.teks) + '</td><td class="m-right" style="color:var(--muted);white-space:nowrap">' + waktu(x.pada) + '</td></tr>';
+        }).join("") + '</tbody></table></div>';
+    }
+
+    var prods = dashboardProducts().filter(function (p) {
+      if (dbUi.filter === "gel1" && !p.gel1) return false;
+      if (/^[0-4]$/.test(dbUi.filter) && p.status !== Number(dbUi.filter)) return false;
+      if (q && p.nama.toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    if (!prods.length) return '<p class="mc-note" style="padding:16px 4px">Tidak ada produk yang cocok dengan filter ini.</p>';
+
+    return '<div class="fx-table-wrap"><table class="fx-table"><thead><tr>' +
+      '<th>Produk (18 Usulan)</th><th>Status Belanja</th><th>Progres Video</th><th>Iklan &amp; Komisi</th><th>Aksi</th>' +
+      '</tr></thead><tbody>' + prods.map(function (p) {
+        var img = thumbUrl(p.nama);
+        var pips = p.stages.map(function (s, idx) {
+          return '<span class="vid-pip" data-s="' + s + '" title="V' + (idx + 1) + ': ' + VIDEO[s] + '">V' + (idx + 1) + '</span>';
+        }).join("");
+        var iklText = p.iklan
+          ? '<span>' + rp(p.iklan.biaya) + '</span> / <span class="mc-in">' + rp(p.iklan.komisi) + '</span>'
+          : '<span style="color:var(--muted)">Belum ada</span>';
+        return '<tr>' +
+          '<td class="m-full"><div class="fx-prod">' + (img ? '<img class="fx-thumb" src="' + img + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">' : '') +
+            '<div><span class="fx-prod-name">' + esc(p.nama) + '</span>' + (p.gel1 ? '<span class="fx-g1">Gel. 1</span>' : '') + '</div></div></td>' +
+          '<td><span class="dot-st" data-s="' + p.status + '">' + BELI_STATUS[p.status] + '</span></td>' +
+          '<td class="m-right"><span class="vid-pips">' + pips + '<span class="vid-count">' + p.tayang + '/3</span></span></td>' +
+          '<td class="m-full" style="font-size:0.8rem">' + iklText + '</td>' +
+          '<td class="fx-act"><a href="#konten" title="Buka progres konten" aria-label="Buka konten">→</a></td>' +
+          '</tr>';
+      }).join("") + '</tbody></table></div>';
+  }
+
+  function updateDbTableOnly() {
+    var host = $("dbTableWrap");
+    if (host) host.innerHTML = renderDbTableContent();
+  }
+
   function ringkasan() {
-    var total = data.budget.total || 0, masuk = 0, keluar = 0, k = komisi(), bulan = {};
-    transaksi().forEach(function (t) {
-      if (t.masuk) masuk += t.jumlah; else keluar += t.jumlah;
+    var tx = transaksi(), sPos = spent(), plan = data.budget.rencana || {};
+    var total = data.budget.total || 0, masuk = 0, tambah = 0, keluar = 0, k = komisi(), bulan = {};
+    tx.forEach(function (t) {
+      if (t.masuk) { masuk += t.jumlah; if (t.kategori === "Modal tambahan") tambah += t.jumlah; }
+      else keluar += t.jumlah;
       if (t.masuk && t.kategori === "Modal tambahan") return;
       var key = (t.tanggal || "").slice(0, 7), m = bulan[key] || (bulan[key] = { masuk: 0, keluar: 0 });
       m[t.masuk ? "masuk" : "keluar"] += t.jumlah;
     });
-    var days = Math.max(0, Math.ceil((RAMADAN - new Date()) / 864e5));
-    var iklan = {};
-    vals(data.iklan).forEach(function (x) {
-      var p = iklan[x.produk] || (iklan[x.produk] = { biaya: 0, komisi: 0 });
-      p.biaya += x.biaya || 0; p.komisi += x.komisi || 0;
-    });
-    var produk = PICKS.map(function (label) {
-      var d = data.beli[slug(label)] || {}, v = data.konten[slug(label)] || {}, tayang = 0, proses = 0;
-      for (var i = 1; i <= 3; i++) { var s = v["v" + i] || 0; if (s >= 4) tayang++; else if (s >= 1) proses++; }
-      return { nama: label, status: d.status || 0, tayang: tayang, proses: proses, iklan: iklan[label] };
-    });
+    var saldo = total + masuk - keluar;
+    var modalEfektif = total + tambah;
+    var balikPct = keluar ? Math.round(k / keluar * 100) : 0;
+    var sisaPct = modalEfektif ? Math.round(saldo / modalEfektif * 100) : 0;
+    var days = daysToRamadan();
+
+    var produk = dashboardProducts();
     function hitung(f) { return produk.filter(f).length; }
-    var syuting = hitung(function (p) { return p.status === 3; });
-    var pesan = hitung(function (p) { return p.status < 2; });
-    var proses = produk.reduce(function (a, p) { return a + p.proses; }, 0);
+    var sampai = hitung(function (p) { return p.status >= 3; });
+    var siapSyuting = hitung(function (p) { return p.status === 3; });
+    var belumPesan = hitung(function (p) { return p.status < 2; });
+    var videoTayang = videoCount(4);
+    var videoProses = produk.reduce(function (a, p) { return a + p.proses; }, 0);
+    var gel1List = produk.filter(function (p) { return p.gel1; });
+    var gel1Sampai = gel1List.filter(function (p) { return p.status >= 3; }).length;
+    var gel1Tayang = gel1List.reduce(function (a, p) { return a + p.tayang; }, 0);
+
     var tugas = [];
-    if (!total) tugas.push(["#budget", "Isi total modal"]);
-    if (syuting) tugas.push(["#belanja", syuting + " barang sudah sampai, belum disyuting"]);
-    if (proses) tugas.push(["#konten", "Selesaikan " + proses + " video yang sedang dikerjakan"]);
-    if (pesan) tugas.push(["#belanja", pesan + " produk belum dipesan"]);
+    if (!total) tugas.push(["#budget", "Isi total modal awal"]);
+    if (siapSyuting) tugas.push(["#belanja", siapSyuting + " barang sampai, siap disyuting"]);
+    if (videoProses) tugas.push(["#konten", "Selesaikan " + videoProses + " video diproses"]);
+    if (belumPesan) tugas.push(["#belanja", belumPesan + " produk belum dipesan"]);
 
-    var html = '<div class="mc-grid db-uang">' +
-      stat(rp(total + masuk - keluar), "saldo kas") + stat(rp(keluar), "pengeluaran") +
-      stat(rp(k), "komisi masuk") + stat((keluar ? Math.round(k / keluar * 100) : 0) + "%", "balik modal") + '</div>';
+    // 1) Card 1: Saldo Kas & Pos Anggaran (Finexy "Total Balance + Wallets")
+    var topPosKeys = ["produk", "iklan", "properti", "alat", "cadangan"];
+    var walletsHTML = topPosKeys.slice(0, 3).map(function (key) {
+      var spentVal = sPos[key] || 0, lim = plan[key] || 0;
+      var stCls = lim ? (spentVal > lim ? "over" : "ok") : "idle";
+      var stTxt = lim ? (spentVal > lim ? "Lewat" : "Aman") : "Belum diatur";
+      return '<a class="wallet-mini" href="#budget">' +
+        '<div class="wallet-top"><span>' + POS[key] + '</span></div>' +
+        '<div class="wallet-val">' + rpShort(spentVal) + '</div>' +
+        '<div class="wallet-lim">' + (lim ? "Target " + rpShort(lim) : "Tanpa target") + '</div>' +
+        '<div class="wallet-st ' + stCls + '">' + stTxt + '</div></a>';
+    }).join("");
 
-    html += '<div class="mc-card"><h3>Perlu dikerjakan</h3>' + (tugas.length ? tugas.slice(0, 3).map(function (t) {
-      return '<a class="db-tugas" href="' + t[0] + '">' + t[1] + '</a>';
-    }).join("") : '<p class="mc-note">Tidak ada yang tertunda.</p>') + '</div>';
+    var cardSaldo = '<section class="bento-card bal-card">' +
+      '<div class="bento-head"><div><h3 class="bento-title">Saldo Kas</h3><p class="bento-sub">Kas bersih tersedia saat ini</p></div>' +
+      '<a class="bal-chip" href="#budget">' + (modalEfektif ? "Modal " + rpShort(modalEfektif) : "Isi modal →") + '</a></div>' +
+      '<div class="bal-amount">' + (saldo < 0 ? "-" : "") + rp(Math.abs(saldo)) + '</div>' +
+      '<div class="bal-delta">' +
+        (modalEfektif ? '<span class="delta-pill ' + (saldo >= 0 ? "up" : "down") + '">' + sisaPct + '% sisa modal</span><span>dari ' + rp(modalEfektif) + '</span>'
+          : '<span class="delta-pill neutral">Modal belum diisi</span><span>atur di tab Budget</span>') +
+      '</div>' +
+      '<div class="bal-actions">' +
+        '<button type="button" class="mc-btn main" data-quick-kas><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Catat Kas</button>' +
+        '<a class="mc-btn" href="#budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M16 12h5"/></svg>Budget</a>' +
+      '</div>' +
+      '<div class="wallets-head"><span><b>Pos Anggaran</b> | 5 pos</span><a href="#budget" style="color:var(--brand);font-weight:700;text-decoration:none">Lihat semua</a></div>' +
+      '<div class="wallets-strip">' + walletsHTML + '</div></section>';
 
-    var keys = Object.keys(bulan).sort(), max = 0;
-    keys.forEach(function (key) { max = Math.max(max, bulan[key].masuk, bulan[key].keluar); });
-    function batang(label, v, cls) {
-      return '<div class="db-bar ' + cls + '"><span>' + label + '</span><i><em style="width:' + (max ? v / max * 100 : 0).toFixed(1) + '%"></em></i><b>' + rp(v) + '</b></div>';
+    // 2) Card 2: 2x2 KPI Summary Grid (Finexy Center)
+    var cardKpi = '<section class="bento-card kpi-shell" aria-label="Ringkasan KPI">' +
+      '<a class="kpi-tile featured" href="#iklan">' +
+        '<div class="kpi-top"><span class="kpi-label">Komisi Masuk</span><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span></div>' +
+        '<div class="kpi-val">' + rp(k) + '</div>' +
+        '<div class="kpi-foot"><span class="delta-pill on-dark">↑ ' + balikPct + '%</span><span>balik modal</span></div>' +
+      '</a>' +
+      '<a class="kpi-tile" href="#laporan">' +
+        '<div class="kpi-top"><span class="kpi-label">Pengeluaran</span><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span></div>' +
+        '<div class="kpi-val">' + rp(keluar) + '</div>' +
+        '<div class="kpi-foot"><span class="delta-pill down">' + tx.filter(function (t) { return !t.masuk; }).length + ' item</span><span>uang keluar</span></div>' +
+      '</a>' +
+      '<a class="kpi-tile" href="#belanja">' +
+        '<div class="kpi-top"><span class="kpi-label">Barang Sampai</span><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></span></div>' +
+        '<div class="kpi-val">' + sampai + ' / ' + PICKS.length + '</div>' +
+        '<div class="kpi-foot"><span class="delta-pill up">' + Math.round(sampai / PICKS.length * 100) + '%</span><span>' + (siapSyuting ? siapSyuting + ' siap syuting' : 'produk utama') + '</span></div>' +
+      '</a>' +
+      '<a class="kpi-tile" href="#konten">' +
+        '<div class="kpi-top"><span class="kpi-label">Video Tayang</span><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg></span></div>' +
+        '<div class="kpi-val">' + videoTayang + ' / ' + (PICKS.length * 3) + '</div>' +
+        '<div class="kpi-foot"><span class="delta-pill neutral">' + videoProses + ' proses</span><span>dari 54 video</span></div>' +
+      '</a>' +
+    '</section>';
+
+    // 3) Card 3: Arus Kas Bulanan (Finexy Vertical Capsule Chart)
+    var bKeys = Object.keys(bulan).sort().slice(-6);
+    var maxStack = 0;
+    bKeys.forEach(function (key) { maxStack = Math.max(maxStack, (bulan[key].masuk || 0) + (bulan[key].keluar || 0)); });
+    var chartBody = "";
+    if (!bKeys.length) {
+      chartBody = '<div class="chart-empty">Belum ada transaksi tercatat.<br>Catat belanja atau komisi untuk melihat grafik arus kas bulanan.</div>';
+    } else {
+      var colsHTML = bKeys.map(function (key) {
+        var m = bulan[key];
+        var lbl = key ? new Date(key + "-01T00:00:00").toLocaleDateString("id-ID", { month: "short" }) : "N/A";
+        var hIn = maxStack ? Math.round((m.masuk || 0) / maxStack * 140) : 0;
+        var hOut = maxStack ? Math.round((m.keluar || 0) / maxStack * 140) : 0;
+        var tip = (key || "Tanpa tanggal") + " — Masuk: " + rp(m.masuk) + ", Keluar: " + rp(m.keluar);
+        return '<div class="chart-col" title="' + esc(tip) + '">' +
+          '<div class="chart-bars">' +
+            (m.masuk ? '<div class="cap-seg in" style="height:' + Math.max(8, hIn) + 'px"></div>' : '') +
+            (m.keluar ? '<div class="cap-seg out" style="height:' + Math.max(8, hOut) + 'px"></div>' : '') +
+          '</div>' +
+          '<span class="chart-col-lbl">' + esc(lbl) + '</span></div>';
+      }).join("");
+      chartBody = '<div class="capsule-chart">' +
+        '<div class="chart-yaxis"><span>' + rpShort(maxStack) + '</span><span>' + rpShort(maxStack / 2) + '</span><span>0</span></div>' +
+        '<div class="chart-plot"><div class="chart-gridlines"><span></span><span></span><span></span></div>' + colsHTML + '</div></div>' +
+        '<div class="chart-summary-row"><span>Masuk: <b class="mc-in">' + rp(k) + '</b></span><span>Keluar: <b>' + rp(keluar) + '</b></span></div>';
     }
-    html += '<div class="mc-card"><h3>Uang per bulan</h3>' + (keys.length ? keys.map(function (key) {
-      var nama = key ? new Date(key + "-01T00:00:00").toLocaleDateString("id-ID", { month: "long", year: "numeric" }) : "Tanpa tanggal";
-      return '<div class="mc-item"><b>' + nama + '</b>' + batang("Keluar", bulan[key].keluar, "out") + batang("Masuk", bulan[key].masuk, "in") + '</div>';
-    }).join("") : '<p class="mc-note">Belum ada transaksi.</p>') + '</div>';
 
-    html += '<div class="mc-card"><h3>Progres</h3>' +
-      progres("Barang sudah sampai", hitung(function (p) { return p.status >= 3; }), PICKS.length) +
-      progres("Video tayang", videoCount(4), PICKS.length * 3) +
-      '<p class="mc-note">' + days + ' hari ke Ramadan (perkiraan 8 Feb 2027).</p></div>';
+    var cardChart = '<section class="bento-card chart-card">' +
+      '<div class="bento-head"><div><h3 class="bento-title">Arus Kas Bulanan</h3><p class="bento-sub">Ringkasan uang masuk dan keluar per bulan</p></div></div>' +
+      '<div class="chart-panel">' +
+        '<div class="chart-panel-head"><span>Masuk &amp; Keluar</span><span class="chart-legend"><span class="legend-item"><i class="legend-swatch in"></i>Masuk</span><span class="legend-item"><i class="legend-swatch out"></i>Keluar</span></span></div>' +
+        chartBody +
+      '</div></section>';
 
-    html += '<div class="mc-card"><h3>Per produk</h3><div class="db-produk">' + produk.map(function (p) {
-      return '<div class="db-p"><b>' + p.nama + '</b><div class="db-meta"><span class="db-st" data-s="' + p.status + '">' + BELI_STATUS[p.status] + '</span><span>Video tayang ' + p.tayang + '/3</span></div>' +
-        (p.iklan ? '<div class="db-meta"><span>Biaya iklan ' + rp(p.iklan.biaya) + '</span><span class="mc-in">Komisi ' + rp(p.iklan.komisi) + '</span></div>' : "") + '</div>';
-    }).join("") + '</div></div>';
-    return html + aktivitas();
+    // 4) Card 4: Pemakaian Modal & Progres (Finexy "Monthly Spending Limit")
+    var plannedTotal = sum(plan);
+    var refLimit = total || plannedTotal;
+    var usedPct = refLimit ? Math.round(keluar / refLimit * 100) : 0;
+    var cardLimit = '<section class="bento-card">' +
+      '<div class="bento-head"><div><h3 class="bento-title">Pemakaian Modal</h3><p class="bento-sub">Pantauan serapan modal &amp; target produksi</p></div>' +
+      '<span class="delta-pill ' + (refLimit && keluar > refLimit ? "down" : "neutral") + '">' + usedPct + '%</span></div>' +
+      hatchBar(keluar, refLimit) +
+      '<div class="limit-meta"><span><b>' + rp(keluar) + '</b> terpakai dari</span><b>' + (refLimit ? rp(refLimit) : "Belum diatur") + '</b></div>' +
+      '<div class="mini-progs">' +
+        '<div><div class="db-line"><span>Belanja 18 produk utama</span><b>' + sampai + ' / ' + PICKS.length + '</b></div>' + hatchBar(sampai, PICKS.length, true) + '</div>' +
+        '<div><div class="db-line"><span>Produksi 54 video faceless</span><b>' + videoTayang + ' / ' + (PICKS.length * 3) + '</b></div>' + hatchBar(videoTayang, PICKS.length * 3, true) + '</div>' +
+      '</div></section>';
+
+    // 5) Card 5: Prioritas & Gelombang 1 Carousel (Finexy "My Cards")
+    var cardDeck = '<section class="bento-card">' +
+      '<div class="bento-head"><div><h3 class="bento-title">Prioritas &amp; Target</h3><p class="bento-sub">Geser kartu untuk target Gelombang 1</p></div>' +
+      '<a class="mc-btn sm" href="#belanja">Belanja</a></div>' +
+      '<div class="deck-carousel">' +
+        '<div class="exec-card emerald">' +
+          '<div class="exec-top"><span class="exec-badge">Perlu dikerjakan</span><span style="font-size:0.74rem;opacity:0.8">' + tugas.length + ' tugas</span></div>' +
+          '<div class="exec-tasks">' + (tugas.length ? tugas.slice(0, 3).map(function (t) {
+            return '<a class="exec-task" href="' + t[0] + '"><span>' + t[1] + '</span><span>→</span></a>';
+          }).join("") : '<p style="margin:0;font-size:0.85rem;opacity:0.9">Semua langkah utama sudah beres.</p>') + '</div>' +
+        '</div>' +
+        '<div class="exec-card gold">' +
+          '<div class="exec-top"><span class="exec-badge">Gelombang 1 · 6 Produk</span><span style="font-size:0.74rem;font-weight:700;color:var(--brand)">H-' + days + '</span></div>' +
+          '<div class="exec-metrics">' +
+            '<div class="exec-m"><b>' + gel1Sampai + ' / ' + gel1List.length + '</b><span>barang sampai</span></div>' +
+            '<div class="exec-m"><b>' + gel1Tayang + ' / ' + (gel1List.length * 3) + '</b><span>video tayang</span></div>' +
+          '</div>' +
+          '<p style="margin:10px 0 0;font-size:0.74rem;color:var(--muted)">Target Ramadan perkiraan 8 Feb 2027</p>' +
+        '</div>' +
+      '</div></section>';
+
+    // 6) Card 6: Wide Table Card (Finexy "Recent Activities")
+    var filterOpts = [
+      ["all", "Semua status"],
+      ["gel1", "Gelombang 1"],
+      ["0", "Belum"],
+      ["1", "Sampel diajukan"],
+      ["2", "Dipesan"],
+      ["3", "Sampai"],
+      ["4", "Sudah disyuting"]
+    ].map(function (o) {
+      return '<option value="' + o[0] + '"' + (dbUi.filter === o[0] ? " selected" : "") + '>' + o[1] + '</option>';
+    }).join("");
+
+    var cardTable = '<section class="bento-card">' +
+      '<div class="table-head-bar">' +
+        '<div class="sub-tabs" role="tablist" aria-label="Tampilan tabel">' +
+          '<button type="button" data-db-sub="produk" aria-pressed="' + (dbUi.sub === "produk") + '">18 Produk</button>' +
+          '<button type="button" data-db-sub="aktivitas" aria-pressed="' + (dbUi.sub === "aktivitas") + '">Aktivitas Tim</button>' +
+        '</div>' +
+        '<div class="table-tools">' +
+          '<div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
+          '<input type="search" class="search-input" id="dbSearch" placeholder="Cari..." value="' + esc(dbUi.q) + '" autocomplete="off"></div>' +
+          (dbUi.sub === "produk" ? '<select class="filter-select" id="dbFilter" aria-label="Filter status">' + filterOpts + '</select>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div id="dbTableWrap">' + renderDbTableContent() + '</div>' +
+    '</section>';
+
+    return '<div class="db-row1">' + cardSaldo + cardKpi + cardChart + '</div>' +
+      '<div class="db-row2"><div class="db-stack">' + cardLimit + cardDeck + '</div>' + cardTable + '</div>';
   }
 
+  // ---- Budget Tab ----
   function budget() {
-    var s = spent(), plan = data.budget.rencana || {}, total = data.budget.total;
-    var planned = sum(plan);
-    var html = '<div class="mc-card"><h3>Total modal</h3>' + money("Rupiah", 'data-k="total"', total) + jejak((data.budget.jejak || {}).total) +
-      '<p class="mc-note">Sudah dibagi ke pos: ' + rp(planned) + (total ? (planned > total ? ' <span class="mc-over">(melebihi modal ' + rp(planned - total) + ')</span>' : ", belum dibagi " + rp(total - planned)) : "") + '</p><p class="mc-note">Total modal tercatat sebagai Modal awal di <a href="#laporan">Laporan</a>. Angka Rencana di bawah hanya anggaran, belum uang keluar.</p></div>';
+    var s = spent(), plan = data.budget.rencana || {}, total = data.budget.total || 0;
+    var planned = sum(plan), totalUsed = sum(s);
+    var html = '<div class="budget-hero">' +
+      '<div class="bento-card"><h3>Total modal awal</h3>' + money("Rupiah", 'data-k="total"', data.budget.total) + jejak((data.budget.jejak || {}).total) +
+      '<p class="mc-note">Tercatat sebagai Modal awal di <a href="#laporan" style="color:var(--brand);font-weight:600">Laporan</a>. Angka Rencana di bawah hanya anggaran, belum uang keluar.</p></div>' +
+      '<div class="bento-card"><h3>Ringkasan alokasi &amp; serapan</h3>' +
+      '<div class="mc-line"><span>Sudah dibagi ke 5 pos</span><b>' + rp(planned) + '</b></div>' +
+      '<div class="mc-line"><span>' + (planned > total && total ? '<span class="mc-over">Melebihi modal</span>' : 'Belum dibagi') + '</span><b>' + (total ? rp(Math.abs(total - planned)) : "—") + '</b></div>' +
+      '<div class="mc-line"><span>Total terpakai</span><b>' + rp(totalUsed) + '</b></div>' +
+      hatchBar(totalUsed, total || planned) + '</div></div>';
+
+    html += '<div class="pos-grid">';
     Object.keys(POS).forEach(function (k) {
       var p = plan[k] || 0;
-      html += '<div class="mc-card"><h3>' + POS[k] + '</h3>' + money("Rencana", 'data-k="rencana" data-pos="' + k + '"', plan[k]) + jejak((data.budget.jejak || {})[k]) +
-        '<p class="mc-note">Terpakai ' + rp(s[k]) + (p ? (s[k] > p ? ', <span class="mc-over">lewat ' + rp(s[k] - p) + '</span>' : ", sisa " + rp(p - s[k])) : "") + '</p>' + bar(s[k], p) + '</div>';
+      html += '<div class="mc-card"><div><h3>' + POS[k] + '</h3>' + money("Target rencana", 'data-k="rencana" data-pos="' + k + '"', plan[k]) + jejak((data.budget.jejak || {})[k]) + '</div>' +
+        '<div><p class="mc-note">Terpakai <b>' + rp(s[k]) + '</b>' + (p ? (s[k] > p ? ', <span class="mc-over">lewat ' + rp(s[k] - p) + '</span>' : ", sisa " + rp(p - s[k])) : "") + '</p>' + hatchBar(s[k], p, true) + '</div></div>';
     });
+    html += '</div>';
+
     var items = vals(data.barang).sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
-    html += '<div class="mc-card"><h3>Properti dan alat syuting</h3>' + (items.length ? "" : '<p class="mc-note">Belum ada barang. Tambahkan di bawah.</p>');
+    html += '<div class="mc-card"><h3>Properti &amp; alat syuting</h3>' + (items.length ? "" : '<p class="mc-note">Belum ada barang. Tambahkan properti atau alat syuting di bawah.</p>');
     items.forEach(function (x) {
-      html += '<div class="mc-item"><b>' + esc(x.nama) + '</b> <span class="mc-note">' + POS[x.pos] + '</span><div class="mc-row">' +
+      html += '<div class="mc-item"><b>' + esc(x.nama) + '</b> <span class="mc-tag skip">' + POS[x.pos] + '</span><div class="mc-row">' +
         money("Harga", 'data-barang="' + x.id + '"', x.harga) +
         '<label class="mc-f">Status<select data-barang="' + x.id + '">' + opts(BARANG_STATUS, x.status || 0) + '</select></label>' +
-        '<button type="button" class="mc-btn" data-del="barang" data-id="' + x.id + '">Hapus</button></div>' + jejak(x) + '</div>';
+        '<button type="button" class="mc-btn danger" data-del="barang" data-id="' + x.id + '">Hapus</button></div>' + jejak(x) + '</div>';
     });
-    html += '<form class="mc-row" data-add="barang"><label class="mc-f">Nama barang<input name="nama" required maxlength="80" placeholder="Tripod"></label>' +
+    html += '<form class="mc-row" data-add="barang" style="padding-top:12px;border-top:1px dashed var(--line)"><label class="mc-f">Nama barang<input name="nama" required maxlength="80" placeholder="Contoh: Tripod overhead"></label>' +
       '<label class="mc-f">Pos<select name="pos"><option value="alat">Alat syuting</option><option value="properti">Properti</option></select></label>' +
-      '<label class="mc-f">Harga<input name="harga" inputmode="numeric"></label><button class="mc-btn main">Tambah</button></form></div>';
+      '<label class="mc-f">Harga<input name="harga" inputmode="numeric" placeholder="0"></label><button class="mc-btn main">Tambah barang</button></form></div>';
     return html;
   }
 
+  // ---- Konten Tab ----
   function konten() {
-    var html = '<div class="mc-grid">' + stat(videoCount(4) + " / " + PICKS.length * 3, "tayang") + stat(videoCount(2) - videoCount(4), "sedang diproses") + '</div>' +
-      '<p class="mc-note">Ketuk kotak video untuk memajukan status: ' + VIDEO.join(", ") + ', lalu kembali ke awal.</p><div class="mc-card">';
-    PICKS.forEach(function (label) {
+    var tayang = videoCount(4), diproses = videoCount(1) - tayang, totalVid = PICKS.length * 3;
+    var belum = totalVid - tayang - diproses;
+    var html = '<div class="mc-grid">' +
+      stat(tayang + " / " + totalVid, "video tayang") +
+      stat(diproses, "sedang diproses") +
+      stat(belum, "belum dimulai") +
+      stat(Math.round(tayang / totalVid * 100) + "%", "progres selesai") + '</div>';
+
+    var filters = [
+      ["all", "Semua 18 produk"],
+      ["gel1", "Gelombang 1 (6)"],
+      ["todo", "Belum tuntas"],
+      ["done", "Sudah 3/3 tayang"]
+    ];
+    html += '<div class="pill-bar">' + filters.map(function (f) {
+      return '<button type="button" class="pill-filter" data-konten-filter="' + f[0] + '" aria-pressed="' + (kontenFilter === f[0]) + '">' + f[1] + '</button>';
+    }).join("") + '</div>';
+    html += '<p class="mc-note">Ketuk kotak V1–V3 untuk memajukan tahap: ' + VIDEO.join(" → ") + '.</p>';
+
+    var list = PICKS.filter(function (label) {
       var id = slug(label), d = data.konten[id] || {};
-      html += '<div class="mc-item"><b>' + label + '</b><div class="mc-vids">';
+      var done = (d.v1 || 0) >= 4 && (d.v2 || 0) >= 4 && (d.v3 || 0) >= 4;
+      if (kontenFilter === "gel1") return GEL1.indexOf(label) > -1;
+      if (kontenFilter === "todo") return !done;
+      if (kontenFilter === "done") return done;
+      return true;
+    });
+
+    if (!list.length) return html + '<div class="none">Tidak ada produk di filter ini.</div>';
+
+    html += '<div class="konten-grid">';
+    list.forEach(function (label) {
+      var id = slug(label), d = data.konten[id] || {}, img = thumbUrl(label), isG1 = GEL1.indexOf(label) > -1;
+      var btns = "";
       for (var i = 1; i <= 3; i++) {
         var s = d["v" + i] || 0;
-        html += '<button type="button" data-video="' + id + '" data-n="' + i + '" data-s="' + s + '">V' + i + '<br>' + VIDEO[s] + (d["v" + i + "oleh"] ? '<br>' + chip(d["v" + i + "oleh"]) : "") + '</button>';
+        btns += '<button type="button" data-video="' + id + '" data-n="' + i + '" data-s="' + s + '">V' + i + '<br>' + VIDEO[s] + (d["v" + i + "oleh"] ? '<br>' + chip(d["v" + i + "oleh"]) : "") + '</button>';
       }
-      html += '</div>' + jejak(d) + '</div>';
+      html += '<article class="konten-card"><div class="konten-card-head">' +
+        (img ? '<img class="fx-thumb" src="' + img + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">' : '') +
+        '<div><b>' + esc(label) + '</b>' + (isG1 ? ' <span class="fx-g1">Gel. 1</span>' : '') + '</div></div>' +
+        '<div class="mc-vids">' + btns + '</div>' + jejak(d) + '</article>';
     });
     return html + '</div>';
   }
 
+  // ---- Iklan Tab ----
   function iklan() {
     var rows = vals(data.iklan).sort(function (a, b) { return (b.tanggal || "").localeCompare(a.tanggal || "") || (b.at || 0) - (a.at || 0); });
-    var per = {};
+    var per = {}, totBiaya = 0, totOrder = 0, totKomisi = 0;
     rows.forEach(function (x) {
       var t = per[x.produk] || (per[x.produk] = { biaya: 0, order: 0, komisi: 0 });
       t.biaya += x.biaya || 0; t.order += x.order || 0; t.komisi += x.komisi || 0;
+      totBiaya += x.biaya || 0; totOrder += x.order || 0; totKomisi += x.komisi || 0;
     });
-    var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-    var html = '<div class="mc-card"><h3>Catat iklan dan komisi</h3><p class="mc-note">Komisi dari video tanpa iklan dicatat dengan biaya 0.</p>' +
-      '<form class="mc-row" data-add="iklan"><label class="mc-f">Tanggal<input type="date" name="tanggal" value="' + today.toISOString().slice(0, 10) + '" required></label>' +
+    var netIklan = totKomisi - totBiaya;
+    var today = hariIni();
+    var html = '<div class="mc-grid">' +
+      stat(rp(totBiaya), "total biaya iklan") +
+      stat(String(totOrder), "total order") +
+      stat(rp(totKomisi), "komisi dari catatan") +
+      stat((netIklan < 0 ? "-" : "+") + rp(Math.abs(netIklan)), "selisih bersih") + '</div>';
+
+    html += '<div class="mc-card"><h3>Catat iklan &amp; komisi</h3><p class="mc-note">Komisi dari video organik (tanpa iklan) dicatat dengan biaya 0.</p>' +
+      '<form class="mc-row" data-add="iklan"><label class="mc-f">Tanggal<input type="date" name="tanggal" value="' + today + '" required></label>' +
       '<label class="mc-f">Produk<select name="produk">' + PICKS.map(function (l) { return '<option>' + l + '</option>'; }).join("") + '</select></label>' +
       '<label class="mc-f">Platform<select name="platform"><option>Shopee</option><option>TikTok</option></select></label>' +
       '<label class="mc-f">Biaya iklan<input name="biaya" inputmode="numeric" placeholder="0"></label>' +
       '<label class="mc-f">Order<input name="order" inputmode="numeric" placeholder="0"></label>' +
       '<label class="mc-f">Komisi masuk<input name="komisi" inputmode="numeric" placeholder="0"></label><button class="mc-btn main">Simpan</button></form></div>';
+
     var names = Object.keys(per);
     if (names.length) {
-      html += '<div class="mc-card"><h3>Per produk</h3>';
+      html += '<div class="mc-card"><h3>Evaluasi per produk</h3>';
       names.forEach(function (n) {
         var t = per[n], limit = Math.round(1.5 * netKomisi(n) / 100) * 100, stop = t.order === 0 && t.biaya >= limit && limit > 0;
-        html += '<div class="mc-item"><b>' + esc(n) + '</b><p class="mc-note">Iklan ' + rp(t.biaya) + ', order ' + t.order + ', komisi ' + rp(t.komisi) + '. Batas rugi tes ' + rp(limit) + '.' +
-          (stop ? ' <span class="mc-over">Hentikan iklannya.</span>' : "") + '</p></div>';
+        html += '<div class="mc-item"><div class="mc-line"><b>' + esc(n) + '</b><span class="' + (stop ? "mc-over" : "mc-in") + '">' + (stop ? "Hentikan iklan" : "Komisi " + rp(t.komisi)) + '</span></div>' +
+          '<p class="mc-note">Biaya iklan ' + rp(t.biaya) + ' · Order ' + t.order + ' · Batas rugi tes ' + rp(limit) + '.</p></div>';
       });
       html += '</div>';
     }
     if (rows.length) {
-      html += '<div class="mc-card"><h3>Catatan</h3>';
+      html += '<div class="mc-card"><h3>Riwayat catatan</h3>';
       rows.forEach(function (x) {
-        html += '<div class="mc-item"><b>' + esc(x.tanggal) + ", " + esc(x.produk) + '</b><p class="mc-note">' + esc(x.platform) + ": iklan " + rp(x.biaya || 0) + ", order " + (x.order || 0) + ", komisi " + rp(x.komisi || 0) + '</p><button type="button" class="mc-btn" data-del="iklan" data-id="' + x.id + '">Hapus</button>' + jejak(x, "mencatat") + '</div>';
+        html += '<div class="mc-item"><div class="mc-line"><b>' + esc(x.tanggal) + ' · ' + esc(x.produk) + '</b><button type="button" class="mc-btn sm danger" data-del="iklan" data-id="' + x.id + '">Hapus</button></div>' +
+          '<p class="mc-note">' + esc(x.platform) + ': iklan ' + rp(x.biaya || 0) + ', order ' + (x.order || 0) + ', komisi ' + rp(x.komisi || 0) + '</p>' + jejak(x, "mencatat") + '</div>';
       });
       html += '</div>';
     }
     return html;
   }
 
-  // Laporan disusun seperti buku kas: urut tanggal, dengan saldo berjalan. Modal awal diambil dari Total modal di tab Budget.
-  var bukuBuka = {};
+  // ---- Laporan (Buku Kas) ----
   function duit(n) { return (n < 0 ? "-" : "") + Math.abs(Math.round(n)).toLocaleString("id-ID"); }
   function laporan() {
     var list = transaksi().slice().reverse(), modal = data.budget.total || 0;
@@ -1421,49 +3626,64 @@
     function tgl(t) { return t ? new Date(t + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short" }) : "tanpa tanggal"; }
     function baris(ket, kecil, m, k, s) { return '<span class="bk-ket">' + ket + '<small>' + kecil + '</small></span><span class="mc-in">' + (m ? duit(m) : "") + '</span><span class="mc-out">' + (k ? duit(k) : "") + '</span><b>' + duit(s) + '</b>'; }
 
-    var html = '<div class="mc-card"><h3>Ringkasan kas</h3>' +
-      line("Modal awal", rp(modal)) +
-      (tambah ? line("Modal tambahan", rp(tambah)) : "") +
-      line("Pendapatan", rp(pendapatan), "mc-in") +
-      line("Pengeluaran", "-" + rp(keluar), "mc-out") +
-      line("Saldo kas", (saldo < 0 ? "-" : "") + rp(Math.abs(saldo)), "bk-total") +
-      line(laba < 0 ? "Rugi (pendapatan dikurangi pengeluaran)" : "Laba (pendapatan dikurangi pengeluaran)", rp(Math.abs(laba))) +
-      (modal ? "" : '<p class="mc-note">Modal awal masih kosong. Isi <a href="#budget">Total modal di tab Budget</a>.</p>') + '</div>';
+    var html = '<div class="laporan-top">' +
+      '<div class="mc-card"><h3>Ringkasan kas</h3>' +
+        line("Modal awal", rp(modal)) +
+        (tambah ? line("Modal tambahan", rp(tambah)) : "") +
+        line("Pendapatan", rp(pendapatan), "mc-in") +
+        line("Pengeluaran", "-" + rp(keluar), "mc-out") +
+        line("Saldo kas", (saldo < 0 ? "-" : "") + rp(Math.abs(saldo)), "bk-total") +
+        line(laba < 0 ? "Rugi bersih" : "Laba bersih", rp(Math.abs(laba))) +
+        (modal ? "" : '<p class="mc-note">Modal awal masih kosong. Isi <a href="#budget" style="color:var(--brand);font-weight:600">Total modal di tab Budget</a>.</p>') +
+      '</div>' +
+      '<div class="mc-card"><h3>Pengeluaran per pos</h3>' +
+        (keluar ? Object.keys(kat).map(function (k) { return '<div style="margin-bottom:10px">' + line(k, rp(kat[k])) + hatchBar(kat[k], keluar, true) + '</div>'; }).join("") : '<p class="mc-note">Belum ada pengeluaran tercatat.</p>') +
+      '</div></div>';
 
-    html += '<details class="mc-card bk-form" data-buka="form"' + (bukuBuka.form ? " open" : "") + '><summary>+ Catat transaksi</summary><p class="mc-note">Belanja, barang, dan iklan sudah masuk otomatis. Di sini catat yang lain saja, misalnya komisi cair, ongkir, atau modal tambahan.</p>' +
+    html += '<details class="mc-card bk-form" data-buka="form"' + (bukuBuka.form ? " open" : "") + '><summary>+ Catat transaksi baru</summary><p class="mc-note">Belanja, barang, dan iklan sudah masuk otomatis. Di sini catat transaksi lain seperti komisi cair, ongkir, atau modal tambahan.</p>' +
       '<form class="mc-row mc-kas" data-add="kas"><label class="mc-f">Tanggal<input type="date" name="tanggal" value="' + hariIni() + '" required></label>' +
       '<label class="mc-f">Jenis<select name="jenis"><option value="keluar">Uang keluar</option><option value="masuk">Uang masuk</option></select></label>' +
       '<label class="mc-f f-sumber">Sumber<select name="sumber">' + SUMBER.map(function (s) { return '<option>' + s + '</option>'; }).join("") + '</select></label>' +
       '<label class="mc-f f-pos">Pos<select name="pos">' + Object.keys(POS).map(function (k) { return '<option value="' + k + '"' + (k === "cadangan" ? " selected" : "") + '>' + POS[k] + '</option>'; }).join("") + '</select></label>' +
-      '<label class="mc-f">Jumlah<input name="jumlah" inputmode="numeric" required></label>' +
-      '<label class="mc-f">Keterangan<input name="catatan" maxlength="80"></label><button class="mc-btn main">Simpan</button></form></details>';
+      '<label class="mc-f">Jumlah<input name="jumlah" inputmode="numeric" required placeholder="0"></label>' +
+      '<label class="mc-f">Keterangan<input name="catatan" maxlength="80" placeholder="Contoh: Ongkir paket"></label><button class="mc-btn main">Simpan</button></form></details>';
 
-    html += '<div class="mc-card bk"><h3>Buku kas</h3><p class="mc-note">Angka dalam rupiah. Ketuk baris untuk rincian, ubah tanggal, atau hapus.</p>' +
+    html += '<div class="mc-card bk"><h3>Buku kas</h3><p class="mc-note">Angka dalam rupiah. Ketuk baris untuk melihat rincian, ubah tanggal bayar, atau hapus.</p>' +
       '<div class="bk-row bk-head"><span>Keterangan</span><span>Masuk</span><span>Keluar</span><span>Saldo</span></div>' +
       '<div class="bk-row">' + baris("Modal awal", "dari tab Budget", modal, 0, modal) + '</div>';
     var jalan = modal, bln = null, urut = {};
     list.forEach(function (t) {
       var key = t.tanggal ? t.tanggal.slice(0, 7) : "";
-      if (key !== bln) { bln = key; html += '<div class="bk-bulan"><b>' + nama(key) + '</b><span>masuk ' + duit(bulan[key].masuk) + ', keluar ' + duit(bulan[key].keluar) + '</span></div>'; }
+      if (key !== bln) { bln = key; html += '<div class="bk-bulan"><b>' + nama(key) + '</b><span>Masuk ' + duit(bulan[key].masuk) + ' · Keluar ' + duit(bulan[key].keluar) + '</span></div>'; }
       jalan += t.masuk ? t.jumlah : -t.jumlah;
       var id = t.tgl || (t.del ? "kas:" + t.del : "x:" + t.kategori + t.uraian + t.tanggal);
       id += urut[id] ? "#" + urut[id] : ""; urut[id] = (urut[id] || 0) + 1;
       html += '<details data-buka="' + esc(id) + '"' + (bukuBuka[id] ? " open" : "") + '><summary class="bk-row">' + baris(esc(t.uraian), tgl(t.tanggal), t.masuk ? t.jumlah : 0, t.masuk ? 0 : t.jumlah, jalan) + '</summary><div class="bk-detail">' +
-        '<p class="mc-note">' + esc(t.kategori) + '</p>' +
-        (t.tgl ? '<label class="mc-f">Tanggal bayar<input type="date" data-tgl="' + t.tgl + '" value="' + esc(t.tanggal) + '"></label>' : "") +
-        (t.del ? '<button type="button" class="mc-btn" data-del="kas" data-id="' + t.del + '">Hapus</button>' : "") + jejak(t) + '</div></details>';
+        '<p class="mc-note">Kategori: <b>' + esc(t.kategori) + '</b></p>' +
+        (t.tgl ? '<label class="mc-f" style="max-width:220px;margin-bottom:8px">Tanggal bayar<input type="date" data-tgl="' + t.tgl + '" value="' + esc(t.tanggal) + '"></label>' : "") +
+        (t.del ? '<button type="button" class="mc-btn sm danger" data-del="kas" data-id="' + t.del + '">Hapus transaksi</button>' : "") + jejak(t) + '</div></details>';
     });
-    if (!list.length) html += '<p class="mc-note">Belum ada transaksi.</p>';
-    html += '<div class="bk-row bk-jumlah">' + baris("Total", "", modal + tambah + pendapatan, keluar, saldo) + '</div></div>';
+    if (!list.length) html += '<p class="mc-note" style="padding:12px 4px">Belum ada transaksi.</p>';
+    html += '<div class="bk-row bk-jumlah">' + baris("Total akhir", "", modal + tambah + pendapatan, keluar, saldo) + '</div></div>';
 
     var tunda = vals(data.barang).filter(function (x) { return x.status !== 1; });
-    if (tunda.length) html += '<div class="mc-card"><h3>Belum dihitung</h3><p class="mc-note">' + tunda.length + ' barang di tab Budget masih berstatus Rencana. Ubah ke Dibeli agar masuk buku kas.</p>' + tunda.sort(function (a, b) { return (a.at || 0) - (b.at || 0); }).map(function (x) { return line(esc(x.nama) + '<small class="bk-input">' + (x.at ? "diinput " + new Date(x.at).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) + ", " + new Date(x.at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "tanggal input tidak tercatat") + '</small>', rp(x.harga || 0)); }).join("") + '</div>';
-    if (keluar) html += '<div class="mc-card"><h3>Pengeluaran per pos</h3>' + Object.keys(kat).map(function (k) { return line(k, rp(kat[k])) + bar(kat[k], keluar); }).join("") + '</div>';
+    if (tunda.length) html += '<div class="mc-card"><h3>Belum dihitung di kas</h3><p class="mc-note">' + tunda.length + ' barang di tab Budget masih berstatus Rencana. Ubah ke Dibeli agar masuk buku kas.</p>' + tunda.sort(function (a, b) { return (a.at || 0) - (b.at || 0); }).map(function (x) { return line(esc(x.nama) + '<small class="bk-input">' + (x.at ? "diinput " + new Date(x.at).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) + ", " + new Date(x.at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "tanggal input tidak tercatat") + '</small>', rp(x.harga || 0)); }).join("") + '</div>';
     return html;
   }
   document.addEventListener("toggle", function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-buka"); if (k) bukuBuka[k] = e.target.open; }, true);
 
-  // Kontrol status dan harga pada daftar belanja (hanya setelah masuk). Nilai diperbarui di tempat.
+  // ---- Belanja Controls & Clickable Status Filters ----
+  function applyBeliFilter() {
+    var cards = all("#buyList .buy");
+    cards.forEach(function (li, i) {
+      var b = BELI[i], id = slug(b.key), st = (data.beli[id] || {}).status || 0;
+      var show = beliFilter === "all" ? true
+        : beliFilter === "gel1" ? GEL1.indexOf(b.key) > -1
+        : st === Number(beliFilter);
+      li.hidden = !show;
+    });
+  }
+
   function belanjaControls() {
     var cards = all("#buyList .buy");
     cards.forEach(function (li, i) {
@@ -1485,22 +3705,78 @@
       if (document.activeElement !== sel) sel.value = d.status || 0;
       if (document.activeElement !== inp) inp.value = d.harga != null ? d.harga.toLocaleString("id-ID") : "";
     });
+    applyBeliFilter();
   }
 
-  // Keterangan warna beserta jumlah barang per status.
   function warnaKey() {
     var key = $("mcKey");
     if (!key) { $("buyList").insertAdjacentHTML("beforebegin", '<div class="mc-key" id="mcKey"></div>'); key = $("mcKey"); }
-    key.hidden = !user;
-    key.innerHTML = BELI_STATUS.map(function (t, i) {
-      var n = BELI.filter(function (b) { return ((data.beli[slug(b.key)] || {}).status || 0) === i; }).length;
-      return '<span data-s="' + i + '">' + t + " " + n + '</span>';
-    }).join("");
+    key.hidden = false;
+    var btns = '<button type="button" class="all-btn" data-beli-filter="all" aria-pressed="' + (beliFilter === "all") + '">Semua ' + BELI.length + '</button>' +
+      '<button type="button" class="all-btn" data-beli-filter="gel1" aria-pressed="' + (beliFilter === "gel1") + '">Gelombang 1 (' + GEL1.length + ')</button>';
+    if (user) {
+      btns += BELI_STATUS.map(function (t, i) {
+        var n = BELI.filter(function (b) { return ((data.beli[slug(b.key)] || {}).status || 0) === i; }).length;
+        return '<button type="button" data-s="' + i + '" data-beli-filter="' + i + '" aria-pressed="' + (beliFilter === String(i)) + '">' + t + ' ' + n + '</button>';
+      }).join("");
+    }
+    key.innerHTML = btns;
   }
 
   function gate() {
-    if (!FIREBASE_CONFIG && !window.MC_STORE) return '<div class="mc-card"><h3>Belum tersambung</h3><p>Database belum dipasang. Daftar belanja dan produk tetap bisa dibuka.</p></div>';
-    return '<div class="mc-card"><h3>Khusus tim</h3><p>Masuk dengan akun Google untuk melihat budget, progres konten, dan iklan.</p><button type="button" class="mc-btn main" data-login>Masuk dengan Google</button></div>';
+    if (!FIREBASE_CONFIG && !window.MC_STORE) {
+      return '<div class="bento-card gate-card"><h2>Belum tersambung</h2><p>Database belum dipasang. Daftar belanja, katalog produk, link afiliasi, dan konsep video tetap bisa dibuka.</p></div>';
+    }
+    return '<div class="bento-card gate-card">' +
+      '<div class="gate-crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3z"/></svg></div>' +
+      '<h2>Ruang Kerja Tim Hunting Vonny</h2>' +
+      '<p>Masuk dengan akun Google tim untuk membuka Dashboard kas, Budget, checklist Belanja, progres 54 video, dan Laporan.</p>' +
+      '<div class="gate-signin"><button type="button" class="mc-btn main" data-login>Masuk dengan Google</button></div>' +
+      '<div class="gate-public"><span>Halaman publik tanpa login</span><div class="gate-links">' +
+        '<a class="mc-btn sm" href="#belanja">Belanja</a><a class="mc-btn sm" href="#produk">Produk (21)</a><a class="mc-btn sm" href="#link">Link Afiliasi</a><a class="mc-btn sm" href="#konsep">Konsep Video</a>' +
+      '</div></div></div>';
+  }
+
+  // ---- Dynamic Page Header & Mobile Sheet ----
+  function updatePageHead(t) {
+    var titleEl = $("pageTitle"), subEl = $("pageSub"), actEl = $("pageActions");
+    var days = daysToRamadan();
+    var rChip = $("ramadanChip");
+    if (rChip) rChip.innerHTML = '<span class="ramadan-dot"></span><span>H-' + days + ' Ramadan</span>';
+
+    var meta = {
+      ringkasan: [
+        user ? (sapaan() + ", " + siapa()) : "Dashboard Hunting Vonny",
+        "Pantau saldo kas, progres belanja produksi, 54 video faceless, dan komisi afiliasi."
+      ],
+      budget: ["Budget & Modal", "Alokasi modal awal ke 5 pos anggaran serta daftar properti dan alat syuting."],
+      belanja: ["Belanja Produksi", "Daftar 21 barang termurah untuk syuting video beserta status pengiriman."],
+      konten: ["Progres 54 Video", "18 produk utama × 3 video faceless. Ketuk status untuk memajukan tahap produksi."],
+      iklan: ["Iklan & Komisi", "Catat biaya iklan, pesanan, dan pantau batas rugi tes 1,5× komisi bersih."],
+      laporan: ["Laporan Buku Kas", "Arus kas masuk dan keluar otomatis dari belanja, barang, iklan, dan catatan kas."],
+      produk: ["Katalog 21 Produk", "Perbandingan harga, komisi Shopee vs TikTok, BE-ROAS, dan simulasi budget iklan."],
+      link: ["Link Afiliasi", "Salin cepat link afiliasi Shopee & TikTok untuk video dan bio."],
+      konsep: ["Konsep Video Faceless", "Dikunci 24 Des 2026: 18 produk × 3 video = 54 video tanpa wajah dengan barang asli."]
+    };
+    var info = meta[t] || meta.ringkasan;
+    titleEl.textContent = info[0];
+    subEl.textContent = info[1];
+    if (t === "ringkasan" && user) {
+      actEl.innerHTML = '<a class="mc-btn sm" href="#belanja">Belanja</a><a class="mc-btn sm" href="#konten">Konten</a>';
+    } else {
+      actEl.innerHTML = "";
+    }
+  }
+
+  function closeSheet() {
+    $("mobileSheet").classList.remove("open");
+    $("mobileSheetBackdrop").classList.remove("open");
+    $("mobileMenuBtn").setAttribute("aria-expanded", "false");
+  }
+  function openSheet() {
+    $("mobileSheet").classList.add("open");
+    $("mobileSheetBackdrop").classList.add("open");
+    $("mobileMenuBtn").setAttribute("aria-expanded", "true");
   }
 
   function tab() {
@@ -1512,30 +3788,58 @@
   function paint() {
     var t = tab();
     var box = $("viewMc");
-    // Jangan bangun ulang saat sedang mengetik; diulang setelah kolom ditinggalkan.
     var a = document.activeElement;
     if (a && box.contains(a) && /INPUT|SELECT/.test(a.tagName) && box.getAttribute("data-tab") === t) { pending = true; return; }
     pending = false;
     var mine = t !== "produk" && t !== "belanja" && t !== "link" && t !== "konsep";
     box.hidden = !mine;
     box.setAttribute("data-tab", t);
-    // Isian formulir tambah yang belum disimpan dipertahankan saat ada perubahan dari HP lain.
     var draft = {};
     all("#viewMc form [name]").forEach(function (el) { draft[el.form.getAttribute("data-add") + "." + el.name] = el.value; });
     if (mine) box.innerHTML = !user ? gate() : ({ ringkasan: ringkasan, budget: budget, konten: konten, iklan: iklan, laporan: laporan })[t]();
     else box.innerHTML = "";
     all("#viewMc form [name]").forEach(function (el) { var v = draft[el.form.getAttribute("data-add") + "." + el.name]; if (v != null) el.value = v; });
+
     $("viewBelanja").hidden = t !== "belanja";
     $("viewLink").hidden = t !== "link";
     $("viewKonsep").hidden = t !== "konsep";
     all(".only-afiliasi").forEach(function (el) { el.hidden = t !== "produk"; });
-    all(".views a").forEach(function (el) {
-      if (el.getAttribute("href") === "#" + t) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
+
+    // Update active state across Desktop top pills, Left rail, Mobile bottom tabs, and Mobile sheet
+    all(".views a, .app-rail a, .mobile-nav a, .sheet-list a").forEach(function (el) {
+      if (el.getAttribute("href") === "#" + t) el.setAttribute("aria-current", "page");
+      else el.removeAttribute("aria-current");
     });
+    var menuBtn = $("mobileMenuBtn");
+    if (menuBtn) menuBtn.classList.toggle("is-active", SECONDARY_TABS.indexOf(t) > -1);
+
+    updatePageHead(t);
+
     $("mcError").hidden = !error;
     $("mcError").textContent = error;
-    $("mcAuth").innerHTML = user ? '<span>Masuk sebagai ' + chip(siapa()) + esc(user.email) + '</span><button type="button" class="mc-btn" data-logout>Keluar</button>' :
-      (t === "belanja" && (FIREBASE_CONFIG || window.MC_STORE) ? '<button type="button" class="mc-btn" data-login>Masuk untuk checklist</button>' : "");
+
+    // Topbar user pill + Rail logout + Mobile sheet account footer
+    var who = user ? siapa() : "";
+    $("mcAuth").innerHTML = user
+      ? '<div class="user-pill"><span class="user-avatar ' + who + '">' + who.slice(0, 1) + '</span><span class="user-meta"><b>' + esc(who) + '</b><small>' + esc(user.email || "") + '</small></span><button type="button" class="icon-btn" data-logout title="Keluar" aria-label="Keluar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button></div>'
+      : ((FIREBASE_CONFIG || window.MC_STORE) ? '<button type="button" class="mc-btn sm main" data-login>Masuk</button>' : '');
+
+    var buyAuthCta = $("buyAuthCta");
+    if (buyAuthCta) {
+      buyAuthCta.innerHTML = !user && (FIREBASE_CONFIG || window.MC_STORE)
+        ? '<button type="button" class="mc-btn sm main" data-login>Masuk untuk checklist</button>'
+        : '';
+    }
+    var railLogout = $("railLogout");
+    if (railLogout) railLogout.hidden = !user;
+
+    var sheetAcc = $("sheetAccount");
+    if (sheetAcc) {
+      sheetAcc.innerHTML = user
+        ? '<span>Masuk sebagai ' + chip(who) + '</span><button type="button" class="mc-btn sm danger" data-logout>Keluar</button>'
+        : '<span>Belum masuk akun tim</span><button type="button" class="mc-btn sm main" data-login>Masuk</button>';
+    }
+
     tombolGoogle();
     belanjaControls();
     warnaKey();
@@ -1553,10 +3857,9 @@
     });
     return gsiReady;
   }
-  // Tombol biasa (popup Firebase) tetap ada sebagai cadangan bila skrip Google tidak termuat.
   function tombolGoogle() {
     if (user || !store || !store.button) return;
-    all("[data-login]").forEach(function (el) {
+    all(".gate-signin [data-login]").forEach(function (el) {
       if (el.hidden) return;
       var box = document.createElement("div");
       box.className = "mc-gsi";
@@ -1573,7 +3876,6 @@
   function save(col, id, patch) {
     error = "";
     var teks = cerita(col, id, patch), stamp = { oleh: siapa(), pada: Date.now() };
-    // Budget satu dokumen, jadi jejaknya disimpan per kolom. Video disimpan per kotak.
     if (col === "budget") { patch.jejak = {}; patch.jejak["total" in patch ? "total" : Object.keys(patch.rencana)[0]] = stamp; }
     else {
       if (col === "konten") patch[Object.keys(patch)[0] + "oleh"] = stamp.oleh;
@@ -1583,11 +3885,51 @@
     catat(teks);
   }
 
+  // ---- Event Listeners ----
   document.addEventListener("click", function (e) {
+    var sheetTrigger = e.target.closest ? e.target.closest("#mobileMenuBtn, #mobileSheetClose, #mobileSheetBackdrop, .sheet-link") : null;
+    if (sheetTrigger) {
+      if (sheetTrigger.id === "mobileMenuBtn") {
+        if ($("mobileSheet").classList.contains("open")) closeSheet(); else openSheet();
+        return;
+      }
+      closeSheet();
+    }
+
+    var quickKas = e.target.closest ? e.target.closest("[data-quick-kas]") : null;
+    if (quickKas) {
+      bukuBuka.form = true;
+      if (location.hash === "#laporan") paint();
+      else location.hash = "#laporan";
+      return;
+    }
+
+    var dbSub = e.target.closest ? e.target.closest("[data-db-sub]") : null;
+    if (dbSub) {
+      dbUi.sub = dbSub.getAttribute("data-db-sub");
+      paint();
+      return;
+    }
+
+    var bFilt = e.target.closest ? e.target.closest("[data-beli-filter]") : null;
+    if (bFilt) {
+      beliFilter = bFilt.getAttribute("data-beli-filter");
+      warnaKey();
+      applyBeliFilter();
+      return;
+    }
+
+    var kFilt = e.target.closest ? e.target.closest("[data-konten-filter]") : null;
+    if (kFilt) {
+      kontenFilter = kFilt.getAttribute("data-konten-filter");
+      paint();
+      return;
+    }
+
     var el = e.target.closest ? e.target.closest("[data-login],[data-logout],[data-video],[data-del]") : null;
     if (!el) return;
-    if (el.hasAttribute("data-login")) { if (store) store.login().catch(fail); }
-    else if (el.hasAttribute("data-logout")) store.logout();
+    if (el.hasAttribute("data-login")) { closeSheet(); if (store) store.login().catch(fail); }
+    else if (el.hasAttribute("data-logout")) { closeSheet(); if (store) store.logout(); }
     else if (el.hasAttribute("data-video")) {
       var patch = {}; patch["v" + el.getAttribute("data-n")] = (Number(el.getAttribute("data-s")) + 1) % VIDEO.length;
       save("konten", el.getAttribute("data-video"), patch);
@@ -1598,13 +3940,30 @@
     }
   });
 
+  document.addEventListener("input", function (e) {
+    if (e.target.id === "dbSearch") {
+      dbUi.q = e.target.value;
+      updateDbTableOnly();
+    } else if (e.target.id === "affSearch") {
+      var q = e.target.value.trim().toLowerCase();
+      all("#affList .aff").forEach(function (li) {
+        li.hidden = q ? li.textContent.toLowerCase().indexOf(q) === -1 : false;
+      });
+    }
+  });
+
   document.addEventListener("change", function (e) {
-    var el = e.target, isSelect = el.tagName === "SELECT";
+    var el = e.target;
+    if (el.id === "dbFilter") {
+      dbUi.filter = el.value;
+      updateDbTableOnly();
+      return;
+    }
+    var isSelect = el.tagName === "SELECT";
     if (el.closest("form")) return;
     if (el.hasAttribute("data-tgl")) { var ref = el.getAttribute("data-tgl").split(":"); save(ref[0], ref[1], { tanggal: el.value }); el.blur(); return; }
     var value = isSelect ? Number(el.value) : num(el.value);
     var patch = isSelect ? { status: value } : { harga: value };
-    // Tanggal bayar terisi otomatis saat barang ditandai dipesan atau dibeli.
     if (isSelect && (el.hasAttribute("data-beli") || el.hasAttribute("data-barang"))) {
       var beli = el.hasAttribute("data-beli"), old = data[beli ? "beli" : "barang"][el.getAttribute(beli ? "data-beli" : "data-barang")] || {};
       if (value >= (beli ? 2 : 1) && !old.tanggal) patch.tanggal = hariIni();
@@ -1636,7 +3995,8 @@
     save(col, idBaru(), doc);
   });
 
-  window.addEventListener("hashchange", function () { error = ""; paint(); window.scrollTo(0, 0); });
+  window.addEventListener("hashchange", function () { error = ""; closeSheet(); paint(); window.scrollTo(0, 0); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
 
   // ---- Sambungan ----
   function firebaseStore() {
