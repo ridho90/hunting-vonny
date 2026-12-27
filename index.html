@@ -379,7 +379,7 @@
   .mc-ctl { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
   .mc-tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--ads-soft); color: var(--ads); margin: 4px 0 0; }
   .mc-tag.skip { background: var(--nolink-soft); color: var(--nolink); }
-  .mc-vids { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .mc-vids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
   .mc-vids button { font: inherit; font-size: 0.72rem; line-height: 1.2; min-height: 48px; padding: 2px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
   .mc-vids button[data-s="1"] { background: var(--organic-soft); }
   .mc-vids button[data-s="2"] { background: #fdf0d2; }
@@ -395,6 +395,23 @@
     body { background: #fff; }
     .item { break-inside: avoid; }
   }
+  .db-uang { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .db-uang b { overflow-wrap: anywhere; font-size: 1.1rem; }
+  @media (min-width: 641px) { .db-uang { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .db-tugas { display: flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--brand); font-weight: 600; text-decoration: none; }
+  .db-bar { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px; align-items: center; margin-top: 6px; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+  .db-bar i { height: 12px; background: #ece6d5; border-radius: 4px; overflow: hidden; }
+  .db-bar em { display: block; height: 100%; }
+  .db-bar.out em { background: var(--avoid); }
+  .db-bar.in em { background: var(--ads); }
+  .db-prog { margin-top: 8px; }
+  .db-line { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 0.9rem; }
+  .db-produk { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 8px; }
+  .db-p { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 0.85rem; }
+  .db-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; margin-top: 4px; color: var(--muted); font-size: 0.8rem; }
+  .db-st[data-s="1"], .db-st[data-s="2"] { color: #7a5200; font-weight: 700; }
+  .db-st[data-s="3"] { color: #17497f; font-weight: 700; }
+  .db-st[data-s="4"] { color: var(--ads); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -403,7 +420,7 @@
   <div class="wrap">
     <h1>Hunting Vonny</h1>
     <nav class="views" aria-label="Menu">
-      <a href="#ringkasan">Ringkasan</a>
+      <a href="#ringkasan">Dashboard</a>
       <a href="#budget">Budget</a>
       <a href="#belanja">Belanja</a>
       <a href="#konten">Konten</a>
@@ -416,7 +433,7 @@
     <div class="mc-auth" id="mcAuth"></div>
     <p class="mc-err" id="mcError" role="alert" hidden></p>
     <div class="only-afiliasi">
-    <p class="lede">Daftar 21 produk Anda, dengan harga dan komisi per order di Shopee dan TikTok. Gunakan halaman ini untuk memilih 18 produk untuk 90 posting dan produk yang layak diiklankan.</p>
+    <p class="lede">Daftar 21 produk Anda, dengan harga dan komisi per order di Shopee dan TikTok. Gunakan halaman ini untuk memilih 18 produk untuk 54 video dan produk yang layak diiklankan.</p>
     <ul class="stats" id="stats" aria-label="Ringkasan"></ul>
     </div>
   </div>
@@ -633,7 +650,7 @@
     // ---- Item dari daftar awal yang menunggu link ----
   ];
 
-  // Usulan 18 produk untuk 90 posting (18 × 5 video). Dipilih dari daftar 21 produk Anda: dua mukena Kakha (komisi 1%) dan Sajadah Cacastore dikeluarkan.
+  // Usulan 18 produk untuk 54 video (18 × 3 video). Dipilih dari daftar 21 produk Anda: dua mukena Kakha (komisi 1%) dan Sajadah Cacastore dikeluarkan.
   var PICKS = [
     "Reed diffuser Summerspring 40 ml",
     "Al Quran MadinaQuran",
@@ -1022,7 +1039,7 @@
       [P.filter(function (p) { return p.t; }).length, "produk dengan data TikTok"],
       [count("ads"), "kandidat iklan"],
       [count("nolink"), "item menunggu link"],
-      [P.filter(function (p) { return p.pick; }).length, "produk usulan untuk 90 posting"]
+      [P.filter(function (p) { return p.pick; }).length, "produk usulan untuk 54 video"]
     ];
     document.getElementById("stats").innerHTML = items.map(function (i) {
       return '<li><b>' + i[0] + '</b><span>' + i[1] + '</span></li>';
@@ -1200,7 +1217,7 @@
   function videoCount(min) {
     return PICKS.reduce(function (a, label) {
       var d = data.konten[slug(label)] || {};
-      for (var i = 1; i <= 5; i++) if ((d["v" + i] || 0) >= min) a++;
+      for (var i = 1; i <= 3; i++) if ((d["v" + i] || 0) >= min) a++;
       return a;
     }, 0);
   }
@@ -1250,21 +1267,66 @@
   }
 
   // ---- Tampilan ----
+  function progres(judul, n, total) {
+    return '<div class="db-prog"><div class="db-line"><span>' + judul + '</span><b>' + n + ' / ' + total + '</b></div>' + bar(n, total) + '</div>';
+  }
   function ringkasan() {
-    var s = spent(), total = data.budget.total || 0, used = sum(s), k = komisi();
+    var total = data.budget.total || 0, masuk = 0, keluar = 0, k = komisi(), bulan = {};
+    transaksi().forEach(function (t) {
+      if (t.masuk) masuk += t.jumlah; else keluar += t.jumlah;
+      if (t.masuk && t.kategori === "Modal tambahan") return;
+      var key = (t.tanggal || "").slice(0, 7), m = bulan[key] || (bulan[key] = { masuk: 0, keluar: 0 });
+      m[t.masuk ? "masuk" : "keluar"] += t.jumlah;
+    });
     var days = Math.max(0, Math.ceil((RAMADAN - new Date()) / 864e5));
-    var bought = BELI.filter(function (b) { var d = data.beli[slug(b.key)]; return d && d.status >= 3; }).length;
-    var next = !total ? ["#budget", "Isi total modal"] :
-      !BELI.some(function (b) { var d = data.beli[slug(b.key)]; return d && d.status >= 1; }) ? ["#belanja", "Mulai belanja gelombang 1"] :
-      videoCount(4) < videoCount(1) ? ["#konten", "Selesaikan video yang sedang dikerjakan"] : ["#konten", "Buat naskah video berikutnya"];
-    return '<div class="mc-grid">' +
-      stat(total ? rp(total - used) : "Belum diisi", total ? "sisa dari " + rp(total) : "modal") +
-      stat(rp(used), "terpakai") + stat(rp(k), "komisi masuk") +
-      stat((used ? Math.round(k / used * 100) : 0) + "%", "balik modal") +
-      stat(bought + " / " + BELI.length, "barang sudah sampai") +
-      stat(videoCount(4) + " / " + PICKS.length * 5, "video tayang") +
-      stat(days + " hari", "ke Ramadan (perkiraan 8 Feb 2027)") + '</div>' +
-      '<div class="mc-card"><h3>Langkah berikutnya</h3><a class="mc-btn main" style="display:inline-flex;align-items:center;text-decoration:none" href="' + next[0] + '">' + next[1] + '</a></div>' + aktivitas();
+    var iklan = {};
+    vals(data.iklan).forEach(function (x) {
+      var p = iklan[x.produk] || (iklan[x.produk] = { biaya: 0, komisi: 0 });
+      p.biaya += x.biaya || 0; p.komisi += x.komisi || 0;
+    });
+    var produk = PICKS.map(function (label) {
+      var d = data.beli[slug(label)] || {}, v = data.konten[slug(label)] || {}, tayang = 0, proses = 0;
+      for (var i = 1; i <= 3; i++) { var s = v["v" + i] || 0; if (s >= 4) tayang++; else if (s >= 1) proses++; }
+      return { nama: label, status: d.status || 0, tayang: tayang, proses: proses, iklan: iklan[label] };
+    });
+    function hitung(f) { return produk.filter(f).length; }
+    var syuting = hitung(function (p) { return p.status === 3; });
+    var pesan = hitung(function (p) { return p.status < 2; });
+    var proses = produk.reduce(function (a, p) { return a + p.proses; }, 0);
+    var tugas = [];
+    if (!total) tugas.push(["#budget", "Isi total modal"]);
+    if (syuting) tugas.push(["#belanja", syuting + " barang sudah sampai, belum disyuting"]);
+    if (proses) tugas.push(["#konten", "Selesaikan " + proses + " video yang sedang dikerjakan"]);
+    if (pesan) tugas.push(["#belanja", pesan + " produk belum dipesan"]);
+
+    var html = '<div class="mc-grid db-uang">' +
+      stat(rp(total + masuk - keluar), "saldo kas") + stat(rp(keluar), "pengeluaran") +
+      stat(rp(k), "komisi masuk") + stat((keluar ? Math.round(k / keluar * 100) : 0) + "%", "balik modal") + '</div>';
+
+    html += '<div class="mc-card"><h3>Perlu dikerjakan</h3>' + (tugas.length ? tugas.slice(0, 3).map(function (t) {
+      return '<a class="db-tugas" href="' + t[0] + '">' + t[1] + '</a>';
+    }).join("") : '<p class="mc-note">Tidak ada yang tertunda.</p>') + '</div>';
+
+    var keys = Object.keys(bulan).sort(), max = 0;
+    keys.forEach(function (key) { max = Math.max(max, bulan[key].masuk, bulan[key].keluar); });
+    function batang(label, v, cls) {
+      return '<div class="db-bar ' + cls + '"><span>' + label + '</span><i><em style="width:' + (max ? v / max * 100 : 0).toFixed(1) + '%"></em></i><b>' + rp(v) + '</b></div>';
+    }
+    html += '<div class="mc-card"><h3>Uang per bulan</h3>' + (keys.length ? keys.map(function (key) {
+      var nama = key ? new Date(key + "-01T00:00:00").toLocaleDateString("id-ID", { month: "long", year: "numeric" }) : "Tanpa tanggal";
+      return '<div class="mc-item"><b>' + nama + '</b>' + batang("Keluar", bulan[key].keluar, "out") + batang("Masuk", bulan[key].masuk, "in") + '</div>';
+    }).join("") : '<p class="mc-note">Belum ada transaksi.</p>') + '</div>';
+
+    html += '<div class="mc-card"><h3>Progres</h3>' +
+      progres("Barang sudah sampai", hitung(function (p) { return p.status >= 3; }), PICKS.length) +
+      progres("Video tayang", videoCount(4), PICKS.length * 3) +
+      '<p class="mc-note">' + days + ' hari ke Ramadan (perkiraan 8 Feb 2027).</p></div>';
+
+    html += '<div class="mc-card"><h3>Per produk</h3><div class="db-produk">' + produk.map(function (p) {
+      return '<div class="db-p"><b>' + p.nama + '</b><div class="db-meta"><span class="db-st" data-s="' + p.status + '">' + BELI_STATUS[p.status] + '</span><span>Video tayang ' + p.tayang + '/3</span></div>' +
+        (p.iklan ? '<div class="db-meta"><span>Biaya iklan ' + rp(p.iklan.biaya) + '</span><span class="mc-in">Komisi ' + rp(p.iklan.komisi) + '</span></div>' : "") + '</div>';
+    }).join("") + '</div></div>';
+    return html + aktivitas();
   }
 
   function budget() {
@@ -1292,12 +1354,12 @@
   }
 
   function konten() {
-    var html = '<div class="mc-grid">' + stat(videoCount(4) + " / " + PICKS.length * 5, "tayang") + stat(videoCount(2) - videoCount(4), "sedang diproses") + '</div>' +
+    var html = '<div class="mc-grid">' + stat(videoCount(4) + " / " + PICKS.length * 3, "tayang") + stat(videoCount(2) - videoCount(4), "sedang diproses") + '</div>' +
       '<p class="mc-note">Ketuk kotak video untuk memajukan status: ' + VIDEO.join(", ") + ', lalu kembali ke awal.</p><div class="mc-card">';
     PICKS.forEach(function (label) {
       var id = slug(label), d = data.konten[id] || {};
       html += '<div class="mc-item"><b>' + label + '</b><div class="mc-vids">';
-      for (var i = 1; i <= 5; i++) {
+      for (var i = 1; i <= 3; i++) {
         var s = d["v" + i] || 0;
         html += '<button type="button" data-video="' + id + '" data-n="' + i + '" data-s="' + s + '">V' + i + '<br>' + VIDEO[s] + (d["v" + i + "oleh"] ? '<br>' + chip(d["v" + i + "oleh"]) : "") + '</button>';
       }
