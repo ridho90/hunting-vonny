@@ -979,6 +979,8 @@ window.SUASANA = (function () {
   function beWord(be) { return be <= 10 ? "Gampang balik modal" : (be <= 20 ? "Agak susah balik modal" : "Susah balik modal"); }
 
   if (window.matchMedia("(min-width: 768px)").matches) document.getElementById("simBox").open = true;
+  // Alamat #budget sama dengan id kolom di kotak ini, jadi peramban membukanya sendiri. Tutup lagi di HP.
+  document.getElementById("simBox").addEventListener("toggle", function () { if (this.open && location.hash === "#budget" && !window.matchMedia("(min-width: 768px)").matches) this.open = false; });
   document.getElementById("list").addEventListener("click", function (e) {
     var btn = e.target.closest(".more-btn");
     if (!btn) return;
